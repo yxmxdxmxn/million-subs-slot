@@ -216,6 +216,9 @@
     opacity: 1;
     pointer-events: auto;
   }
+  .freeze-curtain.ban-mode {
+    background: radial-gradient(circle, rgba(105, 0, 14, 0.96), rgba(8, 2, 5, 0.98));
+  }
   .freeze-warning {
     font-size: 32px;
     font-weight: 900;
@@ -1532,6 +1535,17 @@
         this._tone(f, 'sawtooth', i * 0.07, 0.65, 0.18, f * 0.78);
       });
     }
+
+    // 炎上BAN・アカウント永久凍結音
+    playBanEnd() {
+      this.stopReelLoop();
+      this._noise(0, 1.25, 0.55, 420, 'lowpass');
+      this._noise(0.04, 0.45, 0.32, 2200, 'bandpass');
+      [196, 185, 138.59, 98, 73.42].forEach((f, i) => {
+        this._tone(f, 'sawtooth', i * 0.06, 0.85, 0.2, f * 0.45);
+      });
+      this._tone(520, 'square', 0, 0.35, 0.22, 65);
+    }
   }
 
   /* =========================================================
@@ -1902,60 +1916,77 @@
   const SETTING_CONFIG = {
     1: {
       name: '設定1',
-      nick: '地獄の底辺テーブル…運だけで抗え',
-      weights: { white: 40, blue: 26, green: 14, red: 6, rush: 6, flame: 8 },
-      rushMult: [1.50, 1.95],
-      rushExtend: 0.10
+      nick: '地獄の底辺テーブル…再生数1桁の修羅',
+      weights: { white: 68, blue: 22, green: 2.2, red: 0.5, rush: 0.3, flame: 7.0 },
+      rushMult: [1.40, 1.68],
+      rushExtend: 0.04,
+      banMul: 1.02
     },
     2: {
       name: '設定2',
-      nick: 'やや渋めの通常台。波を掴めるか？',
-      weights: { white: 33, blue: 26, green: 17, red: 9, rush: 9, flame: 6 },
-      rushMult: [1.55, 2.08],
-      rushExtend: 0.16
+      nick: '現実の厳しさを知る渋台。まずは千人の壁',
+      weights: { white: 53, blue: 23, green: 6.5, red: 7.0, rush: 1.5, flame: 9.0 },
+      rushMult: [1.45, 1.76],
+      rushExtend: 0.05,
+      banMul: 0.98
     },
     3: {
       name: '設定3',
-      nick: '中間設定。引き次第で100万も射程圏内！',
-      weights: { white: 26, blue: 24, green: 19, red: 13, rush: 13, flame: 5 },
-      rushMult: [1.65, 2.20],
-      rushExtend: 0.22
+      nick: '中間設定。波に乗れば中堅〜銀の盾圏内',
+      weights: { white: 33, blue: 22, green: 19.0, red: 14.5, rush: 3.5, flame: 8.0 },
+      rushMult: [1.50, 1.86],
+      rushExtend: 0.08,
+      banMul: 0.92
     },
     4: {
       name: '設定4',
-      nick: '高設定！アルゴリズムの追い風あり！',
-      weights: { white: 19, blue: 21, green: 21, red: 17, rush: 18, flame: 4 },
-      rushMult: [1.75, 2.30],
-      rushExtend: 0.28
+      nick: '高設定！アルゴリズムの追い風で銀の盾射程',
+      weights: { white: 23, blue: 20, green: 22.0, red: 20.5, rush: 7.0, flame: 7.5 },
+      rushMult: [1.58, 1.98],
+      rushExtend: 0.12,
+      banMul: 0.84
     },
     5: {
       name: '設定5',
-      nick: '爆裂波荒れ台！一撃の破壊力がヤバい！',
-      weights: { white: 14, blue: 17, green: 20, red: 20, rush: 24, flame: 5 },
-      rushMult: [1.85, 2.45],
-      rushExtend: 0.34
+      nick: '激アツ波荒れ台！奇跡の100万も射程圏内',
+      weights: { white: 16, blue: 17, green: 22.0, red: 23.5, rush: 14.0, flame: 7.5 },
+      rushMult: [1.68, 2.14],
+      rushExtend: 0.18,
+      banMul: 0.78
     },
     6: {
       name: '設定6',
-      nick: '伝説の神台！運営の寵愛を独占!!',
-      weights: { white: 9, blue: 14, green: 20, red: 23, rush: 31.5, flame: 2.5 },
-      rushMult: [1.95, 2.50],
-      rushExtend: 0.42
+      nick: '伝説の神台！上位0.03%の奇跡を狙える器',
+      weights: { white: 11, blue: 14, green: 20.0, red: 25.0, rush: 24.0, flame: 6.0 },
+      rushMult: [1.78, 2.28],
+      rushExtend: 0.24,
+      banMul: 0.62
     }
   };
 
+  // 裏設定抽選：設定1〜2：50% ／ 設定3〜4：35% ／ 設定5〜6：15%
+  function drawSecretSetting() {
+    const r = Math.random();
+    if (r < 0.25) return 1;
+    if (r < 0.50) return 2;
+    if (r < 0.68) return 3;
+    if (r < 0.85) return 4;
+    if (r < 0.94) return 5;
+    return 6;
+  }
+
   const EVENTS = {
     white: [
-      { title: '同接3人の深夜雑談', desc: 'そのうち1人は自分のスマホ確認用だった。', chats: ['こんばんは〜', '音量ちょい小さいかも', 'ねむい'] },
-      { title: 'マイクミュートのまま20分熱弁', desc: 'コメント欄の「声聞こえないよ」に気づいた時の絶望。', chats: ['ミュートですよ！！', '口パク配信草', '気づいてｗｗ'] },
-      { title: 'マイクラで無言の整地枠', desc: '癒し系BGM代わりに聴く固定ファンが少しだけ増えた。', chats: ['作業用にちょうどいい', '寝落ちしそう', 'コツコツえらい'] },
-      { title: '初見さんゼロの耐久企画', desc: '心が折れそうになりつつも何とか最後までやり切った。', chats: ['おつかれさま！', '次も来るね', '応援してます'] }
+      { title: '再生数1桁・身内しか見ていない', desc: '視聴回数6回。うち4回は自分のスマホ確認だった。', chats: ['こんばんは〜（リア友）', '音量ちょい小さいかも', 'がんばってね'] },
+      { title: '投稿3日で再生数8回の絶望', desc: 'サムネに5時間かけたのに誰のおすすめにも載らない。', chats: ['おつかれさま', '（コメントなし）', '次も見てるよ（母）'] },
+      { title: '同接1人（自分）の深夜雑談', desc: 'コメント欄が1時間ずっと無風のまま配信を終えた。', chats: ['……', 'テスト書き込み', 'ねむい'] },
+      { title: 'マイクミュートのまま20分熱弁', desc: '唯一の視聴者が静かに離脱した後に気づいた絶望。', chats: ['ミュートですよ！！', '口パク配信草', '気づいてｗｗ'] }
     ],
     blue: [
-      { title: 'サムネ改善でクリック率UP', desc: '文字をデカくして驚いた顔を入れたら意外と伸びた！', chats: ['サムネ釣られて来たｗ', 'おもろいじゃん', 'チャンネル登録した！'] },
-      { title: '流行のホラゲ実況で大絶叫', desc: '鼓膜破壊レベルの悲鳴がリスナーにウケた。', chats: ['叫び声デカすぎ草', 'ここめっちゃ笑った', '初見です！いい反応ｗ'] },
-      { title: '毎日投稿を1ヶ月完走', desc: '地道な努力が実を結び、常連リスナーが定着し始めた。', chats: ['毎日えらすぎる', 'もう日課になってる', '伸びてほしい！'] },
-      { title: 'リスナー参加型企画が大好評', desc: 'コメント欄との掛け合いが盛り上がり好感度アップ！', chats: ['参加楽しかった！', 'またやってほしい', '神対応すき'] }
+      { title: '身内と友人が数人登録してくれた', desc: 'リアル友達の義理登録でなんとか少しずつ前進。', chats: ['登録しといたぞ！', '意外と声聞きやすいな', 'コツコツ応援してる'] },
+      { title: 'サムネ改善でわずかにクリック率UP', desc: '文字をデカくしたら通りすがりの初見が数人来た！', chats: ['サムネ釣られて来たｗ', 'おもろいじゃん', 'チャンネル登録した！'] },
+      { title: '流行のホラゲ実況で必死の絶叫', desc: '鼓膜破壊レベルの悲鳴に数人の初見が反応してくれた。', chats: ['叫び声デカすぎ草', 'ここめっちゃ笑った', '初見です！いい反応ｗ'] },
+      { title: '毎日投稿を1ヶ月コツコツ継続', desc: '再生数は少ないが、泥臭い継続で常連がつき始めた。', chats: ['毎日えらすぎる', 'もう日課になってる', '伸びてほしい！'] }
     ],
     green: [
       { title: '切り抜き職人が神編集を投稿！', desc: 'テンポ抜群の字幕付き切り抜きがSNSでじわじわ拡散！', chats: ['切り抜きから来ました！', '本家ここか！おもろい', '編集うますぎて登録した'] },
@@ -1990,15 +2021,21 @@
   };
 
   const RANKS = [
-    { min: 5000000, grade: 'EX', title: '宇宙規模の覇王配信者', tierStat: '金の盾超え・国内トップ数十人の神', color: '#ffd000', accent: '#ff2e88' },
-    { min: 1000000, grade: 'SS', title: '伝説のトップ配信者',   tierStat: '金の盾・国内約500人の怪物（上位0.1%）', color: '#ffd000', accent: '#00e5ff' },
-    { min: 300000,  grade: 'S',  title: '超人気スター配信者',   tierStat: '銀の盾上位・国内上位0.2%', color: '#ff5ca8', accent: '#ffd000' },
-    { min: 100000,  grade: 'A',  title: '人気中堅YouTuber',     tierStat: '銀の盾・上位0.5%', color: '#00e5ff', accent: '#7b5cff' },
-    { min: 10000,   grade: 'B',  title: '収益化達成クリエイター', tierStat: '上位5%・選ばれた専業圏内', color: '#00e676', accent: '#00b4d8' },
-    { min: 1000,    grade: 'C',  title: '伸び悩みルーキー',     tierStat: '1,000人突破・上位35%', color: '#9db4ff', accent: '#5a6fa8' },
-    { min: 100,     grade: 'D',  title: '静かに消えた底辺',     tierStat: '上位30%の壁・1,000人未達', color: '#8f96a8', accent: '#484f63' },
-    { min: 0,       grade: 'E',  title: '100人未満で消えた底辺', tierStat: '7割が消える100人未満の修羅', color: '#7a8296', accent: '#3d4354' }
+    { min: 1000000, grade: 'S',  title: '伝説のトップ配信者（金の盾）', tierStat: '現実のYouTube全チャンネルの上位0.03%の奇跡！', shortStat: '金の盾・上位0.03%の奇跡', color: '#ffd000', accent: '#ff2e88' },
+    { min: 100000,  grade: 'A',  title: '人気スター配信者（銀の盾）',   tierStat: '銀の盾・上位0.5%（実質的な大成功ライン！）',     shortStat: '銀の盾・上位0.5%',         color: '#00e5ff', accent: '#7b5cff' },
+    { min: 10000,   grade: 'B',  title: '中堅配信者',                   tierStat: '中堅クリエイター・上位5%（収益化安定圏）',       shortStat: '中堅配信者・上位5%',       color: '#00e676', accent: '#00b4d8' },
+    { min: 1000,    grade: 'C+', title: '収益化ライン突破ルーキー',     tierStat: '1,000人突破・上位35%（収益化の壁を突破）',       shortStat: '1,000人突破・上位35%',     color: '#9db4ff', accent: '#5a6fa8' },
+    { min: 0,       grade: 'C',  title: '収益化未達成の底辺',           tierStat: '1,000人未満・収益化未達成（再生数1桁の修羅）',   shortStat: '1,000人未満・収益化未達成', color: '#8f96a8', accent: '#484f63' }
   ];
+
+  const BAN_RANK = {
+    grade: 'D',
+    title: '炎上BAN・アカウント永久凍結',
+    tierStat: 'アカウント永久凍結（一発退場の修羅）',
+    shortStat: '炎上BAN・永久凍結',
+    color: '#ff2525',
+    accent: '#7a0014'
+  };
 
   /* =========================================================
      伏線回収（カルマ）システム定義（操作を止めない自動演出）
@@ -2011,21 +2048,23 @@
       plantTitle: '無名時代のファンに神対応',
       plantDesc: '同接ひと桁の中、初見リスナーの相談に1時間親身に乗って感謝された。',
       plantTier: 'blue',
-      plantDelta: [80, 320],
-      plantFavor: 9,
+      plantDelta: [3, 22],
+      plantFavor: 7,
       plantChats: ['こんなに優しく返してくれるの！？', '一生推します！！', '絶対有名になってほしい'],
       plantStory: '無名時代のファンに神対応した',
       payoffTitle: (m) => `【伏線回収】${m}ヶ月目に神対応した古参ファンが神切り抜きを作成し大バズり!!`,
-      payoffDesc: (m) => `${m}ヶ月目の恩を忘れない古参ファンが魂の布教動画を作成！1,000万再生突破の奇跡!!`,
-      payoffChats: ['無名時代から優しい人だったのか！', '古参ファンの愛に泣いた、登録した！', 'これぞ本物のスターだよ'],
-      payoffStory: (m) => `${m}ヶ月目の「無名時代のファンへの神対応」が古参の神切り抜きとなって大爆発`,
+      payoffDesc: (m) => `${m}ヶ月目の恩を忘れない古参ファンが魂の布教動画を作成！新規が急流入!!`,
+      payoffChats: ['無名時代から優しい人だったのか！', '古参ファンの愛に泣いた、登録した！', 'これぞ本物の配信者だよ'],
+      payoffStory: (m) => `${m}ヶ月目の「無名時代のファンへの神対応」が古参の神切り抜きとなって拡散`,
       payoffEffect: (s) => {
-        const multGain = Math.round(s.subs * 0.85);
-        return {
-          delta: Math.max(multGain, randInt(65000, 140000)),
-          favorDelta: 18,
-          enterRush: true
-        };
+        if (s.subs < 600) {
+          return { delta: randInt(80, 280), favorDelta: 14, enterRush: false };
+        }
+        if (s.subs < 8000) {
+          return { delta: randInt(10000, 18000), favorDelta: 15, enterRush: false };
+        }
+        const multGain = Math.round(s.subs * 0.45);
+        return { delta: Math.max(multGain, randInt(10000, 24000)), favorDelta: 16, enterRush: true, rushLen: 2 };
       }
     },
     {
@@ -2035,18 +2074,18 @@
       plantTitle: '深夜のノリで過激発言',
       plantDesc: 'どうせ誰も見てない深夜3時、テンションが上がって危ない本音をポロリ…。',
       plantTier: 'white',
-      plantDelta: [40, 260],
-      plantFavor: -4,
+      plantDelta: [6, 35],
+      plantFavor: -5,
       plantChats: ['いまの結構ギリギリじゃねｗ', '深夜テンションこわｗ', '一応クリップしとこ…'],
       plantStory: '深夜のノリで過激発言を漏らした',
       payoffTitle: (m) => `【伏線回収】${m}ヶ月目の深夜過激発言の録画が発掘され大炎上!!`,
-      payoffDesc: (m) => `有名になった途端、${m}ヶ月目の録画クリップがSNSで拡散され大炎上…！`,
+      payoffDesc: (m) => `注目され始めた途端、${m}ヶ月目の録画クリップがSNSで拡散され大炎上…！`,
       payoffChats: ['昔の録画掘り起こされてて草', 'こんなこと言ってたのかよ…', '人気出てから刺さるの怖すぎ'],
       payoffStory: (m) => `${m}ヶ月目の「深夜の過激発言」が録画発掘で掘り返され大炎上を招いた`,
       payoffEffect: (s) => {
-        const ratio = randFloat(0.35, 0.50);
+        const ratio = randFloat(0.45, 0.72);
         return {
-          delta: -Math.max(50, Math.round(s.subs * ratio)),
+          delta: -Math.max(1, Math.round(s.subs * ratio)),
           lossPct: Math.round(ratio * 100),
           favorDelta: -24,
           setFlame: true
@@ -2058,10 +2097,10 @@
       polarity: 'bad',
       chipLabel: 'サムネ詐欺',
       plantTitle: 'サムネ詐欺で小銭稼ぎ',
-      plantDesc: '過激な釣りサムネ＆煽りタイトルで再生数を強引に伸ばしてしまった…。',
-      plantTier: 'green',
-      plantDelta: [2200, 5800],
-      plantFavor: -7,
+      plantDesc: '過激な釣りサムネ＆煽りタイトルでわずかな再生数を強引に稼いでしまった…。',
+      plantTier: 'white',
+      plantDelta: [10, 35],
+      plantFavor: -5,
       plantChats: ['サムネと中身ちがくね？', '釣りサムネ草、まあいいけど', '将来叩かれそうｗ'],
       plantStory: 'サムネ詐欺で再生数を稼いだ',
       payoffTitle: (m) => `【伏線回収】${m}ヶ月目のサムネ詐欺が掘り返されて大炎上!!`,
@@ -2069,11 +2108,11 @@
       payoffChats: ['昔こんな釣り動画出してたのか', 'やっぱ胡散臭い人だったな', '登録解除しました'],
       payoffStory: (m) => `${m}ヶ月目の「サムネ詐欺」が暴露系に掘り返されて大炎上に見舞われた`,
       payoffEffect: (s) => {
-        const ratio = randFloat(0.30, 0.45);
+        const ratio = randFloat(0.45, 0.72);
         return {
-          delta: -Math.max(50, Math.round(s.subs * ratio)),
+          delta: -Math.max(1, Math.round(s.subs * ratio)),
           lossPct: Math.round(ratio * 100),
-          favorDelta: -22,
+          favorDelta: -24,
           setFlame: true
         };
       }
@@ -2085,21 +2124,23 @@
       plantTitle: '無名配信者の企画を全力で手助け',
       plantDesc: '見返りを求めず、困っていた同期の底辺配信者の企画を朝まで手伝った。',
       plantTier: 'blue',
-      plantDelta: [120, 420],
-      plantFavor: 8,
+      plantDelta: [3, 22],
+      plantFavor: 7,
       plantChats: ['いい人すぎて泣ける', 'この2人の絆いいな', 'いつか一緒に売れてほしい'],
       plantStory: '同期の無名配信者を全力で助けた',
       payoffTitle: (m) => `【伏線回収】${m}ヶ月目に助けた仲間が大ブレイク！恩返しコラボで超拡散!!`,
-      payoffDesc: (m) => `先に100万人を超えた同期が「一番恩がある人」として生紹介！ファンが雪崩れ込む!!`,
+      payoffDesc: (m) => `先に売れた同期が「一番恩がある人」として生紹介！ファンが流入!!`,
       payoffChats: ['エモすぎるエピソード！！', '〇〇さんの恩人ここか！即登録！', '涙腺崩壊した、応援します！'],
-      payoffStory: (m) => `${m}ヶ月目に助けた仲間が恩返しコラボを仕掛け爆発的拡散を呼び込んだ`,
+      payoffStory: (m) => `${m}ヶ月目に助けた仲間が恩返しコラボを仕掛け大きく拡散した`,
       payoffEffect: (s) => {
-        const multGain = Math.round(s.subs * 0.75);
-        return {
-          delta: Math.max(multGain, randInt(75000, 160000)),
-          favorDelta: 20,
-          enterRush: true
-        };
+        if (s.subs < 600) {
+          return { delta: randInt(80, 280), favorDelta: 14, enterRush: false };
+        }
+        if (s.subs < 8000) {
+          return { delta: randInt(10000, 18000), favorDelta: 15, enterRush: false };
+        }
+        const multGain = Math.round(s.subs * 0.45);
+        return { delta: Math.max(multGain, randInt(10000, 24000)), favorDelta: 16, enterRush: true, rushLen: 2 };
       }
     }
   ];
@@ -2206,9 +2247,13 @@
     rushCount: 0,
     flameCount: 0,
     isSpinning: false,
+    isBanned: false,
+    banMonth: null,
+    subsBeforeBan: 0,
+    banReasonTitle: '',
     karmaFlags: [],
     playHistory: [], // 1〜12ヶ月目の全イベント厳密ログ
-    history: [0], // start + 12 months
+    history: [0], // start + up to 12 months
     peakEvent: { month: 1, title: '底辺チャンネル開設', delta: 0 },
     turningPoint: null,
     ledTimer: null,
@@ -2420,8 +2465,8 @@
     state.seasonCount++;
     saveBest();
 
-    // Secretly draw Setting 1..6 (hidden until Ending)
-    state.setting = randInt(1, 6);
+    // Secretly draw Setting 1..6 (設定1-2: 50%, 設定3-4: 35%, 設定5-6: 15%)
+    state.setting = drawSecretSetting();
     state.month = 1;
     state.subs = 0;
     state.displayedSubs = 0;
@@ -2433,13 +2478,17 @@
     state.rushCount = 0;
     state.flameCount = 0;
     state.isSpinning = false;
+    state.isBanned = false;
+    state.banMonth = null;
+    state.subsBeforeBan = 0;
+    state.banReasonTitle = '';
     state.karmaFlags = [];
     state.playHistory = [];
     state.history = [0];
     state.peakEvent = { month: 1, title: '底辺からの静かな船出', delta: 0 };
     state.turningPoint = null;
 
-    els.freezeCurtain.classList.remove('active', 'show-text');
+    els.freezeCurtain.classList.remove('active', 'show-text', 'ban-mode');
     els.freezeWarning.textContent = '⚠ 炎上フリーズ ⚠';
     els.freezeSub.textContent = 'EMERGENCY CANCEL ALERT';
 
@@ -2449,11 +2498,11 @@
     els.eventDelta.textContent = '';
     els.eventDelta.className = 'event-delta';
     els.eventTitle.textContent = '底辺チャンネル開設！最初の配信を回そう';
-    els.eventDesc.textContent = '裏設定は極秘抽選済み…！親指1本の12回連打で上位0.1%の壁を突破しろ！';
+    els.eventDesc.textContent = '裏設定は極秘抽選済み…！まずは再生数1桁の泥臭い下積みから這い上がれ！';
     renderChat([
-      'チャンネル開設おめでとう！まずは1ヶ月目！',
-      '前半の行動が後半に刺さるかも…気をつけて！',
-      '目標は登録者100万人！いっけえええ！'
+      'チャンネル開設おめでとう！最初は再生数1桁の修羅の道だぞ…',
+      '1,000人の壁を越えてアルゴリズムに乗れるか！？',
+      '親指1本・12回連打で上位0.03%の奇跡を目指せ！'
     ]);
     renderKarmaBar();
 
@@ -2467,39 +2516,54 @@
   }
 
   /* =========================================================
-     PROBABILITY, KARMA & OUTCOME ENGINE
+     PROBABILITY, KARMA & OUTCOME ENGINE (リアル＆シビア成長モデル)
      ========================================================= */
   function rollTurnOutcome() {
     const cfg = SETTING_CONFIG[state.setting];
     const currentMonth = state.month;
 
     // ---------------------------------------------------------
-    // GIMMICK 2 (Late Game 8-12M): 伏線回収（カルマ）発動チェック
+    // 後半 (8〜12ヶ月目): 伏線回収（カルマ）自動発動チェック
     // ---------------------------------------------------------
     const unresolvedKarma = state.karmaFlags.find((k) => !k.resolved);
     if (unresolvedKarma && currentMonth >= 8) {
-      const readyToPayoff = state.subs >= 300 || currentMonth >= 10;
-      const payoffChance = currentMonth === 12 ? 1.0 : (currentMonth === 11 ? 0.85 : 0.45);
+      const readyToPayoff = state.subs >= 30 || currentMonth >= 10;
+      const payoffChance = currentMonth === 12 ? 1.0 : (currentMonth === 11 ? 0.75 : 0.35);
       if (readyToPayoff && Math.random() < payoffChance) {
         const def = KARMA_DEFS.find((d) => d.id === unresolvedKarma.id);
         const eff = def.payoffEffect(state);
         const isGood = def.polarity === 'good';
+
+        // 悪カルマ回収時にBANリスク判定
+        let isBan = false;
+        if (!isGood && state.subs >= 20) {
+          const baseBp = state.mode === 'flame' ? 0.28 : (state.favor <= 25 ? 0.17 : 0.11);
+          if (Math.random() < baseBp * cfg.banMul) {
+            isBan = true;
+          }
+        }
+
         return {
           type: 'karma_payoff',
           karmaFlag: unresolvedKarma,
           karmaDef: def,
           polarity: def.polarity,
+          isBan,
+          category: isBan ? '炎上BAN' : '伏線回収',
           tier: isGood ? 'karma-good' : 'karma-bad',
-          tag: isGood ? '🔮 伏線回収（神展開!!）' : '💀 伏線回収（因果応報…）',
+          tag: isBan ? '🚫 伏線回収→アカウント永久凍結' : (isGood ? '🔮 伏線回収（神展開!!）' : '💀 伏線回収（因果応報…）'),
           title: def.payoffTitle(unresolvedKarma.month),
-          desc: def.payoffDesc(unresolvedKarma.month),
-          chats: def.payoffChats,
-          delta: eff.delta,
-          lossPct: eff.lossPct || null,
+          desc: isBan
+            ? `過去の過ちが致命傷となりガイドライン違反でアカウント永久凍結…！`
+            : def.payoffDesc(unresolvedKarma.month),
+          chats: isBan ? ['うわ、チャンネルごと消えたｗｗ', '過去の悪行で一発BANは草', '完全に終わったな…'] : def.payoffChats,
+          delta: isBan ? -state.subs : eff.delta,
+          lossPct: isBan ? 100 : (eff.lossPct || null),
           mult: null,
           favorDelta: eff.favorDelta,
-          enterRush: !!eff.enterRush,
-          setFlame: !!eff.setFlame,
+          enterRush: !isBan && !!eff.enterRush,
+          rushLen: eff.rushLen || 3,
+          setFlame: !isGood,
           reels: isGood ? ['SEVEN', 'CROWN', 'SEVEN'] : ['SKULL', 'SKULL', 'SKULL'],
           chanceTenpai: isGood,
           payline: isGood ? 'rainbow' : '#ff2525'
@@ -2508,21 +2572,19 @@
     }
 
     // ---------------------------------------------------------
-    // GIMMICK 2 (Early Game 1-5M): 伏線フラグ（カルマ）仕込みチェック
+    // 前半 (1〜5ヶ月目): 伏線フラグ（カルマ）仕込みチェック
     // ---------------------------------------------------------
-    if (currentMonth >= 1 && currentMonth <= 5 && state.mode !== 'rush' && state.karmaFlags.length < 2) {
-      const mustPlant = currentMonth === 5 && state.karmaFlags.length === 0;
-      const plantProb = state.karmaFlags.length === 0 ? 0.42 : 0.24;
-      if (mustPlant || Math.random() < plantProb) {
+    if (currentMonth >= 1 && currentMonth <= 5 && state.mode !== 'rush' && state.karmaFlags.length < 1) {
+      const mustPlant = currentMonth === 5 && Math.random() < 0.75;
+      if (mustPlant || Math.random() < 0.30) {
         const usedIds = new Set(state.karmaFlags.map((k) => k.id));
         const available = KARMA_DEFS.filter((d) => !usedIds.has(d.id));
         if (available.length > 0) {
-          // Slight bias by setting while keeping both polarities always possible
-          const preferGood = Math.random() < (0.35 + state.setting * 0.06);
+          const preferGood = Math.random() < (0.18 + state.setting * 0.09);
           const pool = available.filter((d) => d.polarity === (preferGood ? 'good' : 'bad'));
           const def = pick(pool.length ? pool : available);
           const delta = randInt(def.plantDelta[0], def.plantDelta[1]);
-          const reelSym = def.plantTier === 'green' ? 'CLIP' : (def.plantTier === 'blue' ? 'MIC' : 'CHAT');
+          const reelSym = def.plantTier === 'blue' ? 'MIC' : 'CHAT';
           return {
             type: 'karma_plant',
             karmaDef: def,
@@ -2535,26 +2597,26 @@
             mult: null,
             favorDelta: def.plantFavor,
             reels: [reelSym, reelSym, reelSym],
-            chanceTenpai: def.plantTier === 'green',
-            payline: def.plantTier === 'green' ? '#00e676' : (def.plantTier === 'blue' ? '#3bb4ff' : null)
+            chanceTenpai: false,
+            payline: def.plantTier === 'blue' ? '#3bb4ff' : null
           };
         }
       }
     }
 
-    // Case 1: Already inside バズりRUSH中 (3ターン確変)
+    // Case 1: Already inside バズりRUSH中 (確変モード)
     if (state.mode === 'rush' && state.rushTurns > 0) {
-      const rushFlameChance = state.favor <= 25 ? 0.09 : (state.setting <= 2 ? 0.05 : 0.025);
-      if (state.subs >= 1000 && Math.random() < rushFlameChance) {
+      const rushFlameChance = state.favor <= 25 ? 0.12 : (state.setting <= 2 ? 0.09 : 0.05);
+      if (state.subs >= 500 && Math.random() < rushFlameChance) {
         return buildFlameOutcome(currentMonth, true);
       }
 
       const [minM, maxM] = cfg.rushMult;
-      const favorBonus = (state.favor - 50) * 0.0025;
-      const mult = clamp(randFloat(minM, maxM) + favorBonus, 1.5, 2.5);
-      const baseSubs = Math.max(state.subs, 5000);
+      const favorBonus = (state.favor - 50) * 0.002;
+      const mult = clamp(randFloat(minM, maxM) + favorBonus, 1.40, 2.35);
+      const baseSubs = Math.max(state.subs, 3000);
       const newSubs = Math.round(baseSubs * mult);
-      const delta = Math.max(newSubs - state.subs, 5000);
+      const delta = Math.max(newSubs - state.subs, 1500);
       const extended = Math.random() < cfg.rushExtend && currentMonth < 12;
       const ev = pick(EVENTS.rushLoop);
 
@@ -2567,7 +2629,7 @@
         chats: ev.chats,
         delta,
         mult,
-        favorDelta: randInt(4, 10),
+        favorDelta: randInt(3, 7),
         extended,
         reels: extended ? ['SEVEN', 'SEVEN', 'SEVEN'] : ['STAR', 'STAR', 'STAR'],
         chanceTenpai: true,
@@ -2580,23 +2642,30 @@
 
     // Favorability modifiers
     if (state.favor >= 70) {
-      w.rush += 4.5;
-      w.red += 3.5;
-      w.flame *= 0.6;
+      w.rush += 2.0;
+      w.red += 2.0;
+      w.flame *= 0.7;
     } else if (state.favor <= 30) {
-      w.white += 7;
-      w.flame *= 1.65;
+      w.white += 8;
+      w.flame *= 1.4;
     }
 
     // Flame recovery turn modifier
     if (state.mode === 'flame') {
       w.flame *= 1.25;
-      w.blue += 5;
+      w.blue += 3;
     }
 
-    // Protect Turn 1 or near-zero subs from Flameout
-    if (currentMonth === 1 || state.subs < 100) {
+    // Protect Turn 1 or ultra-low subs from Flameout
+    if (currentMonth === 1 || state.subs < 10) {
       w.flame = 0;
+    }
+
+    // 序盤 (1〜4ヶ月目 & 1,000人未満) は下積み期のため大バズ確率をシビアに抑制
+    if (currentMonth <= 4 && state.subs < 1000) {
+      w.rush *= 0.55;
+      w.red *= 0.65;
+      w.green *= 0.65;
     }
 
     const total = w.white + w.blue + w.green + w.red + w.rush + w.flame;
@@ -2618,26 +2687,24 @@
       const ev = pick(EVENTS.rushEnter);
       let delta;
       let mult = null;
-      if (state.subs < 8000) {
-        delta = randInt(9000, 26000);
+      if (state.subs < 1000) {
+        delta = randInt(4500, 9000);
+      } else if (state.subs < 10000) {
+        delta = randInt(9000, 18000);
       } else {
-        mult = randFloat(1.5, 2.0);
-        delta = Math.max(Math.round(state.subs * (mult - 1)) + randInt(5000, 15000), 15000);
-      }
-      if (currentMonth === 12) {
-        mult = randFloat(2.0, 2.5);
-        delta = Math.max(Math.round(Math.max(state.subs, 20000) * (mult - 1)) + 30000, 50000);
+        mult = randFloat(1.40, 1.75);
+        delta = Math.max(Math.round(state.subs * (mult - 1)) + randInt(4000, 10000), 12000);
       }
       return {
         type: 'rush_enter',
         tier: 'rainbow',
         tag: '🌈 バズりRUSH突入!!',
         title: ev.title,
-        desc: currentMonth === 12 ? '最終月に奇跡の大バズり炸裂!! 登録者が爆発的に急増!!' : ev.desc,
+        desc: currentMonth === 12 ? '最終月にアルゴリズムの大波を掴んだ!!' : ev.desc,
         chats: ev.chats,
         delta,
         mult,
-        favorDelta: randInt(10, 18),
+        favorDelta: randInt(9, 15),
         reels: ['SEVEN', 'SEVEN', 'SEVEN'],
         chanceTenpai: true,
         payline: 'rainbow'
@@ -2646,7 +2713,11 @@
 
     if (rolled === 'red') {
       const ev = pick(EVENTS.red);
-      const delta = randInt(10000, 30000);
+      // 1,000人〜1万人を超えたあたりから指数関数的に万単位で跳ねる設計
+      let delta;
+      if (state.subs < 1000) delta = randInt(9500, 15500);
+      else if (state.subs < 10000) delta = randInt(10000, 20000);
+      else delta = randInt(12000, 30000);
       return {
         type: 'buzz_red',
         category: ev.category || '神回・RUSH',
@@ -2657,7 +2728,7 @@
         chats: ev.chats,
         delta,
         mult: null,
-        favorDelta: randInt(6, 12),
+        favorDelta: randInt(6, 10),
         reels: ['CROWN', 'CROWN', 'CROWN'],
         chanceTenpai: true,
         payline: '#ff3d5a'
@@ -2666,7 +2737,10 @@
 
     if (rolled === 'green') {
       const ev = pick(EVENTS.green);
-      const delta = randInt(2000, 9500);
+      let delta;
+      if (state.subs < 1000) delta = randInt(100, 350);
+      else if (state.subs < 10000) delta = randInt(6000, 12000);
+      else delta = randInt(5000, 14000);
       return {
         type: 'buzz_green',
         tier: 'green',
@@ -2676,7 +2750,7 @@
         chats: ev.chats,
         delta,
         mult: null,
-        favorDelta: randInt(3, 8),
+        favorDelta: randInt(3, 7),
         reels: ['CLIP', 'CLIP', 'CLIP'],
         chanceTenpai: Math.random() < 0.65,
         payline: '#00e676'
@@ -2685,7 +2759,8 @@
 
     if (rolled === 'blue') {
       const ev = pick(EVENTS.blue);
-      const delta = randInt(150, 500);
+      // 序盤 (1〜4ヶ月目) や 1,000人未満は泥臭い +8〜+30人
+      const delta = (currentMonth <= 4 || state.subs < 1000) ? randInt(8, 30) : randInt(80, 300);
       const fakeTenpai = Math.random() < 0.25;
       return {
         type: 'normal_blue',
@@ -2696,16 +2771,16 @@
         chats: ev.chats,
         delta,
         mult: null,
-        favorDelta: randInt(1, 5),
+        favorDelta: randInt(1, 4),
         reels: fakeTenpai ? ['MIC', 'MIC', 'CHAT'] : ['MIC', 'MIC', 'MIC'],
         chanceTenpai: fakeTenpai,
         payline: '#3bb4ff'
       };
     }
 
-    // Normal White (+10 ~ +140)
+    // 通常（白）：序盤や底辺期は +1〜+10人（再生数1桁の修羅）
     const ev = pick(EVENTS.white);
-    const delta = randInt(10, 140);
+    const delta = (currentMonth <= 4 || state.subs < 1000) ? randInt(1, 10) : randInt(10, 80);
     return {
       type: 'normal_white',
       tier: 'white',
@@ -2723,11 +2798,40 @@
   }
 
   function buildFlameOutcome(currentMonth, fromRush) {
+    const cfg = SETTING_CONFIG[state.setting];
     const ev = pick(EVENTS.flame);
-    const lossRatio = randFloat(0.30, 0.60);
+
+    // 炎上BAN（アカウント永久凍結）判定：連続炎上や低好感度ほど高リスク！
+    const baseBp = fromRush
+      ? 0.12
+      : (state.mode === 'flame' ? 0.32 : (state.favor <= 25 ? 0.20 : 0.13));
+    const isBan = currentMonth >= 3 && Math.random() < (baseBp * cfg.banMul);
+
+    if (isBan) {
+      return {
+        type: 'flame',
+        isBan: true,
+        category: ev.category === 'コラボ炎上' ? 'コラボ炎上' : '炎上BAN',
+        tier: 'flame',
+        tag: '🚫 炎上BAN・アカウント永久凍結',
+        title: fromRush ? `調子に乗って炎上！${ev.title}` : ev.title,
+        desc: `${ev.desc} 重大な規約違反と認定されアカウント永久凍結…！`,
+        chats: ['あ、画面真っ暗になった', 'チャンネルごと永久凍結ｗｗｗ', '一発BANで配信者人生終了…'],
+        delta: -state.subs,
+        lossPct: 100,
+        mult: null,
+        favorDelta: -40,
+        reels: ['SKULL', 'SKULL', 'SKULL'],
+        chanceTenpai: false,
+        payline: '#ff2525'
+      };
+    }
+
+    const lossRatio = randFloat(0.42, 0.75);
     const lost = Math.max(1, Math.round(state.subs * lossRatio));
     return {
       type: 'flame',
+      isBan: false,
       category: ev.category || '炎上',
       tier: 'flame',
       tag: '💀 炎上フリーズ',
@@ -2737,7 +2841,7 @@
       delta: -lost,
       lossPct: Math.round(lossRatio * 100),
       mult: null,
-      favorDelta: -randInt(16, 28),
+      favorDelta: -randInt(18, 30),
       reels: ['SKULL', 'SKULL', 'SKULL'],
       chanceTenpai: false,
       payline: '#ff2525'
@@ -2778,32 +2882,39 @@
     els.eventDesc.textContent = isRushTurn ? '確変モード継続！どこまで登録者が跳ね上がるか！？' : '何が起きるか！？運命のリールが回る…';
 
     if (outcome.type === 'flame' || (outcome.type === 'karma_payoff' && outcome.polarity === 'bad')) {
-      // ===== FLAMEOUT / BAD KARMA FREEZE DRAMA =====
+      // ===== FLAMEOUT / BAD KARMA / PERMANENT BAN DRAMA =====
       await sleep(300);
       sound.stopReelLoop();
-      els.freezeWarning.textContent = outcome.type === 'karma_payoff' ? '💀 伏線回収・因果応報 💀' : '⚠ 炎上フリーズ ⚠';
-      els.freezeSub.textContent = outcome.type === 'karma_payoff' ? 'PAST KARMA HAS RETURNED' : 'EMERGENCY CANCEL ALERT';
-      els.freezeCurtain.classList.add('active');
-      await sleep(580);
+      if (outcome.isBan) {
+        els.freezeWarning.textContent = '🚫 ACCOUNT FROZEN 🚫';
+        els.freezeSub.textContent = '炎上BAN — アカウント永久凍結';
+        els.freezeCurtain.classList.add('active', 'ban-mode');
+      } else {
+        els.freezeWarning.textContent = outcome.type === 'karma_payoff' ? '💀 伏線回収・因果応報 💀' : '⚠ 炎上フリーズ ⚠';
+        els.freezeSub.textContent = outcome.type === 'karma_payoff' ? 'PAST KARMA HAS RETURNED' : 'EMERGENCY CANCEL ALERT';
+        els.freezeCurtain.classList.add('active');
+      }
+      await sleep(540);
 
       els.freezeCurtain.classList.add('show-text');
-      if (outcome.type === 'karma_payoff') sound.playKarmaBad();
+      if (outcome.isBan) sound.playBanEnd();
+      else if (outcome.type === 'karma_payoff') sound.playKarmaBad();
       else sound.playFlameFreezeImpact();
       triggerShake(true);
       slot.startReverseGlitch();
       setLamps(['red', 'red', 'red']);
-      await sleep(640);
+      await sleep(outcome.isBan ? 920 : 620);
 
-      els.freezeCurtain.classList.remove('active', 'show-text');
+      els.freezeCurtain.classList.remove('active', 'show-text', 'ban-mode');
       triggerFlash('red');
       triggerShake(true);
 
       slot.stopReel(2, 'SKULL');
       sound.playReelStop(0, false, false);
-      await sleep(150);
+      await sleep(140);
       slot.stopReel(1, 'SKULL');
       sound.playReelStop(1, false, false);
-      await sleep(170);
+      await sleep(160);
       slot.stopReel(0, 'SKULL');
       sound.playReelStop(2, false, false);
       slot.setPayline('#ff2525');
@@ -2864,9 +2975,18 @@
     }
 
     // Apply State Changes
-    state.subs = Math.max(0, state.subs + outcome.delta);
-    if (state.subs > state.peakSubs) state.peakSubs = state.subs;
-    if (!state.millionMonth && state.subs >= 1000000) state.millionMonth = currentMonth;
+    const prevSubs = state.subs;
+    if (outcome.isBan) {
+      state.isBanned = true;
+      state.banMonth = currentMonth;
+      state.subsBeforeBan = prevSubs;
+      state.peakSubs = Math.max(state.peakSubs, prevSubs);
+      state.subs = 0;
+    } else {
+      state.subs = Math.max(0, state.subs + outcome.delta);
+      if (state.subs > state.peakSubs) state.peakSubs = state.subs;
+      if (!state.millionMonth && state.subs >= 1000000) state.millionMonth = currentMonth;
+    }
     state.favor = clamp(state.favor + outcome.favorDelta, 0, 100);
     state.history.push(state.subs);
 
@@ -2901,12 +3021,16 @@
       if (outcome.type === 'flame') return '炎上';
       return '通常';
     })();
-    const isFlameEvent = outcome.type === 'flame' || !!outcome.setFlame;
+    const isFlameEvent = outcome.type === 'flame' || !!outcome.setFlame || !!outcome.isBan;
     const cleanLogTitle = outcome.title
       .replace(/（\+2T継続!!）/g, '')
       .replace(/【伏線回収】/g, '')
       .replace(/^調子に乗って炎上！/, '')
       .trim();
+
+    if (outcome.isBan) {
+      state.banReasonTitle = cleanLogTitle;
+    }
 
     state.playHistory.push({
       month: currentMonth,
@@ -2914,6 +3038,7 @@
       rawTitle: outcome.title,
       category: resolvedCategory,
       isFlame: isFlameEvent,
+      isBan: !!outcome.isBan,
       isCollabSuccess: resolvedCategory === 'コラボ成功' || (outcome.type === 'karma_payoff' && outcome.karmaDef && outcome.karmaDef.id === 'collab_help'),
       isCollabFlame: resolvedCategory === 'コラボ炎上',
       isKarmaPayoff: outcome.type === 'karma_payoff',
@@ -2941,14 +3066,14 @@
     }
 
     // Update Mode & RUSH Counter
-    if (outcome.type === 'flame' || outcome.setFlame) {
+    if (outcome.type === 'flame' || outcome.setFlame || outcome.isBan) {
       state.flameCount++;
       state.mode = 'flame';
       state.rushTurns = 0;
     } else if (outcome.type === 'rush_enter' || outcome.enterRush) {
       state.rushCount++;
       state.mode = 'rush';
-      state.rushTurns = 3;
+      state.rushTurns = outcome.rushLen || 3;
     } else if (outcome.type === 'rush_loop') {
       state.rushTurns--;
       if (outcome.extended) {
@@ -2966,7 +3091,10 @@
     els.eventCard.className = `event-card tier-${outcome.tier}`;
     els.eventTag.textContent = outcome.tag;
 
-    if (outcome.delta >= 0) {
+    if (outcome.isBan) {
+      els.eventDelta.textContent = `永久凍結 (-${fmtNum(state.subsBeforeBan)}人)`;
+      els.eventDelta.className = 'event-delta delta-neg';
+    } else if (outcome.delta >= 0) {
       const multText = outcome.mult ? `×${outcome.mult.toFixed(2)}倍 ` : '';
       els.eventDelta.textContent = `${multText}+${fmtNum(outcome.delta)}人`;
       els.eventDelta.className = `event-delta ${outcome.delta >= 10000 ? 'delta-big' : 'delta-pos'}`;
@@ -2978,9 +3106,18 @@
     els.eventTitle.textContent = outcome.title;
     const favSign = outcome.favorDelta >= 0 ? `+${outcome.favorDelta}%` : `${outcome.favorDelta}%`;
     els.eventDesc.textContent = `${outcome.desc}（好感度 ${favSign}）`;
-    renderChat(outcome.chats, outcome.type === 'flame' || outcome.setFlame);
+    renderChat(outcome.chats, outcome.type === 'flame' || outcome.setFlame || outcome.isBan);
 
-    animateSubsTo(state.subs, outcome.delta < 0);
+    animateSubsTo(state.subs, outcome.delta < 0 || outcome.isBan);
+
+    // 炎上BAN発生時はそのターンで強制終了→Dランクリザルトへ移行
+    if (outcome.isBan) {
+      updateHUD();
+      await sleep(850);
+      state.isSpinning = false;
+      enterResultScreen();
+      return;
+    }
 
     // Advance month
     state.month++;
@@ -3084,6 +3221,15 @@
       recoveredAfterWorstFlame
     } = summary;
 
+    // 0. 炎上BAN（Dランク・アカウント永久凍結）
+    if (state.isBanned) {
+      const banEvt = shortEventLabel(state.banReasonTitle || (worstFlame ? worstFlame.title : '大炎上'), 12);
+      if (state.subsBeforeBan >= 10000) {
+        return `【緊急号外】登録者${fmtCompact(state.subsBeforeBan)}の配信者、${state.banMonth}ヶ月目「${banEvt}」で永久BAN`;
+      }
+      return `【悲報】活動${state.banMonth}ヶ月目で一発退場！「${banEvt}」によりアカウント永久凍結`;
+    }
+
     // 1. 3連続以上の大炎上（最優先で必ず見出しに反映）
     if (maxFlameStreak >= 3) {
       if (recoveredAfterWorstFlame || state.subs >= 100000) {
@@ -3106,24 +3252,20 @@
       return `【放送事故】${collabFlame.month}ヶ月目のコラボ大炎上が致命傷…最終${finalCompact}で幕引き`;
     }
 
-    // 4. 炎上2回以上（必ず見出しで炎上に触れる）
-    if (totalFlames >= 2) {
-      if (state.subs >= 1000000) {
-        return `【怪物】計${totalFlames}度の炎上を跳ね除け金の盾達成！登録者${finalCompact}の伝説`;
+    // 4. Sランク（100万人超え・上位0.03%の奇跡！）
+    if (state.subs >= 1000000) {
+      if (bestGain) {
+        return `【上位0.03%の奇跡】${bestGain.month}ヶ月目「${shortEventLabel(bestGain.title, 11)}」で覚醒！金の盾・${finalCompact}突破`;
       }
+      return `【上位0.03%の奇跡】底辺から12ヶ月で金の盾・${finalCompact}達成の怪物`;
+    }
+
+    // 5. 炎上2回以上（必ず見出しで炎上に触れる）
+    if (totalFlames >= 2) {
       if (state.subs >= 100000) {
         return `【不死鳥】度重なる${totalFlames}度の炎上から生還！銀の盾・${finalCompact}達成`;
       }
       return `【波乱】${worstFlame.month}ヶ月目「${shortEventLabel(worstFlame.title, 11)}」など${totalFlames}度の炎上…最終${finalCompact}`;
-    }
-
-    // 5. 100万人達成（実イベント名ベース）
-    if (state.subs >= 1000000) {
-      const mText = state.millionMonth && state.millionMonth <= 6 ? 'わずか半年' : `${state.millionMonth || 12}ヶ月`;
-      if (bestGain) {
-        return `【伝説】${bestGain.month}ヶ月目「${shortEventLabel(bestGain.title, 12)}」で覚醒！金の盾・${finalCompact}突破`;
-      }
-      return `【伝説】国内約500人の怪物！底辺から${mText}で金の盾・${finalCompact}突破`;
     }
 
     // 6. 1回の致命的炎上で全盛期から大幅転落
@@ -3136,26 +3278,31 @@
       return `【美談】${goodKarmaPayoff.karmaPlantMonth}ヶ月目の伏線回収が爆発！銀の盾・${finalCompact}突破`;
     }
 
-    // 8. 10万人以上（最大の伸びイベント名を明記）
+    // 8. Aランク（10万人以上・銀の盾・実質大成功ライン）
     if (state.subs >= 100000 && bestGain) {
-      return `【躍進】${bestGain.month}ヶ月目「${shortEventLabel(bestGain.title, 12)}」が爆発！銀の盾・${finalCompact}達成`;
+      return `【大成功】${bestGain.month}ヶ月目「${shortEventLabel(bestGain.title, 12)}」が爆発！銀の盾・${finalCompact}達成`;
     }
 
-    // 9. 1,000人以上（最大の伸びイベント名を明記）
-    if (state.subs >= 1000 && bestGain && bestGain.delta >= 1000) {
-      return `【突破】${bestGain.month}ヶ月目「${shortEventLabel(bestGain.title, 12)}」で上位35%超え！最終${finalCompact}`;
+    // 9. Bランク（1万人以上・中堅配信者）
+    if (state.subs >= 10000 && bestGain) {
+      return `【中堅躍進】${bestGain.month}ヶ月目「${shortEventLabel(bestGain.title, 12)}」で波に乗り${finalCompact}到達`;
     }
 
-    // 10. 1,000人未満
+    // 10. C+ランク（1,000人突破）
+    if (state.subs >= 1000 && bestGain && bestGain.delta >= 500) {
+      return `【収益化突破】${bestGain.month}ヶ月目「${shortEventLabel(bestGain.title, 11)}」で千人の壁超え！最終${fmtNum(state.subs)}人`;
+    }
+
+    // 11. Cランク（1,000人未満・収益化未達成の底辺）
     if (worstFlame) {
-      return `【無念】${worstFlame.month}ヶ月目の炎上も響き…登録者${fmtNum(state.subs)}人で幕引き`;
+      return `【無念】${worstFlame.month}ヶ月目の炎上も響き収益化未達…登録者${fmtNum(state.subs)}人で幕引き`;
     }
-    return `【哀愁】7割が消える修羅の道に飲まれ…登録者${fmtNum(state.subs)}人で静かに幕引き`;
+    return `【現実の壁】再生数1桁の修羅を抜け出せず…登録者${fmtNum(state.subs)}人で収益化未達のまま終了`;
   }
 
   function generateWikiBiography(summary) {
     const parts = [];
-    const finalRank = getRank(state.subs);
+    const finalRank = state.isBanned ? BAN_RANK : getRank(state.subs);
     const {
       bestGain,
       worstFlame,
@@ -3177,10 +3324,22 @@
         parts.push(`底辺0人から活動を開始し、${bestGain.month}ヶ月目の「${bestGain.title}」（+${fmtNum(bestGain.delta)}人）で大きく注目された。`);
       }
     } else {
-      parts.push('登録者0人の底辺から地道に配信を続けたが、年間を通じて目立ったバズは起きなかった。');
+      parts.push('登録者0人・再生数1桁の底辺から地道に配信を続けたが、目立ったバズには恵まれなかった。');
     }
 
-    // 2. 炎上・連続炎上・コラボ炎上・伏線回収（実履歴と100%一致させる）
+    // 2. 炎上BAN・連続炎上・コラボ炎上・伏線回収（実履歴と100%一致）
+    if (state.isBanned) {
+      const streakPrefix = maxFlameStreak >= 3
+        ? `${streakStart}〜${streakEnd}ヶ月目に前代未聞の${maxFlameStreak}ヶ月連続大炎上という地獄を味わい、`
+        : (totalFlames >= 2 ? `計${totalFlames}度の炎上騒動の末、` : '');
+      const collabText = collabFlame && collabFlame.month === state.banMonth
+        ? `${state.banMonth}ヶ月目のコラボ配信「${state.banReasonTitle}」で大炎上を起こし`
+        : `${state.banMonth}ヶ月目の「${state.banReasonTitle}」が致命傷となり`;
+      parts.push(`しかし${streakPrefix}${collabText}、アカウント永久凍結（Dランク）で強制終了となった。`);
+      parts.push(`凍結直前の登録者数は${fmtNum(state.subsBeforeBan)}人（全盛期${fmtNum(state.peakSubs)}人）だった。`);
+      return parts.join('');
+    }
+
     if (maxFlameStreak >= 3) {
       const outcomeClause = recoveredAfterWorstFlame
         ? 'が、奇跡的に立て直した'
@@ -3206,14 +3365,16 @@
       parts.push(`さらに${goodKarmaPayoff.month}ヶ月目には${goodKarmaPayoff.karmaPlantMonth}ヶ月目の伏線回収「${goodKarmaPayoff.title}」が炸裂した。`);
     }
 
-    // 炎上が2回以上あった上でコラボ炎上がまだ未言及なら補足しない（文字数超過防止）が、
-    // 3連発炎上の中にコラボ炎上が含まれる場合は事実として一言添える
     if (maxFlameStreak >= 3 && collabFlame) {
       parts.push(`中でも${collabFlame.month}ヶ月目のコラボ配信での大炎上は痛手となった。`);
     }
 
-    // 3. 最終結果（事実の数値＋国内上位割合）
-    parts.push(`最終的に登録者${fmtNum(state.subs)}人（${finalRank.tierStat}）で12ヶ月を終えた。`);
+    // 3. 最終結果（Sランクは上位0.03%の奇跡を明記）
+    if (state.subs >= 1000000) {
+      parts.push(`最終的に登録者${fmtNum(state.subs)}人へ到達し、現実のYouTube全チャンネルの上位0.03%の奇跡を成し遂げた。`);
+    } else {
+      parts.push(`最終的に登録者${fmtNum(state.subs)}人（${finalRank.shortStat}）で12ヶ月を終えた。`);
+    }
 
     return parts.join('');
   }
@@ -3248,27 +3409,33 @@
   }
 
   function enterResultScreen() {
-    if (state.subs > state.bestSubs) {
+    if (!state.isBanned && state.subs > state.bestSubs) {
       state.bestSubs = state.subs;
       saveBest();
       updateBestLabel();
     }
 
     const summary = analyzePlayHistory();
-    const finalRank = getRank(state.subs);
-    const peakRank = getRank(Math.max(state.peakSubs, state.subs));
+    const finalRank = state.isBanned ? BAN_RANK : getRank(state.subs);
+    const peakRank = getRank(Math.max(state.peakSubs, state.subsBeforeBan, state.subs));
     const cfg = SETTING_CONFIG[state.setting];
     const headline = generateTabloidHeadline(summary);
     const bio = generateWikiBiography(summary);
 
-    els.resultKicker.textContent = '📰 12ヶ月間の配信活動が終了！人物記事が公開されました';
-    els.resultRankTitle.textContent = `【${finalRank.grade}】${finalRank.title}`;
-    els.resultPercentile.textContent = `📊 国内目安：${finalRank.tierStat}`;
+    els.resultKicker.textContent = state.isBanned
+      ? `🚫 活動${state.banMonth}ヶ月目で強制終了（炎上BAN・永久凍結）`
+      : '📰 12ヶ月間の配信活動が終了！人物記事が公開されました';
+    els.resultRankTitle.textContent = `【${finalRank.grade}ランク】${finalRank.title}`;
+    els.resultPercentile.textContent = state.subs >= 1000000
+      ? `🏆 ${finalRank.tierStat}`
+      : `📊 ${finalRank.tierStat}`;
 
     drawResultCard(finalRank, peakRank, cfg, headline, bio, summary);
     render5chThread(finalRank, peakRank, cfg, summary);
     showScreen('result');
-    sound.playResultReveal(state.subs >= 100000 || state.setting >= 5);
+    if (!state.isBanned) {
+      sound.playResultReveal(state.subs >= 100000 || state.setting >= 5);
+    }
   }
 
   /* =========================================================
@@ -3287,7 +3454,11 @@
     // ================= BAND 1: 上部・週刊誌スクープ見出し帯 (0..136) =================
     const topH = 136;
     const headGrad = ctx.createLinearGradient(0, 0, W, topH);
-    if (state.subs >= 1000000) {
+    if (state.isBanned) {
+      headGrad.addColorStop(0, '#63000e');
+      headGrad.addColorStop(0.55, '#210308');
+      headGrad.addColorStop(1, '#4f0013');
+    } else if (state.subs >= 1000000) {
       headGrad.addColorStop(0, '#1e1040');
       headGrad.addColorStop(0.5, '#591243');
       headGrad.addColorStop(1, '#122952');
@@ -3311,8 +3482,8 @@
     }
     ctx.restore();
 
-    // Bottom Yellow Tabloid Accent Bar
-    ctx.fillStyle = '#ffd000';
+    // Bottom Yellow/Red Tabloid Accent Bar
+    ctx.fillStyle = state.isBanned ? '#ff2525' : '#ffd000';
     ctx.fillRect(0, topH - 5, W, 5);
 
     // Top Micro Badges
@@ -3332,7 +3503,7 @@
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillText('独占スクープ', 201, 26);
+    ctx.fillText(state.isBanned ? '緊急号外!!' : '独占スクープ', 201, 26);
 
     ctx.textAlign = 'right';
     ctx.font = '700 13.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
@@ -3368,28 +3539,28 @@
     ctx.stroke();
 
     // Infobox Header Band
-    ctx.fillStyle = state.subs >= 1000000 ? '#7a1c4b' : '#1b385e';
+    ctx.fillStyle = state.isBanned ? '#b91c1c' : (state.subs >= 1000000 ? '#7a1c4b' : '#1b385e');
     ctx.beginPath();
     ctx.roundRect(bx + 6, ibY + 6, bw - 12, 44, 6);
     ctx.fill();
 
     ctx.textAlign = 'center';
-    ctx.font = '900 22px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.font = '900 21.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(`【${finalRank.grade}】${finalRank.title}`, W / 2, ibY + 28, bw - 28);
+    ctx.fillText(`【${finalRank.grade}ランク】${finalRank.title}`, W / 2, ibY + 28, bw - 28);
 
     // 2x2 Big Stat Grid inside Infobox (with Real-World Domestic Percentile!)
     const gridCells = [
       {
-        label: '最終チャンネル登録者数（12ヶ月）',
-        val: `${fmtNum(state.subs)}人`,
-        color: '#0b3d91',
+        label: state.isBanned ? `最終登録者数（${state.banMonth}ヶ月目でBAN）` : '最終チャンネル登録者数（12ヶ月）',
+        val: state.isBanned ? `0人 (BAN前:${fmtCompact(state.subsBeforeBan)})` : `${fmtNum(state.subs)}人`,
+        color: state.isBanned ? '#c1121f' : '#0b3d91',
         big: true
       },
       {
-        label: '国内上位割合の目安',
+        label: state.subs >= 1000000 ? '🏆 リアル達成率（奇跡枠）' : 'リアルYouTube基準の目安',
         val: finalRank.tierStat,
-        color: state.subs >= 100000 ? '#b85000' : '#1c2430',
+        color: state.isBanned ? '#c1121f' : (state.subs >= 100000 ? '#b85000' : '#1c2430'),
         big: false
       },
       {
@@ -3554,11 +3725,11 @@
     ctx.textAlign = 'left';
     ctx.font = '800 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#202122';
-    ctx.fillText('図1：12ヶ月間の登録者推移', bx + 14, figY + 20);
+    ctx.fillText(state.isBanned ? `図1：活動${state.banMonth}ヶ月間の登録者推移` : '図1：12ヶ月間の登録者推移', bx + 14, figY + 20);
 
     ctx.textAlign = 'right';
     ctx.font = '800 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#0b3d91';
+    ctx.fillStyle = state.isBanned ? '#c1121f' : '#0b3d91';
     ctx.fillText(`PEAK: ${fmtNum(state.peakSubs)}人`, bx + bw - 14, figY + 20);
 
     const pX = bx + 20;
@@ -3590,7 +3761,7 @@
     ctx.lineTo(pX, pY + pH);
     ctx.closePath();
     const chartFill = ctx.createLinearGradient(0, pY, 0, pY + pH);
-    chartFill.addColorStop(0, 'rgba(51, 102, 204, 0.30)');
+    chartFill.addColorStop(0, state.isBanned ? 'rgba(217, 4, 41, 0.30)' : 'rgba(51, 102, 204, 0.30)');
     chartFill.addColorStop(1, 'rgba(51, 102, 204, 0.02)');
     ctx.fillStyle = chartFill;
     ctx.fill();
@@ -3603,7 +3774,7 @@
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     });
-    ctx.strokeStyle = '#2b5cc4';
+    ctx.strokeStyle = state.isBanned ? '#d90429' : '#2b5cc4';
     ctx.lineWidth = 3.5;
     ctx.stroke();
 
@@ -3612,11 +3783,19 @@
       if (i === 0) return;
       const x = pX + (i / totalSlots) * pW;
       const y = pY + pH - (v / maxVal) * pH;
-      ctx.fillStyle = '#2b5cc4';
+      const isBanDot = state.isBanned && i === lastIdx;
+      ctx.fillStyle = isBanDot ? '#d90429' : '#2b5cc4';
       ctx.beginPath();
-      ctx.arc(x, y, i === lastIdx ? 4.5 : 3.0, 0, Math.PI * 2);
+      ctx.arc(x, y, isBanDot ? 5.5 : (i === lastIdx ? 4.5 : 3.0), 0, Math.PI * 2);
       ctx.fill();
     });
+
+    if (state.isBanned) {
+      ctx.font = '900 14px sans-serif';
+      ctx.fillStyle = '#d90429';
+      ctx.textAlign = 'left';
+      ctx.fillText('✕ 永久凍結', Math.min(lastX + 8, bx + bw - 92), pY + pH - 10);
+    }
 
     // Month axis ticks
     ctx.textAlign = 'center';
@@ -3672,20 +3851,20 @@
 
     // スレタイ（playHistory の事実と100%一致）
     let threadTitle;
-    if (maxFlameStreak >= 3) {
+    if (state.isBanned) {
+      threadTitle = `【悲報】${state.banMonth}ヶ月目に「${shortEventLabel(state.banReasonTitle, 12)}」でアカウント永久凍結された配信者ｗｗ ★1`;
+    } else if (maxFlameStreak >= 3) {
       threadTitle = `【悲報】${streakStart}〜${streakEnd}ヶ月目に${maxFlameStreak}連続大炎上をやらかした配信者の末路ｗｗｗ ★1`;
     } else if (totalFlames >= 3) {
       threadTitle = `【炎上】1年で${totalFlames}回も炎上した問題児配信者（最終${fmtCompact(state.subs)}）を語るスレ ★1`;
     } else if (collabFlame) {
       threadTitle = `【放送事故】${collabFlame.month}ヶ月目のコラボ配信で大炎上した配信者の現在（最終${fmtCompact(state.subs)}） ★1`;
     } else if (state.subs >= 1000000) {
-      threadTitle = `【速報】上位0.1%の壁を突破！登録者${fmtCompact(state.subs)}達成した化け物配信者ｗｗｗ ★1`;
+      threadTitle = `【奇跡】上位0.03%の壁を突破！金の盾（${fmtCompact(state.subs)}）達成した怪物配信者ｗｗｗ ★1`;
     } else if (state.subs >= 100000) {
-      threadTitle = `【朗報】12ヶ月で銀の盾（${fmtCompact(state.subs)}・上位0.5%）達成した配信者 ★1`;
-    } else if (state.subs < 100) {
-      threadTitle = `【哀報】7割が消える100人未満の沼から出られなかった配信者（${fmtNum(state.subs)}人） ★1`;
+      threadTitle = `【大成功】12ヶ月で銀の盾（${fmtCompact(state.subs)}・上位0.5%）達成した配信者 ★1`;
     } else if (state.subs < 1000) {
-      threadTitle = `【哀報】12ヶ月配信して登録者${fmtNum(state.subs)}人の底辺配信者、発見される ★1`;
+      threadTitle = `【現実】再生数1桁の修羅を抜け出せず…登録者${fmtNum(state.subs)}人の底辺配信者 ★1`;
     } else {
       threadTitle = `【実況】12ヶ月で「${finalRank.title}」になった配信者を語るスレ ★1`;
     }
@@ -3695,8 +3874,10 @@
     const plantedBad = state.karmaFlags.find((k) => k.polarity === 'bad');
     const plantedGood = state.karmaFlags.find((k) => k.polarity === 'good');
 
-    // レス1: プレイ全体の最大のトピック（連続炎上／コラボ炎上／伏線／最終成績）
-    if (maxFlameStreak >= 3) {
+    // レス1: プレイ全体の最大のトピック（BAN／連続炎上／コラボ炎上／伏線／最終成績）
+    if (state.isBanned) {
+      posts.push(`登録者${fmtNum(state.subsBeforeBan)}人まで伸ばしたのに${state.banMonth}ヶ月目の「${state.banReasonTitle}」で永久凍結（Dランク）とか一発退場すぎて草`);
+    } else if (maxFlameStreak >= 3) {
       posts.push(`${streakStart}〜${streakEnd}ヶ月目の${maxFlameStreak}ヶ月連続大炎上リアルタイムで見てたけどマジで地獄絵図だったよなｗｗ 最終${fmtNum(state.subs)}人とかよく心折れなかったな`);
     } else if (collabFlame) {
       posts.push(`${collabFlame.month}ヶ月目のコラボ配信「${collabFlame.title}」でガチ大炎上したの忘れられんｗｗ 最終${fmtNum(state.subs)}人か`);
@@ -3704,8 +3885,8 @@
       posts.push(`${plantedBad.month}ヶ月目に${plantedBad.chipLabel}やってたくせに最終的に「${finalRank.title}」になってて草`);
     } else if (plantedGood && state.subs >= 100000) {
       posts.push(`${plantedGood.month}ヶ月目の${plantedGood.chipLabel}から見守ってた古参だけど、ここまでデカくなって普通に泣いたわ`);
-    } else if (state.subs < 100) {
-      posts.push(`7割が100人未満で消えるってマジだったんだな…1年間やって${fmtNum(state.subs)}人は現実突きつけられすぎて草`);
+    } else if (state.subs < 1000) {
+      posts.push(`再生数1桁・身内しか見てない地獄から抜け出せず${fmtNum(state.subs)}人フィニッシュか…これがリアルYouTubeの厳しさだよな`);
     } else {
       posts.push(`0人スタートで12ヶ月で${fmtNum(state.subs)}人（${finalRank.title}）か、なかなか濃い1年だったな`);
     }
@@ -3715,30 +3896,34 @@
       const collabPrefix = bestGain.isCollabSuccess ? 'コラボ配信の' : '';
       posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>一番伸びた${bestGain.month}ヶ月目の${collabPrefix}「${bestGain.title}」（+${fmtNum(bestGain.delta)}人）は普通に神回だったよな`);
     } else {
-      posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>12ヶ月通して1回も大きくバズらず終わってて草、逆に平和な配信者人生だな`);
+      posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>12ヶ月通して1回もアルゴリズムに拾われず終わってて草、これが現実か…`);
     }
 
     // レス3: 一番炎上した月のイベント名＆炎上回数（playHistory.worstFlame / totalFlames を厳密参照）
-    if (worstFlame) {
+    if (state.isBanned) {
+      posts.push(`てか${state.banMonth}ヶ月目で即チャンネル消滅は容赦なさすぎるだろ…炎上中のリスク甘く見たら一瞬で終わるなこれ`);
+    } else if (worstFlame) {
       const streakNote = maxFlameStreak >= 2 ? `しかも${maxFlameStreak}連続炎上含む計${totalFlames}回とか` : (totalFlames >= 2 ? `計${totalFlames}回炎上って` : '');
-      posts.push(`${worstFlame.month}ヶ月目の「${worstFlame.title}」で${worstFlame.lossPct}%（${fmtNum(worstFlame.delta)}人）減ったのエグすぎだろ…${streakNote}よく引退しなかったなｗ`);
+      posts.push(`${worstFlame.month}ヶ月目の「${worstFlame.title}」で${worstFlame.lossPct}%（${fmtNum(worstFlame.delta)}人）減ったのエグすぎだろ…${streakNote}よくBANされなかったなｗ`);
     } else {
       posts.push(`てか12ヶ月間1回も炎上ゼロで完走したのマジで偉すぎだろ、クリーンな配信者の鑑だわ`);
     }
 
     // レス4: 伏線回収の事実 OR リアル国内上位割合への反応
-    if (badKarmaPayoff && (!worstFlame || badKarmaPayoff.month !== worstFlame.month)) {
+    if (!state.isBanned && badKarmaPayoff && (!worstFlame || badKarmaPayoff.month !== worstFlame.month)) {
       posts.push(`${badKarmaPayoff.month}ヶ月目の炎上回収キレイすぎてワロタ、${badKarmaPayoff.karmaPlantMonth}ヶ月目の悪行しっかり掘られてて特定班こわすぎ`);
     } else if (goodKarmaPayoff) {
       posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>${goodKarmaPayoff.month}ヶ月目の伏線回収（${goodKarmaPayoff.karmaPlantMonth}ヶ月目の善行）ほんと神展開だったな、古参が報われる世界いいわ`);
-    } else if (state.subs >= 1000000) {
-      posts.push(`国内約500チャンネルしかいない上位0.1%の金の盾ラインを1年で突破とか完全にバケモノだろｗｗ`);
-    } else if (state.subs >= 100000) {
-      posts.push(`銀の盾・上位0.5%ってリアルに考えたらめちゃくちゃ上位の勝ち組だよな、普通に尊敬するわ`);
-    } else if (state.subs >= 1000) {
-      posts.push(`1,000人突破の上位35%ライン超えてる時点で7割の脱落組より圧倒的に上なんだよな`);
+    } else if (!state.isBanned && state.subs >= 1000000) {
+      posts.push(`現実のYouTube全チャンネルの上位0.03%の奇跡を1年で引き当てるとか完全にバケモノだろｗｗ スクショ案件だわ`);
+    } else if (!state.isBanned && state.subs >= 100000) {
+      posts.push(`銀の盾・上位0.5%ってリアルに考えたら実質的な大成功ラインだよな、普通に勝ち組だわ`);
+    } else if (!state.isBanned && state.subs >= 10000) {
+      posts.push(`中堅配信者（1万人超え）まで行けば十分食っていけるラインだよな、上出来だろ`);
+    } else if (state.isBanned) {
+      posts.push(`全盛期${fmtNum(state.peakSubs)}人まで行った記憶だけはネット民の心に残ったな…合掌`);
     } else {
-      posts.push(`やっぱYouTubeは修羅の道だな…1,000人（上位35%）の壁が遠すぎるわ`);
+      posts.push(`やっぱYouTubeは修羅の道だな…1,000人（収益化ライン）の壁がリアルに遠すぎるわ`);
     }
 
     // レス5: 裏設定（才能設定1〜6）バレのオチ
@@ -3796,11 +3981,14 @@
   els.btnPostX.addEventListener('click', () => {
     const summary = analyzePlayHistory();
     const headline = generateTabloidHeadline(summary);
-    const finalRank = getRank(state.subs);
+    const finalRank = state.isBanned ? BAN_RANK : getRank(state.subs);
     const shareUrl = getLiveShareUrl();
+    const statLine = state.isBanned
+      ? `結果：【Dランク】活動${state.banMonth}ヶ月目で炎上BAN・永久凍結（BAN前:${fmtNum(state.subsBeforeBan)}人）`
+      : `最終登録者数：${fmtNum(state.subs)}人（【${finalRank.grade}】${finalRank.tierStat}）`;
     const text = [
       `📰 ${headline}`,
-      `最終登録者数：${fmtNum(state.subs)}人（${finalRank.tierStat}）`,
+      statLine,
       `裏で引いていた才能設定：設定${state.setting}（${SETTING_CONFIG[state.setting].nick}）`,
       `#登録者100万人スロット`
     ].join('\n');
