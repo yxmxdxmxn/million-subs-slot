@@ -2125,6 +2125,13 @@
     return RANKS.find((r) => subs >= r.min) || RANKS[RANKS.length - 1];
   }
 
+  function getLiveShareUrl() {
+    if (window.location && /^https?:$/.test(window.location.protocol)) {
+      return window.location.origin + window.location.pathname;
+    }
+    return '';
+  }
+
   /* =========================================================
      MAIN GAME CONTROLLER
      ========================================================= */
@@ -3624,10 +3631,15 @@
     ctx.fillStyle = '#141926';
     ctx.fillRect(0, 788, W, 32);
 
+    const liveUrl = getLiveShareUrl();
+    const creditLabel = liveUrl
+      ? liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+      : `カテゴリ: ${finalRank.tierStat} | 才能設定${state.setting}`;
+
     ctx.textAlign = 'left';
     ctx.font = '700 12.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#a3b5db';
-    ctx.fillText(`カテゴリ: ${finalRank.tierStat} | 才能設定${state.setting}`, 16, 804, 390);
+    ctx.fillText(liveUrl ? `PLAY: ${creditLabel}` : creditLabel, 16, 804, 390);
 
     ctx.textAlign = 'right';
     ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
@@ -3785,13 +3797,15 @@
     const summary = analyzePlayHistory();
     const headline = generateTabloidHeadline(summary);
     const finalRank = getRank(state.subs);
+    const shareUrl = getLiveShareUrl();
     const text = [
       `📰 ${headline}`,
       `最終登録者数：${fmtNum(state.subs)}人（${finalRank.tierStat}）`,
       `裏で引いていた才能設定：設定${state.setting}（${SETTING_CONFIG[state.setting].nick}）`,
       `#登録者100万人スロット`
     ].join('\n');
-    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+    const urlParam = shareUrl ? `&url=${encodeURIComponent(shareUrl)}` : '';
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}${urlParam}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 
