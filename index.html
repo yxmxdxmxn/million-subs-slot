@@ -1,0 +1,4090 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>登録者100万人スロット 〜底辺から12ヶ月で成り上がれ〜</title>
+<style>
+  :root {
+    --bg-dark: #090b14;
+    --card-bg: #131728;
+    --panel-bg: #1b2138;
+    --border-dim: rgba(255, 255, 255, 0.12);
+    --text-main: #f4f7ff;
+    --text-sub: #9aa5c7;
+    --neon-pink: #ff2e88;
+    --neon-cyan: #00e5ff;
+    --neon-gold: #ffd000;
+    --neon-green: #00e676;
+    --neon-red: #ff3b30;
+    --neon-purple: #b347ff;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255, 46, 136, 0.16), transparent 45%),
+      radial-gradient(circle at 80% 90%, rgba(0, 229, 255, 0.14), transparent 45%),
+      var(--bg-dark);
+    color: var(--text-main);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: min(100dvh, 780px);
+    margin: 0 auto;
+    padding: 12px 12px 16px;
+    background: linear-gradient(180deg, #171c33 0%, #0f1323 100%);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  @media (max-width: 480px) {
+    .app-shell {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      min-height: 100dvh;
+    }
+  }
+
+  /* Machine State Themes */
+  .app-shell.rush-mode {
+    border-color: var(--neon-gold);
+    box-shadow:
+      0 0 28px rgba(255, 208, 0, 0.5),
+      0 0 60px rgba(255, 46, 136, 0.35),
+      inset 0 0 28px rgba(255, 208, 0, 0.18);
+    animation: rushBorderPulse 1.1s linear infinite;
+  }
+
+  @keyframes rushBorderPulse {
+    0% { border-color: #ffd000; box-shadow: 0 0 26px rgba(255, 208, 0, 0.55), inset 0 0 20px rgba(255, 208, 0, 0.15); }
+    33% { border-color: #ff2e88; box-shadow: 0 0 30px rgba(255, 46, 136, 0.6), inset 0 0 24px rgba(255, 46, 136, 0.18); }
+    66% { border-color: #00e5ff; box-shadow: 0 0 28px rgba(0, 229, 255, 0.55), inset 0 0 20px rgba(0, 229, 255, 0.15); }
+    100% { border-color: #ffd000; box-shadow: 0 0 26px rgba(255, 208, 0, 0.55), inset 0 0 20px rgba(255, 208, 0, 0.15); }
+  }
+
+  .app-shell.flame-mode {
+    border-color: #ff2525;
+    box-shadow: 0 0 32px rgba(255, 37, 37, 0.55), inset 0 0 35px rgba(255, 0, 0, 0.25);
+    background: linear-gradient(180deg, #240c14 0%, #10070c 100%);
+  }
+
+  /* Screen Shakes */
+  .shake-light {
+    animation: shakeLight 0.32s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  .shake-heavy {
+    animation: shakeHeavy 0.55s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  @keyframes shakeLight {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    20% { transform: translate3d(-4px, 2px, 0) rotate(-0.4deg); }
+    40% { transform: translate3d(4px, -2px, 0) rotate(0.4deg); }
+    60% { transform: translate3d(-3px, -2px, 0); }
+    80% { transform: translate3d(3px, 2px, 0); }
+  }
+  @keyframes shakeHeavy {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    10% { transform: translate3d(-9px, -5px, 0) rotate(-1.2deg); }
+    20% { transform: translate3d(9px, 6px, 0) rotate(1.2deg); }
+    30% { transform: translate3d(-10px, 4px, 0) rotate(-1deg); }
+    40% { transform: translate3d(8px, -6px, 0) rotate(1deg); }
+    55% { transform: translate3d(-6px, 5px, 0) rotate(-0.6deg); }
+    70% { transform: translate3d(6px, -4px, 0) rotate(0.6deg); }
+    85% { transform: translate3d(-3px, 2px, 0); }
+  }
+
+  /* Top LED Strip */
+  .led-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6px 8px;
+  }
+  .led-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .led-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2c3554;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  .led-dot.on-cyan { background: var(--neon-cyan); box-shadow: 0 0 8px var(--neon-cyan); }
+  .led-dot.on-pink { background: var(--neon-pink); box-shadow: 0 0 8px var(--neon-pink); }
+  .led-dot.on-gold { background: var(--neon-gold); box-shadow: 0 0 10px var(--neon-gold); }
+  .led-dot.on-red { background: var(--neon-red); box-shadow: 0 0 10px var(--neon-red); }
+  .led-dot.on-green { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mini-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 3px 9px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mini-pill:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  /* Flash & Freeze Overlays */
+  .fx-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0;
+  }
+  .fx-overlay.flash-white {
+    background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(255,255,255,0.4));
+    animation: flashFade 0.45s ease-out forwards;
+  }
+  .fx-overlay.flash-gold {
+    background: radial-gradient(circle, rgba(255,245,160,0.95), rgba(255,190,0,0.55));
+    animation: flashFade 0.65s ease-out forwards;
+  }
+  .fx-overlay.flash-rainbow {
+    background: conic-gradient(from 0deg, #ff2e88, #ffd000, #00e676, #00e5ff, #b347ff, #ff2e88);
+    mix-blend-mode: screen;
+    animation: rainbowFlash 0.9s ease-out forwards;
+  }
+  .fx-overlay.flash-red {
+    background: radial-gradient(circle, rgba(255,50,50,0.85), rgba(140,0,0,0.65));
+    animation: flashFade 0.7s ease-out forwards;
+  }
+  @keyframes flashFade {
+    0% { opacity: 0.95; }
+    100% { opacity: 0; }
+  }
+  @keyframes rainbowFlash {
+    0% { opacity: 0.95; filter: saturate(1.8); }
+    40% { opacity: 0.65; }
+    100% { opacity: 0; }
+  }
+
+  /* Flameout Blackout Banner */
+  .freeze-curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 45;
+    background: rgba(3, 2, 6, 0.96);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease;
+  }
+  .freeze-curtain.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .freeze-warning {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: #ff2525;
+    text-shadow: 0 0 18px rgba(255, 37, 37, 0.9), 2px 0 #00e5ff, -2px 0 #ff2e88;
+    opacity: 0;
+    transform: scale(1.4);
+    transition: opacity 0.12s, transform 0.15s;
+    text-align: center;
+    padding: 0 16px;
+  }
+  .freeze-curtain.show-text .freeze-warning {
+    opacity: 1;
+    transform: scale(1);
+    animation: glitchJitter 0.14s infinite;
+  }
+  .freeze-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ff9c9c;
+    letter-spacing: 0.2em;
+    opacity: 0;
+  }
+  .freeze-curtain.show-text .freeze-sub {
+    opacity: 1;
+  }
+  @keyframes glitchJitter {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-2px, 1px); }
+    50% { transform: translate(2px, -1px); }
+    75% { transform: translate(-1px, -2px); }
+    100% { transform: translate(1px, 2px); }
+  }
+
+  /* Rush Cut-in Banner */
+  .cutin-banner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 38%;
+    z-index: 42;
+    padding: 14px 10px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: linear-gradient(90deg, transparent, rgba(255, 46, 136, 0.94) 18%, rgba(255, 208, 0, 0.96) 50%, rgba(0, 229, 255, 0.94) 82%, transparent);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    border-top: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    pointer-events: none;
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  .cutin-banner.show {
+    animation: cutinPop 1.25s cubic-bezier(.16, 1, .3, 1) forwards;
+  }
+  @keyframes cutinPop {
+    0% { opacity: 0; transform: scaleX(0.15) scaleY(1.4); }
+    18% { opacity: 1; transform: scaleX(1) scaleY(1); }
+    78% { opacity: 1; transform: scaleX(1) scaleY(1); }
+    100% { opacity: 0; transform: scaleX(1.15) scaleY(0.7); }
+  }
+
+  /* Screens */
+  .screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+  }
+  .screen.active {
+    display: flex;
+  }
+
+  /* ================= TITLE SCREEN ================= */
+  .title-screen {
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 12px 6px 8px;
+  }
+
+  .title-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(90deg, rgba(255, 46, 136, 0.25), rgba(0, 229, 255, 0.25));
+    border: 1px solid rgba(255, 208, 0, 0.5);
+    color: var(--neon-gold);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    box-shadow: 0 0 18px rgba(255, 208, 0, 0.2);
+  }
+
+  .title-hero {
+    margin: 14px 0 6px;
+  }
+
+  .title-main {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.12;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #ffffff 0%, #fff1a8 45%, #ff9900 80%, #ff2e88 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 14px rgba(255, 46, 136, 0.45));
+  }
+
+  .title-sub {
+    margin: 10px 0 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+  }
+
+  .title-preview {
+    width: 100%;
+    margin: 16px 0;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(9, 11, 20, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+  }
+
+  .preview-reels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .preview-cell {
+    background: linear-gradient(180deg, #1f2744, #12172a);
+    border: 1px solid rgba(255, 208, 0, 0.45);
+    border-radius: 12px;
+    padding: 12px 4px;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--neon-gold);
+    text-shadow: 0 0 14px rgba(255, 208, 0, 0.8);
+    animation: floatSymbol 2s ease-in-out infinite;
+  }
+  .preview-cell:nth-child(2) { animation-delay: 0.2s; color: var(--neon-pink); border-color: rgba(255, 46, 136, 0.55); text-shadow: 0 0 14px rgba(255, 46, 136, 0.85); }
+  .preview-cell:nth-child(3) { animation-delay: 0.4s; color: var(--neon-cyan); border-color: rgba(0, 229, 255, 0.55); text-shadow: 0 0 14px rgba(0, 229, 255, 0.85); }
+
+  @keyframes floatSymbol {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    text-align: left;
+  }
+  .feature-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #d6dff7;
+  }
+  .feature-item strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .c-gold { color: var(--neon-gold); }
+  .c-pink { color: var(--neon-pink); }
+  .c-cyan { color: var(--neon-cyan); }
+  .c-red { color: #ff5b5b; }
+
+  .best-record {
+    font-size: 12px;
+    color: var(--text-sub);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .best-record strong {
+    color: var(--neon-gold);
+  }
+
+  .sound-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffe380;
+    background: rgba(255, 208, 0, 0.1);
+    border: 1px solid rgba(255, 208, 0, 0.3);
+    padding: 6px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff2e88 0%, #ff6a00 55%, #ffd000 100%);
+    box-shadow: 0 8px 26px rgba(255, 46, 136, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-primary:active {
+    transform: translateY(2px) scale(0.985);
+    box-shadow: 0 3px 12px rgba(255, 46, 136, 0.4);
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-24deg);
+    animation: btnShine 2.6s ease-in-out infinite;
+  }
+  @keyframes btnShine {
+    0%, 60% { left: -120%; }
+    100% { left: 160%; }
+  }
+
+  .secret-hint {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+
+  /* ================= MAIN GAME SCREEN ================= */
+  .game-screen {
+    gap: 10px;
+  }
+
+  .status-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 8px;
+  }
+
+  .stat-card {
+    background: rgba(9, 11, 20, 0.65);
+    border: 1px solid var(--border-dim);
+    border-radius: 13px;
+    padding: 8px 10px;
+  }
+
+  .stat-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+
+  .stat-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    letter-spacing: 0.04em;
+  }
+
+  .month-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .month-value span {
+    font-size: 12px;
+    color: var(--text-sub);
+    font-weight: 700;
+  }
+
+  .subs-value {
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #ffffff 0%, #8bf3ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: transform 0.18s ease;
+  }
+  .subs-value.bump {
+    transform: scale(1.08);
+    background: linear-gradient(180deg, #fff 0%, #ffd000 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .subs-value.drop {
+    background: linear-gradient(180deg, #ff9999 0%, #ff2525 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .subs-goal-bar {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    margin-top: 5px;
+    overflow: hidden;
+  }
+  .subs-goal-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-gold));
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .sub-status-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .favor-box {
+    flex: 1;
+    background: rgba(9, 11, 20, 0.65);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    padding: 7px 10px;
+  }
+  .favor-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .favor-track {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .favor-fill {
+    height: 100%;
+    width: 50%;
+    background: linear-gradient(90deg, #ff3b30, #ffd000, #00e676);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .state-badge {
+    min-width: 122px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 10px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    color: #d8e2ff;
+    transition: all 0.25s ease;
+  }
+  .state-badge.rush {
+    background: linear-gradient(135deg, #ff2e88, #ffd000);
+    color: #190910;
+    border-color: #fff;
+    box-shadow: 0 0 18px rgba(255, 208, 0, 0.7);
+    animation: badgePulse 0.7s ease-in-out infinite alternate;
+  }
+  .state-badge.flame {
+    background: linear-gradient(135deg, #680000, #ff1e1e);
+    color: #fff;
+    border-color: #ff8b8b;
+    box-shadow: 0 0 16px rgba(255, 30, 30, 0.75);
+  }
+  @keyframes badgePulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+
+  /* Slot Machine Frame */
+  .slot-bezel {
+    position: relative;
+    background: linear-gradient(180deg, #283152 0%, #111629 50%, #242b47 100%);
+    border-radius: 18px;
+    padding: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  }
+  .slot-screen-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #070911;
+    border: 2px solid #04050a;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9);
+  }
+  #slotCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 420 / 188;
+  }
+
+  .reel-lamps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+    padding: 0 10px;
+  }
+  .reel-lamp {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.12s, box-shadow 0.12s;
+  }
+  .reel-lamp.lit-cyan { background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
+  .reel-lamp.lit-gold { background: var(--neon-gold); box-shadow: 0 0 12px var(--neon-gold); }
+  .reel-lamp.lit-pink { background: var(--neon-pink); box-shadow: 0 0 12px var(--neon-pink); }
+  .reel-lamp.lit-red { background: var(--neon-red); box-shadow: 0 0 12px var(--neon-red); }
+  .reel-lamp.lit-green { background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+
+  /* Event Result Card */
+  .event-card {
+    background: rgba(9, 11, 20, 0.78);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 10px 12px;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .event-card.tier-white { border-color: #aeb8d0; }
+  .event-card.tier-blue { border-color: #3bb4ff; box-shadow: 0 0 14px rgba(59, 180, 255, 0.25); }
+  .event-card.tier-green { border-color: #00e676; box-shadow: 0 0 16px rgba(0, 230, 118, 0.3); }
+  .event-card.tier-red { border-color: #ff3d5a; box-shadow: 0 0 20px rgba(255, 61, 90, 0.42); background: rgba(48, 12, 24, 0.85); }
+  .event-card.tier-gold {
+    border-color: #ffd000;
+    box-shadow: 0 0 24px rgba(255, 208, 0, 0.55);
+    background: linear-gradient(135deg, rgba(64, 44, 8, 0.9), rgba(48, 12, 36, 0.9));
+  }
+  .event-card.tier-rainbow {
+    border-color: #fff;
+    box-shadow: 0 0 26px rgba(255, 46, 136, 0.65), 0 0 16px rgba(0, 229, 255, 0.55);
+    background: linear-gradient(135deg, rgba(72, 16, 56, 0.92), rgba(20, 48, 72, 0.92));
+  }
+  .event-card.tier-flame {
+    border-color: #ff2525;
+    box-shadow: 0 0 24px rgba(255, 37, 37, 0.6);
+    background: linear-gradient(135deg, rgba(58, 6, 12, 0.95), rgba(18, 4, 8, 0.95));
+  }
+
+  .event-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .event-tag {
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+  .event-delta {
+    font-size: 16px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .delta-pos { color: var(--neon-green); }
+  .delta-big { color: var(--neon-gold); text-shadow: 0 0 10px rgba(255, 208, 0, 0.6); }
+  .delta-neg { color: #ff4d4d; text-shadow: 0 0 10px rgba(255, 50, 50, 0.5); }
+
+  .event-title {
+    margin: 5px 0 3px;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #fff;
+  }
+  .event-desc {
+    margin: 0;
+    font-size: 12px;
+    color: #c5d0ee;
+    line-height: 1.35;
+  }
+
+  /* Live Chat Ticker */
+  .chat-box {
+    background: rgba(6, 8, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 7px 10px;
+    height: 64px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+  .chat-line {
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #dce4ff;
+    animation: chatSlide 0.22s ease-out;
+  }
+  .chat-user {
+    font-weight: 800;
+    margin-right: 6px;
+    font-size: 11px;
+  }
+  @keyframes chatSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Spin Action Area */
+  .action-area {
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .btn-spin {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 15px 16px;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(180deg, #ff4799 0%, #e01266 55%, #a80849 100%);
+    box-shadow: 0 6px 0 #6b042d, 0 10px 24px rgba(255, 46, 136, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.15s ease;
+  }
+  .btn-spin:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+  .btn-spin:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #6b042d, 0 4px 12px rgba(255, 46, 136, 0.35);
+  }
+  .btn-spin:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(0.35);
+  }
+  .btn-spin.rush-btn {
+    background: linear-gradient(180deg, #ffe352 0%, #ff9900 58%, #d65a00 100%);
+    color: #1c0c00;
+    box-shadow: 0 6px 0 #7a2d00, 0 10px 26px rgba(255, 196, 0, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  }
+  .btn-spin.final-btn {
+    background: linear-gradient(135deg, #00e5ff 0%, #7b2dff 50%, #ff2e88 100%);
+    box-shadow: 0 6px 0 #3f0e6e, 0 10px 28px rgba(123, 45, 255, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  }
+  .spin-hint {
+    text-align: center;
+    margin-top: 9px;
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+
+  /* ================= RESULT SCREEN ================= */
+  .result-screen {
+    gap: 10px;
+    padding-top: 2px;
+  }
+
+  .result-header {
+    text-align: center;
+  }
+  .result-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    letter-spacing: 0.1em;
+  }
+  .result-rank-title {
+    margin: 3px 0 0;
+    font-size: 24px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 14px rgba(255, 208, 0, 0.45);
+  }
+
+  .result-canvas-wrap {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 208, 0, 0.55);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    background: #080b14;
+  }
+  #resultCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 800 / 480;
+  }
+
+  /* Karma Indicator Strip */
+  .karma-bar {
+    display: none;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: rgba(9, 11, 20, 0.72);
+    border: 1px dashed rgba(179, 71, 255, 0.45);
+    font-size: 10.5px;
+  }
+  .karma-bar.visible {
+    display: flex;
+  }
+  .karma-bar-label {
+    font-weight: 800;
+    color: #d0a6ff;
+    margin-right: 2px;
+  }
+  .karma-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 10.5px;
+  }
+  .karma-chip.good {
+    background: rgba(0, 230, 118, 0.16);
+    border: 1px solid rgba(0, 230, 118, 0.5);
+    color: #88ffbf;
+  }
+  .karma-chip.bad {
+    background: rgba(255, 59, 48, 0.18);
+    border: 1px solid rgba(255, 59, 48, 0.55);
+    color: #ff9a94;
+  }
+  .karma-chip.resolved {
+    opacity: 0.55;
+    text-decoration: line-through;
+    border-style: dotted;
+  }
+
+  /* Event Card Karma Special Tiers */
+  .event-card.tier-karma-good {
+    border-color: #00e5ff;
+    box-shadow: 0 0 26px rgba(0, 229, 255, 0.55), inset 0 0 18px rgba(0, 230, 118, 0.2);
+    background: linear-gradient(135deg, rgba(10, 48, 60, 0.94), rgba(14, 54, 34, 0.94));
+  }
+  .event-card.tier-karma-bad {
+    border-color: #ff2525;
+    box-shadow: 0 0 28px rgba(255, 37, 37, 0.65), inset 0 0 20px rgba(180, 0, 40, 0.28);
+    background: linear-gradient(135deg, rgba(64, 8, 22, 0.96), rgba(20, 4, 12, 0.96));
+  }
+
+  /* Emergency 2-Choice (Chicken Race) Modal */
+  .choice-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 4, 14, 0.9);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .choice-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .choice-card {
+    width: 100%;
+    background: linear-gradient(180deg, #1e162e 0%, #100c1c 100%);
+    border: 2px solid #ff2e88;
+    border-radius: 18px;
+    padding: 16px 14px;
+    box-shadow: 0 0 40px rgba(255, 46, 136, 0.48), inset 0 0 24px rgba(255, 208, 0, 0.1);
+    transform: scale(0.9);
+    transition: transform 0.22s cubic-bezier(.16, 1, .3, 1);
+  }
+  .choice-modal.active .choice-card {
+    transform: scale(1);
+  }
+  .choice-alert-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(90deg, #ff1e42, #ff8800);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    animation: alertPulse 0.7s ease-in-out infinite alternate;
+  }
+  @keyframes alertPulse {
+    from { box-shadow: 0 0 8px rgba(255, 30, 66, 0.6); }
+    to { box-shadow: 0 0 20px rgba(255, 190, 0, 0.95); }
+  }
+  .choice-title {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: #fff;
+  }
+  .choice-desc {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #d6dff7;
+  }
+  .choice-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    border-radius: 14px;
+    padding: 12px 13px;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.08s ease, filter 0.15s ease;
+  }
+  .choice-btn:hover {
+    filter: brightness(1.1);
+  }
+  .choice-btn:active {
+    transform: scale(0.985);
+  }
+  .choice-btn-safe {
+    background: linear-gradient(135deg, #143652 0%, #0e2238 100%);
+    border: 2px solid #3bb4ff;
+    box-shadow: 0 4px 16px rgba(59, 180, 255, 0.25);
+  }
+  .choice-btn-risk {
+    background: linear-gradient(135deg, #5e1129 0%, #380916 100%);
+    border: 2px solid #ff3b5c;
+    box-shadow: 0 4px 20px rgba(255, 46, 136, 0.42);
+  }
+  .choice-btn-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14.5px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .choice-badge {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .badge-safe { background: rgba(59, 180, 255, 0.28); color: #9de0ff; }
+  .badge-risk { background: rgba(255, 208, 0, 0.28); color: #ffe166; }
+  .choice-btn-sub {
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: #dce4ff;
+  }
+  .choice-key-hint {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--text-sub);
+  }
+
+  /* BAN Mode Curtain */
+  .freeze-curtain.ban-mode {
+    background: radial-gradient(circle, rgba(95, 0, 12, 0.96), rgba(8, 2, 5, 0.98));
+  }
+
+  .setting-reveal-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(9, 11, 20, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+  .setting-pill {
+    font-size: 16px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 9px;
+    letter-spacing: 0.05em;
+  }
+  .setting-1 { background: #1e3b5c; color: #9ad4ff; border: 1px solid #4fa8ff; }
+  .setting-2 { background: #2c344d; color: #cfd8f0; border: 1px solid #7f8fb8; }
+  .setting-3 { background: #154a32; color: #7dffc0; border: 1px solid #00e676; }
+  .setting-4 { background: #5c2814; color: #ffbe85; border: 1px solid #ff7b2e; }
+  .setting-5 { background: #611230; color: #ff94c2; border: 1px solid #ff2e88; }
+  .setting-6 {
+    background: linear-gradient(90deg, #ff2e88, #ffd000, #00e5ff);
+    color: #120814;
+    border: 1px solid #fff;
+    box-shadow: 0 0 16px rgba(255, 208, 0, 0.6);
+  }
+
+  .setting-comment {
+    font-size: 12px;
+    color: #d0daff;
+    text-align: right;
+    line-height: 1.35;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .result-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 13px;
+    padding: 12px 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+    cursor: pointer;
+    transition: background 0.15s, transform 0.08s;
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.17);
+  }
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+  .btn-x {
+    background: linear-gradient(135deg, #1b1f2a, #000000);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .btn-save {
+    background: linear-gradient(135deg, #0077b6, #00b4d8);
+    border-color: rgba(144, 224, 239, 0.5);
+  }
+
+  .toast {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(15, 23, 42, 0.95);
+    color: #fff;
+    border: 1px solid var(--neon-cyan);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 60;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+  <!-- Visual FX Overlays -->
+  <div class="fx-overlay" id="fxOverlay"></div>
+  <div class="cutin-banner" id="cutinBanner">バズりRUSH突入!!</div>
+  <div class="freeze-curtain" id="freezeCurtain">
+    <div class="freeze-warning" id="freezeWarning">⚠ 炎上フリーズ ⚠</div>
+    <div class="freeze-sub" id="freezeSub">EMERGENCY CANCEL ALERT</div>
+  </div>
+  <!-- Emergency 2-Choice Chicken Race Modal -->
+  <div class="choice-modal" id="choiceModal" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+    <div class="choice-card">
+      <div class="choice-alert-bar" id="choiceAlertBar">🚨 緊急選択：人生を左右する禁断の2択</div>
+      <h3 class="choice-title" id="choiceTitle">緊急事態発生！</h3>
+      <p class="choice-desc" id="choiceDesc"></p>
+      <div class="choice-buttons">
+        <button class="choice-btn choice-btn-safe" id="btnChoiceA" type="button">
+          <div class="choice-btn-head">
+            <span id="choiceATitle">A：安全策</span>
+            <span class="choice-badge badge-safe">安定</span>
+          </div>
+          <div class="choice-btn-sub" id="choiceADesc"></div>
+        </button>
+        <button class="choice-btn choice-btn-risk" id="btnChoiceB" type="button">
+          <div class="choice-btn-head">
+            <span id="choiceBTitle">B：禁断の賭け</span>
+            <span class="choice-badge badge-risk">ハイリスク</span>
+          </div>
+          <div class="choice-btn-sub" id="choiceBDesc"></div>
+        </button>
+      </div>
+      <div class="choice-key-hint">キーボード [A / 1] または [B / 2] でも選択可能</div>
+    </div>
+  </div>
+  <div class="toast" id="toast">画像を保存しました！</div>
+
+  <!-- Top Arcade LED Strip -->
+  <div class="led-bar">
+    <div class="led-dots" id="ledDots">
+      <div class="led-dot"></div>
+      <div class="led-dot"></div>
+      <div class="led-dot"></div>
+      <div class="led-dot"></div>
+      <div class="led-dot"></div>
+      <div class="led-dot"></div>
+      <div class="led-dot"></div>
+    </div>
+    <div class="top-controls">
+      <button class="mini-pill" id="btnMute" type="button" aria-label="音声切替">🔊 音声 ON</button>
+    </div>
+  </div>
+
+  <!-- ================= TITLE SCREEN ================= -->
+  <section class="screen title-screen active" id="screenTitle">
+    <div>
+      <div class="title-badge">🎰 12ヶ月成り上がり配信スロット</div>
+      <div class="title-hero">
+        <h1 class="title-main">登録者100万人<br>スロット</h1>
+        <p class="title-sub">〜底辺から12ヶ月で成り上がれ〜</p>
+      </div>
+    </div>
+
+    <div class="title-preview">
+      <div class="preview-reels">
+        <div class="preview-cell">7</div>
+        <div class="preview-cell">7</div>
+        <div class="preview-cell">7</div>
+      </div>
+      <div class="feature-list">
+        <div class="feature-item">
+          <strong class="c-gold">⚡ バズりRUSH＆裏設定</strong>
+          確変1.5〜2.5倍爆増！秘密の設定1〜6を抽選
+        </div>
+        <div class="feature-item">
+          <strong class="c-red">🚨 禁断の2択チキンレース</strong>
+          大逆転か一発BANか！？人生を賭けた究極選択
+        </div>
+        <div class="feature-item">
+          <strong class="c-pink">🔮 伏線回収カルマ</strong>
+          前半の神対応や過激発言が後半に牙を剥く！
+        </div>
+        <div class="feature-item">
+          <strong class="c-cyan">📰 Wikipedia＆週刊誌風</strong>
+          あなたの配信史を800×480スクープ記事化！
+        </div>
+      </div>
+    </div>
+
+    <div style="width: 100%;">
+      <div class="best-record" id="bestRecord">最高記録: <strong>まだ記録なし</strong></div>
+      <div class="sound-note">🔊 音声ONでプレイ推奨（パチスロ風シンセサウンド搭載）</div>
+      <button class="btn-primary" id="btnStart" type="button">🎬 配信を始める（スタート）</button>
+      <div class="secret-hint">Spaceキーでも操作可能 ／ 1プレイ約45秒でサクサク周回！</div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN GAME SCREEN ================= -->
+  <section class="screen game-screen" id="screenGame">
+    <!-- Top Status Bar -->
+    <div class="status-bar">
+      <div class="stat-card">
+        <div class="stat-top-row">
+          <span class="stat-label">配信歴</span>
+          <span class="stat-label" id="seasonTag">SEASON 1</span>
+        </div>
+        <div class="month-value" id="monthDisplay">1<span> / 12ヶ月目</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top-row">
+          <span class="stat-label">チャンネル登録者数</span>
+          <span class="stat-label" id="goalPercent">目標まで 0.0%</span>
+        </div>
+        <div class="subs-value" id="subsDisplay">0人</div>
+        <div class="subs-goal-bar">
+          <div class="subs-goal-fill" id="subsGoalFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Favorability & State Badge -->
+    <div class="sub-status-row">
+      <div class="favor-box">
+        <div class="favor-head">
+          <span style="color: var(--text-sub);">リスナー好感度</span>
+          <span id="favorDisplay">50%</span>
+        </div>
+        <div class="favor-track">
+          <div class="favor-fill" id="favorFill"></div>
+        </div>
+      </div>
+      <div class="state-badge" id="stateBadge">通常</div>
+    </div>
+
+    <!-- Active Karma (Foreshadowing) Bar -->
+    <div class="karma-bar" id="karmaBar"></div>
+
+    <!-- Center Slot Reels -->
+    <div class="slot-bezel">
+      <div class="slot-screen-wrap">
+        <canvas id="slotCanvas" width="420" height="188"></canvas>
+      </div>
+      <div class="reel-lamps">
+        <div class="reel-lamp" id="lamp0"></div>
+        <div class="reel-lamp" id="lamp1"></div>
+        <div class="reel-lamp" id="lamp2"></div>
+      </div>
+    </div>
+
+    <!-- Event Outcome Card -->
+    <div class="event-card" id="eventCard">
+      <div class="event-head">
+        <span class="event-tag" id="eventTag">配信待機中</span>
+        <span class="event-delta" id="eventDelta"></span>
+      </div>
+      <div class="event-title" id="eventTitle">底辺チャンネル開設！最初の配信を回そう</div>
+      <p class="event-desc" id="eventDesc">ボタンを押すかSpaceキーでリール回転！12ヶ月で100万人を目指せ！</p>
+    </div>
+
+    <!-- Mini Live Chat -->
+    <div class="chat-box" id="chatBox">
+      <div class="chat-line"><span class="chat-user" style="color:#00e5ff;">運営BOT</span> 配信枠を作成しました。健闘を祈ります！</div>
+      <div class="chat-line"><span class="chat-user" style="color:#ffd000;">通りすがり</span> お、新人配信者かな？待機！</div>
+    </div>
+
+    <!-- Spin Button -->
+    <div class="action-area">
+      <button class="btn-spin" id="btnSpin" type="button">🎰 配信スタート！（1ヶ月目）</button>
+      <div class="spin-hint" id="spinHint">Spaceキーまたはボタンタップで高速回転</div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT SCREEN ================= -->
+  <section class="screen result-screen" id="screenResult">
+    <div class="result-header">
+      <div class="result-kicker" id="resultKicker">12ヶ月間の配信活動が終了！</div>
+      <h2 class="result-rank-title" id="resultRankTitle">伝説のトップ配信者</h2>
+    </div>
+
+    <div class="result-canvas-wrap">
+      <canvas id="resultCanvas" width="800" height="480"></canvas>
+    </div>
+
+    <div class="setting-reveal-bar">
+      <div class="setting-pill setting-6" id="settingPill">裏設定：設定6</div>
+      <div class="setting-comment" id="settingComment">運営の寵愛を受けた神台！</div>
+    </div>
+
+    <div class="result-actions">
+      <div class="result-action-row">
+        <button class="btn-secondary btn-save" id="btnSaveImg" type="button">💾 画像を保存</button>
+        <button class="btn-secondary btn-x" id="btnPostX" type="button">𝕏 で結果をポスト</button>
+      </div>
+      <button class="btn-primary" id="btnRetry" type="button">🔄 もう一度転生する</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Safe Canvas roundRect polyfill for older browsers
+  if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, radii) {
+      const r = Array.isArray(radii) ? radii[0] : (radii || 0);
+      const cr = Math.min(r, w / 2, h / 2);
+      this.moveTo(x + cr, y);
+      this.arcTo(x + w, y, x + w, y + h, cr);
+      this.arcTo(x + w, y + h, x, y + h, cr);
+      this.arcTo(x, y + h, x, y, cr);
+      this.arcTo(x, y, x + w, y, cr);
+      this.closePath();
+      return this;
+    };
+  }
+
+  /* =========================================================
+     WEB AUDIO API SOUND ENGINE (100% Synthesized, Zero Assets)
+     ========================================================= */
+  class SoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.masterGain = null;
+      this.noiseBuffer = null;
+      this.muted = false;
+      this.spinTimer = null;
+      this.spinStep = 0;
+    }
+
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : 0.36;
+        this.masterGain.connect(this.ctx.destination);
+        this.noiseBuffer = this._createNoiseBuffer();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    }
+
+    _createNoiseBuffer() {
+      const length = this.ctx.sampleRate * 1.5;
+      const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    setMuted(muted) {
+      this.muted = muted;
+      if (this.masterGain && this.ctx) {
+        this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.36, this.ctx.currentTime, 0.02);
+      }
+    }
+
+    toggleMute() {
+      this.setMuted(!this.muted);
+      return this.muted;
+    }
+
+    _tone(freq, type, startOffset, duration, vol = 0.25, slideTo = null) {
+      if (!this.ctx || this.muted) return;
+      const now = this.ctx.currentTime + startOffset;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    _noise(startOffset, duration, vol = 0.25, filterFreq = 1000, filterType = 'lowpass') {
+      if (!this.ctx || !this.noiseBuffer || this.muted) return;
+      const now = this.ctx.currentTime + startOffset;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(filterFreq, now);
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.masterGain);
+      src.start(now);
+      src.stop(now + duration + 0.02);
+    }
+
+    playStart() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => {
+        this._tone(f, 'triangle', i * 0.055, 0.22, 0.28);
+        this._tone(f * 2, 'sine', i * 0.055, 0.16, 0.1);
+      });
+    }
+
+    playLeverOn(isRush) {
+      if (isRush) {
+        this._tone(260, 'sawtooth', 0, 0.14, 0.24, 980);
+        this._tone(520, 'square', 0.04, 0.12, 0.16, 1320);
+        this._noise(0, 0.06, 0.15, 2400, 'highpass');
+      } else {
+        this._tone(180, 'triangle', 0, 0.09, 0.25, 420);
+        this._noise(0, 0.045, 0.14, 1800, 'bandpass');
+      }
+    }
+
+    startReelLoop(isRush) {
+      this.stopReelLoop();
+      this.spinStep = 0;
+      const intervalMs = isRush ? 58 : 72;
+      const rushScale = [523.25, 659.25, 783.99, 1046.5];
+      this.spinTimer = setInterval(() => {
+        if (!this.ctx || this.muted) return;
+        if (isRush) {
+          const f = rushScale[this.spinStep % rushScale.length];
+          this._tone(f, 'square', 0, 0.04, 0.075);
+          this._noise(0, 0.02, 0.04, 3200, 'highpass');
+        } else {
+          const f = this.spinStep % 2 === 0 ? 220 : 275;
+          this._tone(f, 'triangle', 0, 0.032, 0.07, f * 0.75);
+        }
+        this.spinStep++;
+      }, intervalMs);
+    }
+
+    stopReelLoop() {
+      if (this.spinTimer) {
+        clearInterval(this.spinTimer);
+        this.spinTimer = null;
+      }
+    }
+
+    // タッ・タッ・タン！
+    playReelStop(reelIdx, isChanceTenpai = false, isRush = false) {
+      const pitches = isRush ? [660, 820, 1120] : [520, 640, 880];
+      const base = pitches[reelIdx] || 640;
+      const dur = reelIdx === 2 ? 0.14 : 0.075;
+      this._tone(base, 'square', 0, dur, 0.24, base * 0.62);
+      this._tone(base * 0.5, 'triangle', 0, dur, 0.2, base * 0.35);
+      this._noise(0, 0.035, 0.16, 2200, 'bandpass');
+
+      if (reelIdx === 1 && isChanceTenpai) {
+        this.playChanceChime();
+      }
+    }
+
+    // チャンス目の高い電子音（テンパイ音）
+    playChanceChime() {
+      const arp = [1318.5, 1567.98, 2093.0, 2637.02];
+      arp.forEach((f, i) => {
+        this._tone(f, 'sine', 0.04 + i * 0.042, 0.18, 0.2);
+        this._tone(f * 0.5, 'square', 0.04 + i * 0.042, 0.1, 0.08);
+      });
+    }
+
+    playNormalWin(isBlue) {
+      if (isBlue) {
+        this._tone(587.33, 'triangle', 0.02, 0.12, 0.2);
+        this._tone(783.99, 'triangle', 0.1, 0.18, 0.22);
+      } else {
+        this._tone(440, 'sine', 0.02, 0.1, 0.15);
+        this._tone(523.25, 'sine', 0.09, 0.12, 0.15);
+      }
+    }
+
+    playPetitBuzz(isRed) {
+      if (isRed) {
+        const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+        seq.forEach((f, i) => {
+          this._tone(f, 'sawtooth', i * 0.055, 0.24, 0.18);
+          this._tone(f * 1.5, 'sine', i * 0.055 + 0.02, 0.18, 0.12);
+        });
+        this._tone(261.63, 'square', 0, 0.42, 0.16);
+      } else {
+        const seq = [523.25, 659.25, 783.99, 1046.5];
+        seq.forEach((f, i) => {
+          this._tone(f, 'triangle', i * 0.06, 0.2, 0.22);
+        });
+      }
+    }
+
+    // パチスロ風バズりRUSHファンファーレ
+    playRushFanfare() {
+      const melody = [
+        { f: 523.25, t: 0.00, d: 0.10 },
+        { f: 659.25, t: 0.09, d: 0.10 },
+        { f: 783.99, t: 0.18, d: 0.10 },
+        { f: 1046.5, t: 0.27, d: 0.16 },
+        { f: 987.77, t: 0.42, d: 0.10 },
+        { f: 1046.5, t: 0.51, d: 0.12 },
+        { f: 1318.5, t: 0.62, d: 0.22 },
+        { f: 1567.98, t: 0.80, d: 0.48 },
+        { f: 2093.0, t: 0.92, d: 0.45 }
+      ];
+      melody.forEach(n => {
+        this._tone(n.f, 'sawtooth', n.t, n.d, 0.18);
+        this._tone(n.f, 'square', n.t, n.d * 0.85, 0.11);
+      });
+      // Bassline
+      [130.81, 164.81, 196.0, 261.63].forEach((b, i) => {
+        this._tone(b, 'sawtooth', i * 0.24, 0.26, 0.18);
+      });
+      // Glitter arpeggio
+      for (let i = 0; i < 8; i++) {
+        this._tone(1800 + i * 240, 'sine', 0.25 + i * 0.06, 0.14, 0.09);
+      }
+      this._noise(0.0, 0.12, 0.16, 4000, 'highpass');
+      this._noise(0.8, 0.25, 0.14, 3500, 'highpass');
+    }
+
+    playRushTurnWin(mult) {
+      const base = 600 + (mult - 1.5) * 320;
+      [1, 1.25, 1.5, 2].forEach((r, i) => {
+        this._tone(base * r, 'sawtooth', i * 0.05, 0.22, 0.17);
+        this._tone(base * r * 1.5, 'sine', i * 0.05, 0.18, 0.1);
+      });
+    }
+
+    // 炎上フリーズ：重低音ノイズ＆不協和音＆逆回転グリッチ
+    playFlameFreezeImpact() {
+      // Heavy sub-bass noise rumble
+      this._noise(0, 1.15, 0.48, 260, 'lowpass');
+      this._noise(0.05, 0.6, 0.26, 950, 'bandpass');
+      // Dissonant tritone + minor 2nd cluster
+      const dissonant = [110, 116.54, 155.56, 233.08, 311.13, 329.63];
+      dissonant.forEach((f, idx) => {
+        this._tone(f, 'sawtooth', 0.02, 0.95, 0.15, f * (idx % 2 === 0 ? 0.72 : 0.85));
+      });
+      // Reverse reel descending glitch ticks
+      for (let i = 0; i < 9; i++) {
+        this._tone(740 - i * 62, 'square', 0.12 + i * 0.075, 0.055, 0.12, 160);
+      }
+    }
+
+    playResultReveal(isHighRank) {
+      if (isHighRank) {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((f, i) => this._tone(f, 'triangle', i * 0.07, 0.45, 0.22));
+      } else {
+        const notes = [392.0, 369.99, 349.23, 293.66];
+        notes.forEach((f, i) => this._tone(f, 'triangle', i * 0.12, 0.32, 0.2, f * 0.96));
+      }
+    }
+
+    // 緊急選択（禁断の2択）サイレン＆心拍音
+    playEmergencyChoice() {
+      [0, 0.22].forEach((offset) => {
+        this._tone(880, 'sawtooth', offset, 0.14, 0.22, 620);
+        this._tone(1174.66, 'square', offset + 0.03, 0.11, 0.12, 880);
+      });
+      this._tone(90, 'sine', 0.02, 0.18, 0.3, 45);
+      this._tone(90, 'sine', 0.24, 0.22, 0.3, 42);
+    }
+
+    // 安全策選択時の安心音
+    playSafeChoice() {
+      this._tone(440, 'triangle', 0, 0.16, 0.18);
+      this._tone(554.37, 'triangle', 0.09, 0.22, 0.18);
+    }
+
+    // アカウントBAN即死エンド音
+    playBanEnd() {
+      this.stopReelLoop();
+      this._noise(0, 1.35, 0.55, 420, 'lowpass');
+      this._noise(0.04, 0.45, 0.32, 2200, 'bandpass');
+      [196, 185, 138.59, 98, 73.42].forEach((f, i) => {
+        this._tone(f, 'sawtooth', i * 0.06, 0.85, 0.2, f * 0.45);
+      });
+      this._tone(520, 'square', 0, 0.35, 0.22, 65);
+    }
+
+    // 伏線回収（善カルマ爆発）
+    playKarmaGood() {
+      const arp = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
+      arp.forEach((f, i) => {
+        this._tone(f, 'triangle', i * 0.055, 0.35, 0.22);
+        this._tone(f * 1.5, 'sine', i * 0.055 + 0.02, 0.24, 0.12);
+      });
+    }
+
+    // 伏線回収（悪カルマ炸裂）
+    playKarmaBad() {
+      this._noise(0, 0.75, 0.35, 340, 'lowpass');
+      [220, 207.65, 155.56, 110].forEach((f, i) => {
+        this._tone(f, 'sawtooth', i * 0.07, 0.65, 0.18, f * 0.78);
+      });
+    }
+  }
+
+  /* =========================================================
+     SLOT SYMBOLS & CANVAS REEL RENDERER
+     ========================================================= */
+  const SYMBOLS = [
+    { id: 'SEVEN', label: '777', sub: 'RUSH', bg1: '#ff2e88', bg2: '#ffd000', fg: '#ffffff', stroke: '#7a0034', icon: '7' },
+    { id: 'CROWN', label: '神回', sub: '超バズ', bg1: '#ff3b5c', bg2: '#a80028', fg: '#fff5b8', stroke: '#4d0010', icon: '👑' },
+    { id: 'CLIP',  label: '切抜', sub: '拡散',   bg1: '#00d97e', bg2: '#007a47', fg: '#ffffff', stroke: '#003d22', icon: '✂' },
+    { id: 'STAR',  label: '波乗', sub: 'CHANCE', bg1: '#ffbb00', bg2: '#d96b00', fg: '#ffffff', stroke: '#5c2600', icon: '⚡' },
+    { id: 'MIC',   label: '配信', sub: '通常',   bg1: '#2d9dff', bg2: '#134e9e', fg: '#ffffff', stroke: '#08224a', icon: '🎙' },
+    { id: 'CHAT',  label: '雑談', sub: 'まったり', bg1: '#7d8db0', bg2: '#424e6b', fg: '#ffffff', stroke: '#1d2436', icon: '💬' },
+    { id: 'SKULL', label: '炎上', sub: '危険',   bg1: '#42091c', bg2: '#120208', fg: '#ff3b3b', stroke: '#ff0033', icon: '🔥' }
+  ];
+
+  const SYMBOL_MAP = Object.fromEntries(SYMBOLS.map((s, idx) => [s.id, idx]));
+
+  class SlotRenderer {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.logicalW = 420;
+      this.logicalH = 188;
+      this._setupDPI();
+
+      this.strips = [
+        [0, 4, 2, 5, 1, 3, 6, 4, 2, 5, 1, 3],
+        [0, 5, 1, 4, 3, 2, 6, 5, 4, 1, 2, 3],
+        [0, 2, 5, 3, 4, 1, 6, 2, 5, 4, 3, 1]
+      ];
+      this.cellH = 66;
+      this.reels = [0, 1, 2].map((i) => ({
+        pos: 0, // in symbol units
+        vel: 0,
+        state: 'idle', // idle | spinning | stopping | reverse
+        targetPos: 0,
+        bounce: 0,
+        strip: this.strips[i]
+      }));
+
+      this.paylineColor = null;
+      this.paylinePulse = 0;
+      this.isRushVisual = false;
+      this.isGlitchVisual = false;
+      this.particles = [];
+      this.lastTime = performance.now();
+      this._loop = this._loop.bind(this);
+      requestAnimationFrame(this._loop);
+    }
+
+    _setupDPI() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.canvas.width = this.logicalW * dpr;
+      this.canvas.height = this.logicalH * dpr;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    startSpin(isRush = false) {
+      this.paylineColor = null;
+      this.isGlitchVisual = false;
+      this.isRushVisual = isRush;
+      const baseSpeed = isRush ? 24 : 20;
+      this.reels.forEach((r, idx) => {
+        r.state = 'spinning';
+        r.vel = baseSpeed + idx * 1.4;
+        r.bounce = 0;
+      });
+    }
+
+    startReverseGlitch() {
+      this.isGlitchVisual = true;
+      this.paylineColor = '#ff2525';
+      this.reels.forEach((r, idx) => {
+        r.state = 'reverse';
+        r.vel = -(14 + idx * 2.5);
+        r.bounce = 0;
+      });
+    }
+
+    stopReel(reelIdx, symbolId) {
+      const r = this.reels[reelIdx];
+      const wasReverse = r.state === 'reverse';
+      const symIndex = SYMBOL_MAP[symbolId];
+      // Find nearest occurrence in strip
+      const strip = r.strip;
+      const len = strip.length;
+      const candidates = [];
+      for (let i = 0; i < len; i++) {
+        if (strip[i] === symIndex) candidates.push(i);
+      }
+      const chosenSlot = candidates[Math.floor(Math.random() * candidates.length)] || 0;
+      r.pos = chosenSlot;
+      r.vel = 0;
+      r.state = 'idle';
+      r.bounce = wasReverse ? -0.24 : 0.24;
+    }
+
+    setPayline(color) {
+      this.paylineColor = color;
+      this.paylinePulse = 1;
+      if (color) {
+        this._spawnSparks(color, color === 'rainbow' ? 32 : 16);
+      }
+    }
+
+    _spawnSparks(color, count) {
+      const palette = color === 'rainbow'
+        ? ['#ff2e88', '#ffd000', '#00e5ff', '#00e676', '#ffffff']
+        : [color, '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        this.particles.push({
+          x: 40 + Math.random() * (this.logicalW - 80),
+          y: this.logicalH / 2 + (Math.random() - 0.5) * 44,
+          vx: (Math.random() - 0.5) * 210,
+          vy: (Math.random() - 0.5) * 160 - 25,
+          life: 0.45 + Math.random() * 0.45,
+          maxLife: 0.9,
+          size: 2 + Math.random() * 3.5,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    _loop(now) {
+      const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+      this.lastTime = now;
+
+      this._update(dt);
+      this._draw(now / 1000);
+      requestAnimationFrame(this._loop);
+    }
+
+    _update(dt) {
+      for (const r of this.reels) {
+        if (r.state === 'spinning' || r.state === 'reverse') {
+          r.pos = (r.pos + r.vel * dt) % r.strip.length;
+          if (r.pos < 0) r.pos += r.strip.length;
+        }
+        if (Math.abs(r.bounce) > 0.002) {
+          r.bounce *= Math.pow(0.001, dt);
+        } else {
+          r.bounce = 0;
+        }
+      }
+
+      if (this.paylinePulse > 0) {
+        this.paylinePulse = Math.max(0, this.paylinePulse - dt * 1.4);
+      }
+
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 180 * dt;
+        p.life -= dt;
+        if (p.life <= 0) this.particles.splice(i, 1);
+      }
+    }
+
+    _draw(timeSec) {
+      const ctx = this.ctx;
+      const W = this.logicalW;
+      const H = this.logicalH;
+
+      // Backdrop
+      ctx.fillStyle = this.isGlitchVisual ? '#140308' : '#090c18';
+      ctx.fillRect(0, 0, W, H);
+
+      if (this.isRushVisual) {
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, 'rgba(255, 46, 136, 0.18)');
+        grad.addColorStop(0.5, 'rgba(255, 208, 0, 0.16)');
+        grad.addColorStop(1, 'rgba(0, 229, 255, 0.18)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const padX = 12;
+      const gap = 10;
+      const reelW = (W - padX * 2 - gap * 2) / 3;
+      const centerY = H / 2;
+
+      // Center Payline Guide
+      ctx.fillStyle = this.isGlitchVisual ? 'rgba(255, 30, 30, 0.14)' : 'rgba(255, 255, 255, 0.05)';
+      ctx.fillRect(6, centerY - 34, W - 12, 68);
+
+      // Draw each reel
+      this.reels.forEach((r, idx) => {
+        const rx = padX + idx * (reelW + gap);
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(rx, 6, reelW, H - 12, 8);
+        ctx.clip();
+
+        // Reel metallic background
+        const rGrad = ctx.createLinearGradient(rx, 0, rx + reelW, 0);
+        rGrad.addColorStop(0, '#101526');
+        rGrad.addColorStop(0.5, '#1a223b');
+        rGrad.addColorStop(1, '#101526');
+        ctx.fillStyle = rGrad;
+        ctx.fillRect(rx, 6, reelW, H - 12);
+
+        const len = r.strip.length;
+        const effectivePos = r.pos + r.bounce;
+        const baseIdx = Math.floor(effectivePos);
+        const frac = effectivePos - baseIdx;
+        const isFast = r.state === 'spinning' || r.state === 'reverse';
+
+        for (let offset = -2; offset <= 2; offset++) {
+          let stripIdx = (baseIdx + offset) % len;
+          if (stripIdx < 0) stripIdx += len;
+          const sym = SYMBOLS[r.strip[stripIdx]];
+          const y = centerY + (offset - frac) * this.cellH;
+          this._drawSymbol(ctx, sym, rx + 6, y - 28, reelW - 12, 56, isFast, offset === 0 && !isFast);
+        }
+
+        // Motion blur sheen when spinning
+        if (isFast) {
+          ctx.fillStyle = r.state === 'reverse' ? 'rgba(255, 40, 40, 0.16)' : 'rgba(255, 255, 255, 0.06)';
+          ctx.fillRect(rx, 6, reelW, H - 12);
+        }
+
+        // Top & bottom 3D drum shadow
+        const drumShadow = ctx.createLinearGradient(0, 6, 0, H - 6);
+        drumShadow.addColorStop(0, 'rgba(4, 6, 14, 0.92)');
+        drumShadow.addColorStop(0.24, 'rgba(4, 6, 14, 0.18)');
+        drumShadow.addColorStop(0.5, 'rgba(4, 6, 14, 0)');
+        drumShadow.addColorStop(0.76, 'rgba(4, 6, 14, 0.18)');
+        drumShadow.addColorStop(1, 'rgba(4, 6, 14, 0.92)');
+        ctx.fillStyle = drumShadow;
+        ctx.fillRect(rx, 6, reelW, H - 12);
+
+        ctx.restore();
+
+        // Reel Border
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(rx, 6, reelW, H - 12, 8);
+        ctx.stroke();
+      });
+
+      // Glitch scanlines during Flameout reverse
+      if (this.isGlitchVisual) {
+        ctx.fillStyle = 'rgba(255, 30, 50, 0.25)';
+        for (let i = 0; i < 6; i++) {
+          const gy = ((timeSec * 400 + i * 37) % H);
+          ctx.fillRect(0, gy, W, 2 + (i % 3));
+        }
+      }
+
+      // Payline Triangles & Glow
+      const lineStroke = this.paylineColor === 'rainbow'
+        ? `hsl(${(timeSec * 360) % 360}, 100%, 62%)`
+        : (this.paylineColor || 'rgba(255, 208, 0, 0.45)');
+
+      ctx.save();
+      ctx.strokeStyle = lineStroke;
+      ctx.lineWidth = this.paylineColor ? 3.5 : 1.5;
+      if (this.paylineColor) {
+        ctx.shadowColor = lineStroke;
+        ctx.shadowBlur = 14;
+      }
+      ctx.beginPath();
+      ctx.moveTo(4, centerY);
+      ctx.lineTo(12, centerY);
+      ctx.moveTo(W - 12, centerY);
+      ctx.lineTo(W - 4, centerY);
+      ctx.stroke();
+
+      if (this.paylineColor) {
+        ctx.strokeRect(8, centerY - 33, W - 16, 66);
+      }
+      ctx.restore();
+
+      // Side Arrow Indicators
+      ctx.fillStyle = lineStroke;
+      ctx.beginPath();
+      ctx.moveTo(2, centerY - 7);
+      ctx.lineTo(11, centerY);
+      ctx.lineTo(2, centerY + 7);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(W - 2, centerY - 7);
+      ctx.lineTo(W - 11, centerY);
+      ctx.lineTo(W - 2, centerY + 7);
+      ctx.closePath();
+      ctx.fill();
+
+      // Particles
+      for (const p of this.particles) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    _drawSymbol(ctx, sym, x, y, w, h, isFast, isCenterStopped) {
+      ctx.save();
+      const grad = ctx.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, sym.bg1);
+      grad.addColorStop(1, sym.bg2);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 9);
+      ctx.fill();
+
+      // Gloss highlight
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.beginPath();
+      ctx.roundRect(x + 2, y + 2, w - 4, h * 0.42, [7, 7, 3, 3]);
+      ctx.fill();
+
+      // Inner border
+      ctx.strokeStyle = isCenterStopped ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = isCenterStopped ? 2 : 1;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 9);
+      ctx.stroke();
+
+      if (isFast) {
+        ctx.globalAlpha = 0.72;
+      }
+
+      // Main Emblem / Icon
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (sym.id === 'SEVEN') {
+        ctx.font = '900 34px "Arial Black", sans-serif';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = sym.stroke;
+        ctx.strokeText('7', x + w * 0.34, y + h * 0.52);
+        ctx.fillStyle = '#fff9c4';
+        ctx.fillText('7', x + w * 0.34, y + h * 0.52);
+      } else {
+        ctx.font = '26px sans-serif';
+        ctx.fillText(sym.icon, x + w * 0.32, y + h * 0.52);
+      }
+
+      // Text Label
+      ctx.font = '900 16px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = sym.stroke;
+      ctx.strokeText(sym.label, x + w * 0.70, y + h * 0.40);
+      ctx.fillStyle = sym.fg;
+      ctx.fillText(sym.label, x + w * 0.70, y + h * 0.40);
+
+      ctx.font = '800 9.5px sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillText(sym.sub, x + w * 0.70, y + h * 0.73);
+
+      ctx.restore();
+    }
+  }
+
+  /* =========================================================
+     GAME DATA, HIDDEN SETTINGS (1-6), EVENTS & RANKS
+     ========================================================= */
+  const SETTING_CONFIG = {
+    1: {
+      name: '設定1',
+      nick: '地獄の底辺テーブル…運だけで抗え',
+      weights: { white: 40, blue: 26, green: 14, red: 6, rush: 6, flame: 8 },
+      rushMult: [1.50, 1.95],
+      rushExtend: 0.10
+    },
+    2: {
+      name: '設定2',
+      nick: 'やや渋めの通常台。波を掴めるか？',
+      weights: { white: 33, blue: 26, green: 17, red: 9, rush: 9, flame: 6 },
+      rushMult: [1.55, 2.08],
+      rushExtend: 0.16
+    },
+    3: {
+      name: '設定3',
+      nick: '中間設定。引き次第で100万も射程圏内！',
+      weights: { white: 26, blue: 24, green: 19, red: 13, rush: 13, flame: 5 },
+      rushMult: [1.65, 2.20],
+      rushExtend: 0.22
+    },
+    4: {
+      name: '設定4',
+      nick: '高設定！アルゴリズムの追い風あり！',
+      weights: { white: 19, blue: 21, green: 21, red: 17, rush: 18, flame: 4 },
+      rushMult: [1.75, 2.30],
+      rushExtend: 0.28
+    },
+    5: {
+      name: '設定5',
+      nick: '爆裂波荒れ台！一撃の破壊力がヤバい！',
+      weights: { white: 14, blue: 17, green: 20, red: 20, rush: 24, flame: 5 },
+      rushMult: [1.85, 2.45],
+      rushExtend: 0.34
+    },
+    6: {
+      name: '設定6',
+      nick: '伝説の神台！運営の寵愛を独占!!',
+      weights: { white: 9, blue: 14, green: 20, red: 23, rush: 31.5, flame: 2.5 },
+      rushMult: [1.95, 2.50],
+      rushExtend: 0.42
+    }
+  };
+
+  const EVENTS = {
+    white: [
+      { title: '同接3人の深夜雑談', desc: 'そのうち1人は自分のスマホ確認用だった。', chats: ['こんばんは〜', '音量ちょい小さいかも', 'ねむい'] },
+      { title: 'マイクミュートのまま20分熱弁', desc: 'コメント欄の「声聞こえないよ」に気づいた時の絶望。', chats: ['ミュートですよ！！', '口パク配信草', '気づいてｗｗ'] },
+      { title: 'マイクラで無言の整地枠', desc: '癒し系BGM代わりに聴く固定ファンが少しだけ増えた。', chats: ['作業用にちょうどいい', '寝落ちしそう', 'コツコツえらい'] },
+      { title: '初見さんゼロの耐久企画', desc: '心が折れそうになりつつも何とか最後までやり切った。', chats: ['おつかれさま！', '次も来るね', '応援してます'] }
+    ],
+    blue: [
+      { title: 'サムネ改善でクリック率UP', desc: '文字をデカくして驚いた顔を入れたら意外と伸びた！', chats: ['サムネ釣られて来たｗ', 'おもろいじゃん', 'チャンネル登録した！'] },
+      { title: '流行のホラゲ実況で大絶叫', desc: '鼓膜破壊レベルの悲鳴がリスナーにウケた。', chats: ['叫び声デカすぎ草', 'ここめっちゃ笑った', '初見です！いい反応ｗ'] },
+      { title: '毎日投稿を1ヶ月完走', desc: '地道な努力が実を結び、常連リスナーが定着し始めた。', chats: ['毎日えらすぎる', 'もう日課になってる', '伸びてほしい！'] },
+      { title: 'リスナー参加型企画が大好評', desc: 'コメント欄との掛け合いが盛り上がり好感度アップ！', chats: ['参加楽しかった！', 'またやってほしい', '神対応すき'] }
+    ],
+    green: [
+      { title: '切り抜き職人が神編集を投稿！', desc: 'テンポ抜群の字幕付き切り抜きがSNSでじわじわ拡散！', chats: ['切り抜きから来ました！', '本家ここか！おもろい', '編集うますぎて登録した'] },
+      { title: 'ショート動画がおすすめ欄を席巻', desc: '15秒のネタ動画が50万再生突破！新規が一気に流入！', chats: ['ショートから飛んできた', '中毒性高すぎｗｗ', '他の動画も見てくる！'] },
+      { title: '大手配信者に名前を拾われる', desc: '「最近面白い新人いるよね」と話題にされ同接急増！', chats: ['〇〇さんの枠から来ました', 'ほんとにおもろい人だった', 'これは伸びる逸材'] },
+      { title: '深夜のガチャ爆死がトレンド入り', desc: '魂の叫びが共感を呼び、同情登録が殺到した。', chats: ['メシウマすぎるｗｗｗ', '爆死でトレンド草', '可哀想すぎて登録した'] }
+    ],
+    red: [
+      { title: '伝説の神回誕生！同接が爆伸び', desc: '奇跡のハプニング連発でコメント欄が高速すぎて読めない！', chats: ['神回すぎるｗｗｗ', '今年イチ笑った', '同接エグいことになってる！'] },
+      { title: '超大手クリエイターと奇跡のコラボ', desc: '息ぴったりの掛け合いが大絶賛され、ファン層が一気に拡大！', chats: ['このコラボ最高すぎる', '相性バツグンじゃん！', '速攻で登録しました！'] },
+      { title: '渾身の大型企画が急上昇1位！', desc: '寝ずに仕込んだ企画が大ヒット！コメント欄がお祭り騒ぎ！', chats: ['急上昇1位おめでとう！！', '企画力バケモノかよ', 'これは100万人いくぞ！'] },
+      { title: '大型大会で奇跡の逆転優勝！', desc: '震えるクラッチプレイに全視聴者が総立ち！スター誕生！', chats: ['鳥肌立った！！', 'うおおおおお神プレイ！', '今日から推しにします！'] }
+    ],
+    rushEnter: [
+      { title: 'アルゴリズムの神に選ばれし者!!', desc: '全プラットフォームのおすすめを完全占拠！バズりRUSH突入!!', chats: ['うおおおおお！バズりすぎ！', 'どこ開いてもこの人出てくるｗ', '100万人見えてきたぞ！！'] },
+      { title: '世界的トレンド席巻！確変突入!!', desc: '海外ニキのリアクション動画が連鎖爆発！登録者が止まらない!!', chats: ['OMG!! LEGEND!!', '世界に見つかったな…', '登録者の増え方バグってるｗｗ'] },
+      { title: 'SNS完全制覇！バズりRUSH突入!!', desc: '切り抜き・ショート・生配信すべてが万バズ連発の無双状態!!', chats: ['確変入ったあああ！！', '今いちばん勢いある配信者', '歴史の目撃者になるわ'] }
+    ],
+    rushLoop: [
+      { title: '切り抜き動画が無限増殖中!!', desc: '毎日100本以上の切り抜きが量産され、新規ファンが雪崩れ込む！', chats: ['登録者カウンター壊れてるｗ', '勢いエグすぎて草', 'このまま100万ぶち抜け！'] },
+      { title: '海外ニキ大量流入で世界バズ!!', desc: '翻訳字幕勢が爆誕！英語・韓国語・スペイン語のスパチャが飛び交う！', chats: ['LOVE FROM USA!!', 'グローバルスター爆誕', 'スパチャの雨やばい！！'] },
+      { title: '公式番組＆大型案件が殺到!!', desc: 'テレビ・Webメディアがこぞって特集！社会現象レベルの注目度！', chats: ['ニュースに出ててビビった', 'ついに天下取ったな', '古参アピしとこ！'] },
+      { title: '新衣装＆記念配信で同接記録更新!!', desc: 'お祭りムード最高潮！1秒ごとに登録者が増え続ける狂乱の夜！', chats: ['同接ヤバすぎ！！', 'おめでとおおおお！！', '伝説になった瞬間'] }
+    ],
+    flame: [
+      { title: '過去の失言ツイート発掘で大炎上', desc: '5年前の黒歴史がまとめサイトに晒され、登録解除の嵐…！', chats: ['うわぁ…これは擁護できない', '過去ツイ掘り起こされてて草', '登録解除しました'] },
+      { title: '高額スパチャ完全無視で炎上', desc: '赤スパをスルーした瞬間が切り抜かれ、SNSで大バッシング！', chats: ['赤スパ無視はさすがにヒドい', '天狗になったな…', '謝罪配信まだ？'] },
+      { title: '裏垢誤爆で本音が全世界に流出', desc: '「リスナーちょろすぎｗ」の誤爆ポストが1秒で魚拓を取られた…！', chats: ['誤爆はやばすぎるｗｗ', '本性出たな…終わった', 'ガッカリしました'] },
+      { title: '案件ステマ疑惑で信頼大暴落', desc: 'PR表記漏れが発覚し、ネットニュースになって大炎上！', chats: ['これは完全にアウト', '好きだったのに残念…', '登録者減るスピードえぐい'] },
+      { title: 'コラボ相手と配信中にガチ喧嘩', desc: '放送事故レベルの不穏な空気にリスナーが大量離脱！', chats: ['空気最悪すぎる…', 'ガチギレじゃん怖い', 'もう見ません'] }
+    ]
+  };
+
+  const RANKS = [
+    { min: 5000000, grade: 'EX', title: '宇宙規模の覇王配信者', color: '#ffd000', accent: '#ff2e88' },
+    { min: 1000000, grade: 'SS', title: '伝説のトップ配信者', color: '#ffd000', accent: '#00e5ff' },
+    { min: 300000,  grade: 'S',  title: '超人気スター配信者', color: '#ff5ca8', accent: '#ffd000' },
+    { min: 100000,  grade: 'A',  title: '人気中堅YouTuber',   color: '#00e5ff', accent: '#7b5cff' },
+    { min: 10000,   grade: 'B',  title: '収益化達成クリエイター', color: '#00e676', accent: '#00b4d8' },
+    { min: 1000,    grade: 'C',  title: '伸び悩みルーキー',     color: '#9db4ff', accent: '#5a6fa8' },
+    { min: 0,       grade: 'D',  title: '静かに消えた底辺',     color: '#8f96a8', accent: '#484f63' }
+  ];
+
+  /* =========================================================
+     GIMMICK 1: 禁断の2択（チキンレース）イベント定義
+     ========================================================= */
+  const FORBIDDEN_CHOICES = [
+    {
+      id: 'cancel_crisis',
+      alert: '🚨 緊急炎上アラート：禁断の2択',
+      title: '過去の失言がSNSで急拡散中！どうする？',
+      desc: 'まとめサイトが記事化寸前！今この瞬間の対応ひとつで配信者人生が決まる…！',
+      aTitle: 'A：誠実に頭を下げて謝罪する',
+      aDesc: '登録者 -20% で確実に鎮火（好感度 +6%・炎上解除）',
+      bTitle: 'B：逆ギレしてアンチとプロレスする',
+      bDesc: '50%で登録者 2.5倍＆バズりRUSH突入!! ／ 50%でアカウントBAN即死エンド',
+      aShort: '誠実な謝罪',
+      bShort: '逆ギレプロレス',
+      resolveA: (s) => {
+        const loss = Math.round(s.subs * 0.20);
+        return {
+          delta: -loss,
+          favorDelta: 6,
+          clearFlame: true,
+          tier: 'blue',
+          tag: '🙇 緊急謝罪で鎮火',
+          title: '誠実な謝罪動画で炎上を最小限に抑えた',
+          desc: `登録者は20%（-${fmtNum(loss)}人）減ったが、誠意が伝わり確実に鎮火した。`,
+          chats: ['ちゃんと謝れてえらい', 'これで許すわ', '次から気をつけてね'],
+          story: '誠実な謝罪を選び登録者20%減で確実に火消しに成功'
+        };
+      },
+      resolveB: (s) => {
+        if (Math.random() < 0.5) {
+          const base = Math.max(s.subs, 16000);
+          const newSubs = Math.round(base * 2.5);
+          const delta = Math.max(newSubs - s.subs, 25000);
+          return {
+            win: true,
+            delta,
+            mult: 2.5,
+            favorDelta: 8,
+            enterRush: true,
+            tier: 'rainbow',
+            tag: '🔥 逆ギレプロレス大勝利!!',
+            title: 'アンチを完全論破！配信界のダークヒーロー爆誕!!',
+            desc: '開き直り配信が神エンタメ化！登録者2.5倍＆バズりRUSH突入!!',
+            chats: ['こいつメンタル最強すぎて草', 'アンチ完全敗北でワロタ', '面白すぎるから登録した！'],
+            story: '逆ギレプロレスという狂気の賭けに勝利し登録者2.5倍＆バズりRUSHへ突入'
+          };
+        }
+        return {
+          ban: true,
+          banShortReason: '逆ギレプロレス',
+          banTitle: '逆ギレ配信で暴言連発→運営の鉄槌で永久BAN!!',
+          banDesc: 'アンチとの場外乱闘がガイドライン違反に抵触。チャンネルが即時永久停止された…',
+          chats: ['あ、画面止まった', 'チャンネル消えたｗｗｗ', '一発BAN伝説誕生'],
+          story: '逆ギレプロレスに打って出るも暴走の末にアカウント永久BANとなった'
+        };
+      }
+    },
+    {
+      id: 'shady_sponsor',
+      alert: '💰 緊急オファー：禁断の2択',
+      title: '怪しい高額案件のオファーが来た！',
+      desc: '報酬は破格だが、口コミが賛否両論の謎アプリ案件。受けるか、断るか…？',
+      aTitle: 'A：安全策をとって断る',
+      aDesc: '現状維持（登録者増減なし・クリーン評価で好感度 +5%）',
+      bTitle: 'B：リスク覚悟で受ける',
+      bDesc: '55%で神企画化して登録者 +50,000人 ／ 45%で信頼失墜＆登録者半減（-50%）',
+      aShort: '高額案件の辞退',
+      bShort: '怪しい高額案件の受注',
+      resolveA: () => ({
+        delta: 0,
+        favorDelta: 5,
+        tier: 'blue',
+        tag: '🛡 安全策を選択',
+        title: '怪しい案件をキッパリ断りクリーンさを死守',
+        desc: '目先の利益に飛びつかず現状維持。リスナーからの信頼がじわっと上がった。',
+        chats: ['断って正解だよそれ', '信用できる配信者だわ', '堅実でいいと思う'],
+        story: '怪しい高額案件を冷静に辞退しクリーンなイメージを守り抜いた'
+      }),
+      resolveB: (s) => {
+        if (Math.random() < 0.55) {
+          return {
+            win: true,
+            delta: 50000,
+            favorDelta: 10,
+            tier: 'gold',
+            tag: '💎 案件が大バズり!!',
+            title: '案件動画がまさかの神クソゲー実況として大ヒット!!',
+            desc: 'ツッコミ満載の紹介動画がSNSで拡散され、登録者 +50,000人獲得！',
+            chats: ['案件なのに腹ちぎれるほど笑った', '逆にダウンロードしたわｗ', '天才すぎる案件さばき'],
+            story: '怪しい高額案件を逆手に取った神動画で登録者5万人増の大当たりを引いた'
+          };
+        }
+        const loss = Math.round(s.subs * 0.50);
+        return {
+          win: false,
+          delta: -loss,
+          lossPct: 50,
+          favorDelta: -25,
+          setFlame: true,
+          tier: 'flame',
+          tag: '💀 案件炎上で信頼失墜',
+          title: '詐欺まがい案件だったことが発覚！登録者が半減…',
+          desc: `暴露系動画に取り上げられ大バッシング。登録者の50%（-${fmtNum(loss)}人）が離脱！`,
+          chats: ['金の亡者だったか…', 'これ詐欺アプリじゃん最悪', '信じてたのに解除します'],
+          story: '怪しい高額案件を受けた結果、信頼を失墜し登録者の半数を失う痛手を負った'
+        };
+      }
+    },
+    {
+      id: 'mega_collab',
+      alert: '🤝 緊急コラボ打診：禁断の2択',
+      title: '賛否両論の超大手配信者からコラボの誘い！',
+      desc: '乗れば一気に知名度が跳ね上がるが、相手は炎上常習犯。飛び込む覚悟はあるか？',
+      aTitle: 'A：安全策をとって丁重に断る',
+      aDesc: '現状維持（リスク回避・好感度 +4%）',
+      bTitle: 'B：リスク覚悟で生コラボを受ける',
+      bDesc: '55%で伝説の神回＆登録者 +50,000人 ／ 45%で巻き込み炎上＆登録者半減（-50%）',
+      aShort: '危険コラボの見送り',
+      bShort: '炎上系大手との生コラボ',
+      resolveA: () => ({
+        delta: 0,
+        favorDelta: 4,
+        tier: 'blue',
+        tag: '🛡 コラボ見送り',
+        title: '危険な匂いを察知してコラボを丁重に辞退',
+        desc: '無用な火の粉を避けてマイペースを貫いた。古参リスナーは安堵している。',
+        chats: ['それでいい、自分の道を行け', '賢明な判断すぎる', '平和がいちばん'],
+        story: '炎上系大手からのコラボ打診を冷静に見送り安全策を貫いた'
+      }),
+      resolveB: (s) => {
+        if (Math.random() < 0.55) {
+          return {
+            win: true,
+            delta: 50000,
+            favorDelta: 12,
+            tier: 'gold',
+            tag: '👑 奇跡の化学反応!!',
+            title: '大手との生コラボが神回に！登録者 +50,000人!!',
+            desc: '相手の暴走を絶妙なツッコミでさばき切り、新規ファンが大量に流れ込んだ！',
+            chats: ['ツッコミのキレがプロすぎる', '大手に一歩も引いてなくて草', 'こっちのチャンネルも登録した！'],
+            story: '炎上系大手との生コラボを見事に制して登録者5万人を一気に獲得した'
+          };
+        }
+        const loss = Math.round(s.subs * 0.50);
+        return {
+          win: false,
+          delta: -loss,
+          lossPct: 50,
+          favorDelta: -24,
+          setFlame: true,
+          tier: 'flame',
+          tag: '🔥 巻き込み大炎上',
+          title: 'コラボ相手が配信中に大暴走！巻き添えで登録者半減…',
+          desc: `共犯扱いされSNSが地獄絵図に。登録者の50%（-${fmtNum(loss)}人）が消滅した。`,
+          chats: ['やっぱり関わっちゃダメだった', 'もらい事故エグすぎ…', 'もう見るのやめます'],
+          story: '炎上系大手とのコラボで巻き添え炎上を食らい登録者が半減する惨事に遭った'
+        };
+      }
+    },
+    {
+      id: 'limit_break_stream',
+      alert: '⚡ 禁断の企画案：究極チキンレース',
+      title: 'BANスレスレの超過激バズ企画を思いついた！',
+      desc: '成功すれば一気にトップ層へ駆け上がれるが、運営に目をつけられたら即終了…！',
+      aTitle: 'A：規約を守ってマイルドに開催する',
+      aDesc: '安全運転で登録者 +2,000人（好感度 +4%）',
+      bTitle: 'B：リミッター解除で全力決行する',
+      bDesc: '50%で登録者 2.5倍＆バズりRUSH突入!! ／ 50%でアカウントBAN即死エンド',
+      aShort: '健全企画への変更',
+      bShort: 'BANスレスレ過激企画',
+      resolveA: () => ({
+        delta: 2000,
+        favorDelta: 4,
+        tier: 'green',
+        tag: '✅ 健全企画で成功',
+        title: '規約内で面白さを追求し安定のプチヒット',
+        desc: 'BANの恐怖を回避しつつ、しっかり +2,000人の新規登録を獲得した。',
+        chats: ['安全第一でえらい！', '普通に面白かったよ', '長く続けてほしい'],
+        story: '過激企画を抑えて健全路線を選び着実にファンを増やした'
+      }),
+      resolveB: (s) => {
+        if (Math.random() < 0.5) {
+          const base = Math.max(s.subs, 20000);
+          const newSubs = Math.round(base * 2.5);
+          const delta = Math.max(newSubs - s.subs, 35000);
+          return {
+            win: true,
+            delta,
+            mult: 2.5,
+            favorDelta: 10,
+            enterRush: true,
+            tier: 'rainbow',
+            tag: '🚀 伝説の過激企画大成功!!',
+            title: '奇跡のライン際攻めが世界トレンド1位!! 2.5倍＆RUSH!!',
+            desc: 'ギリギリ規約セーフの伝説配信に全ネット民が熱狂！確変モード突入!!',
+            chats: ['これぞ真のエンターテイナー！！', '運営も笑って許した説ｗ', '歴史に残る配信見たわ'],
+            story: 'BANスレスレの過激企画を成功させ登録者2.5倍＆バズりRUSHへと駆け上がった'
+          };
+        }
+        return {
+          ban: true,
+          banShortReason: '過激企画の暴走',
+          banTitle: '放送中に画面が真っ暗に…運営による一発永久BAN!!',
+          banDesc: 'やりすぎた過激企画が即座にAI検知され、チャンネルごと跡形もなく吹き飛んだ…',
+          chats: ['あ、BANされたｗｗｗ', 'やりすぎたな…合掌', '伝説の即死配信'],
+          story: 'BANスレスレの過激企画に挑んだ結果、配信中に一発永久BANという最期を迎えた'
+        };
+      }
+    }
+  ];
+
+  /* =========================================================
+     GIMMICK 2: 伏線回収（カルマ）システム定義
+     ========================================================= */
+  const KARMA_DEFS = [
+    {
+      id: 'fan_kindness',
+      polarity: 'good',
+      chipLabel: '神対応',
+      plantTitle: '無名時代のファンに神対応',
+      plantDesc: '同接ひと桁の中、初見リスナーの相談に1時間親身に乗って感謝された。',
+      plantTier: 'blue',
+      plantDelta: [80, 320],
+      plantFavor: 9,
+      plantChats: ['こんなに優しく返してくれるの！？', '一生推します！！', '絶対有名になってほしい'],
+      plantStory: '無名時代のファンに神対応した',
+      payoffTitle: (m) => `【伏線回収】${m}ヶ月目に神対応した古参ファンが神切り抜きを作成し大バズり!!`,
+      payoffDesc: (m) => `${m}ヶ月目の恩を忘れない古参ファンが魂の布教動画を作成！1,000万再生突破の奇跡!!`,
+      payoffChats: ['無名時代から優しい人だったのか！', '古参ファンの愛に泣いた、登録した！', 'これぞ本物のスターだよ'],
+      payoffStory: (m) => `${m}ヶ月目の「無名時代のファンへの神対応」が古参の神切り抜きとなって大爆発`,
+      payoffEffect: (s) => {
+        const multGain = Math.round(s.subs * 0.85);
+        return {
+          delta: Math.max(multGain, randInt(65000, 140000)),
+          favorDelta: 18,
+          enterRush: true
+        };
+      }
+    },
+    {
+      id: 'midnight_slip',
+      polarity: 'bad',
+      chipLabel: '深夜の過激発言',
+      plantTitle: '深夜のノリで過激発言',
+      plantDesc: 'どうせ誰も見てない深夜3時、テンションが上がって危ない本音をポロリ…。',
+      plantTier: 'white',
+      plantDelta: [40, 260],
+      plantFavor: -4,
+      plantChats: ['いまの結構ギリギリじゃねｗ', '深夜テンションこわｗ', '一応クリップしとこ…'],
+      plantStory: '深夜のノリで過激発言を漏らした',
+      payoffTitle: (m) => `【伏線回収】${m}ヶ月目の深夜過激発言の録画が発掘され大炎上!!`,
+      payoffDesc: (m) => `有名になった途端、${m}ヶ月目の録画クリップがSNSで拡散され大炎上…！`,
+      payoffChats: ['昔の録画掘り起こされてて草', 'こんなこと言ってたのかよ…', '人気出てから刺さるの怖すぎ'],
+      payoffStory: (m) => `${m}ヶ月目の「深夜の過激発言」が録画発掘で掘り返され大炎上を招いた`,
+      payoffEffect: (s) => {
+        const ratio = randFloat(0.35, 0.50);
+        return {
+          delta: -Math.max(50, Math.round(s.subs * ratio)),
+          lossPct: Math.round(ratio * 100),
+          favorDelta: -24,
+          setFlame: true
+        };
+      }
+    },
+    {
+      id: 'clickbait_thumb',
+      polarity: 'bad',
+      chipLabel: 'サムネ詐欺',
+      plantTitle: 'サムネ詐欺で小銭稼ぎ',
+      plantDesc: '過激な釣りサムネ＆煽りタイトルで再生数を強引に伸ばしてしまった…。',
+      plantTier: 'green',
+      plantDelta: [2200, 5800],
+      plantFavor: -7,
+      plantChats: ['サムネと中身ちがくね？', '釣りサムネ草、まあいいけど', '将来叩かれそうｗ'],
+      plantStory: 'サムネ詐欺で再生数を稼いだ',
+      payoffTitle: (m) => `【伏線回収】${m}ヶ月目のサムネ詐欺が掘り返されて大炎上!!`,
+      payoffDesc: (m) => `暴露系配信者が${m}ヶ月目の悪質釣りサムネ履歴を徹底検証！信頼が急落…！`,
+      payoffChats: ['昔こんな釣り動画出してたのか', 'やっぱ胡散臭い人だったな', '登録解除しました'],
+      payoffStory: (m) => `${m}ヶ月目の「サムネ詐欺」が暴露系に掘り返されて大炎上に見舞われた`,
+      payoffEffect: (s) => {
+        const ratio = randFloat(0.30, 0.45);
+        return {
+          delta: -Math.max(50, Math.round(s.subs * ratio)),
+          lossPct: Math.round(ratio * 100),
+          favorDelta: -22,
+          setFlame: true
+        };
+      }
+    },
+    {
+      id: 'collab_help',
+      polarity: 'good',
+      chipLabel: '仲間への恩',
+      plantTitle: '無名配信者の企画を全力で手助け',
+      plantDesc: '見返りを求めず、困っていた同期の底辺配信者の企画を朝まで手伝った。',
+      plantTier: 'blue',
+      plantDelta: [120, 420],
+      plantFavor: 8,
+      plantChats: ['いい人すぎて泣ける', 'この2人の絆いいな', 'いつか一緒に売れてほしい'],
+      plantStory: '同期の無名配信者を全力で助けた',
+      payoffTitle: (m) => `【伏線回収】${m}ヶ月目に助けた仲間が大ブレイク！恩返しコラボで超拡散!!`,
+      payoffDesc: (m) => `先に100万人を超えた同期が「一番恩がある人」として生紹介！ファンが雪崩れ込む!!`,
+      payoffChats: ['エモすぎるエピソード！！', '〇〇さんの恩人ここか！即登録！', '涙腺崩壊した、応援します！'],
+      payoffStory: (m) => `${m}ヶ月目に助けた仲間が恩返しコラボを仕掛け爆発的拡散を呼び込んだ`,
+      payoffEffect: (s) => {
+        const multGain = Math.round(s.subs * 0.75);
+        return {
+          delta: Math.max(multGain, randInt(75000, 160000)),
+          favorDelta: 20,
+          enterRush: true
+        };
+      }
+    }
+  ];
+
+  /* =========================================================
+     UTILITIES
+     ========================================================= */
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const randFloat = (min, max) => min + Math.random() * (max - min);
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmtNum = (n) => Math.round(n).toLocaleString('ja-JP');
+  const fmtCompact = (n) => {
+    if (n >= 10000) {
+      const man = n / 10000;
+      return `${man >= 100 ? Math.round(man) : Number(man.toFixed(1))}万人`;
+    }
+    return `${fmtNum(n)}人`;
+  };
+  const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+  function getRank(subs) {
+    return RANKS.find((r) => subs >= r.min) || RANKS[RANKS.length - 1];
+  }
+
+  /* =========================================================
+     MAIN GAME CONTROLLER
+     ========================================================= */
+  const els = {
+    appShell: document.getElementById('appShell'),
+    fxOverlay: document.getElementById('fxOverlay'),
+    cutinBanner: document.getElementById('cutinBanner'),
+    freezeCurtain: document.getElementById('freezeCurtain'),
+    freezeWarning: document.getElementById('freezeWarning'),
+    freezeSub: document.getElementById('freezeSub'),
+    choiceModal: document.getElementById('choiceModal'),
+    choiceAlertBar: document.getElementById('choiceAlertBar'),
+    choiceTitle: document.getElementById('choiceTitle'),
+    choiceDesc: document.getElementById('choiceDesc'),
+    btnChoiceA: document.getElementById('btnChoiceA'),
+    btnChoiceB: document.getElementById('btnChoiceB'),
+    choiceATitle: document.getElementById('choiceATitle'),
+    choiceADesc: document.getElementById('choiceADesc'),
+    choiceBTitle: document.getElementById('choiceBTitle'),
+    choiceBDesc: document.getElementById('choiceBDesc'),
+    toast: document.getElementById('toast'),
+    ledDots: Array.from(document.querySelectorAll('#ledDots .led-dot')),
+    btnMute: document.getElementById('btnMute'),
+
+    screenTitle: document.getElementById('screenTitle'),
+    screenGame: document.getElementById('screenGame'),
+    screenResult: document.getElementById('screenResult'),
+
+    bestRecord: document.getElementById('bestRecord'),
+    btnStart: document.getElementById('btnStart'),
+
+    seasonTag: document.getElementById('seasonTag'),
+    monthDisplay: document.getElementById('monthDisplay'),
+    goalPercent: document.getElementById('goalPercent'),
+    subsDisplay: document.getElementById('subsDisplay'),
+    subsGoalFill: document.getElementById('subsGoalFill'),
+    favorDisplay: document.getElementById('favorDisplay'),
+    favorFill: document.getElementById('favorFill'),
+    stateBadge: document.getElementById('stateBadge'),
+    karmaBar: document.getElementById('karmaBar'),
+    lamps: [
+      document.getElementById('lamp0'),
+      document.getElementById('lamp1'),
+      document.getElementById('lamp2')
+    ],
+    eventCard: document.getElementById('eventCard'),
+    eventTag: document.getElementById('eventTag'),
+    eventDelta: document.getElementById('eventDelta'),
+    eventTitle: document.getElementById('eventTitle'),
+    eventDesc: document.getElementById('eventDesc'),
+    chatBox: document.getElementById('chatBox'),
+    btnSpin: document.getElementById('btnSpin'),
+    spinHint: document.getElementById('spinHint'),
+
+    resultKicker: document.getElementById('resultKicker'),
+    resultRankTitle: document.getElementById('resultRankTitle'),
+    resultCanvas: document.getElementById('resultCanvas'),
+    settingPill: document.getElementById('settingPill'),
+    settingComment: document.getElementById('settingComment'),
+    btnSaveImg: document.getElementById('btnSaveImg'),
+    btnPostX: document.getElementById('btnPostX'),
+    btnRetry: document.getElementById('btnRetry')
+  };
+
+  const sound = new SoundEngine();
+  const slot = new SlotRenderer(document.getElementById('slotCanvas'));
+
+  const state = {
+    screen: 'title', // title | game | result
+    seasonCount: 0,
+    bestSubs: 0,
+    setting: 1,
+    month: 1, // 1..12
+    subs: 0,
+    displayedSubs: 0,
+    peakSubs: 0,
+    millionMonth: null,
+    favor: 50,
+    mode: 'normal', // normal | rush | flame
+    rushTurns: 0,
+    rushCount: 0,
+    flameCount: 0,
+    isSpinning: false,
+    choicePending: false,
+    choiceResolver: null,
+    choiceSchedule: [],
+    usedChoiceIds: [],
+    choiceHistory: [],
+    karmaFlags: [],
+    isBanned: false,
+    banMonth: null,
+    banShortReason: '',
+    banReason: '',
+    subsBeforeBan: 0,
+    history: [0], // start + up to 12 months
+    peakEvent: { month: 1, title: '底辺チャンネル開設', delta: 0 },
+    turningPoint: null,
+    ledTimer: null,
+    ledTick: 0
+  };
+
+  // Load saved local best safely
+  try {
+    const savedBest = parseInt(localStorage.getItem('million_subs_best') || '0', 10);
+    const savedSeason = parseInt(localStorage.getItem('million_subs_seasons') || '0', 10);
+    if (!Number.isNaN(savedBest) && savedBest > 0) state.bestSubs = savedBest;
+    if (!Number.isNaN(savedSeason) && savedSeason > 0) state.seasonCount = savedSeason;
+  } catch (_) {}
+
+  function saveBest() {
+    try {
+      localStorage.setItem('million_subs_best', String(state.bestSubs));
+      localStorage.setItem('million_subs_seasons', String(state.seasonCount));
+    } catch (_) {}
+  }
+
+  function updateBestLabel() {
+    if (state.bestSubs > 0) {
+      const rank = getRank(state.bestSubs);
+      els.bestRecord.innerHTML = `自己ベスト: <strong>${fmtNum(state.bestSubs)}人</strong>（${rank.title}）`;
+    } else {
+      els.bestRecord.innerHTML = `自己ベスト: <strong>まだ記録なし（目標：100万人）</strong>`;
+    }
+  }
+
+  function showScreen(name) {
+    state.screen = name;
+    els.screenTitle.classList.toggle('active', name === 'title');
+    els.screenGame.classList.toggle('active', name === 'game');
+    els.screenResult.classList.toggle('active', name === 'result');
+    if (name !== 'game') {
+      els.appShell.classList.remove('rush-mode', 'flame-mode');
+    }
+  }
+
+  // LED Animation Loop
+  function startLedLoop() {
+    if (state.ledTimer) clearInterval(state.ledTimer);
+    state.ledTimer = setInterval(() => {
+      state.ledTick++;
+      els.ledDots.forEach((dot, i) => {
+        dot.className = 'led-dot';
+        if (state.screen === 'game' && state.mode === 'rush') {
+          const colors = ['on-gold', 'on-pink', 'on-cyan', 'on-green'];
+          dot.classList.add(colors[(i + state.ledTick) % colors.length]);
+        } else if (state.screen === 'game' && state.mode === 'flame') {
+          if ((i + state.ledTick) % 2 === 0) dot.classList.add('on-red');
+        } else {
+          if (i === state.ledTick % els.ledDots.length) {
+            dot.classList.add(state.ledTick % 14 < 7 ? 'on-cyan' : 'on-pink');
+          }
+        }
+      });
+    }, 140);
+  }
+
+  function triggerShake(heavy = false) {
+    els.appShell.classList.remove('shake-light', 'shake-heavy');
+    void els.appShell.offsetWidth;
+    els.appShell.classList.add(heavy ? 'shake-heavy' : 'shake-light');
+  }
+
+  function triggerFlash(type) {
+    els.fxOverlay.className = 'fx-overlay';
+    void els.fxOverlay.offsetWidth;
+    els.fxOverlay.classList.add(`flash-${type}`);
+  }
+
+  function showCutin(text) {
+    els.cutinBanner.textContent = text;
+    els.cutinBanner.classList.remove('show');
+    void els.cutinBanner.offsetWidth;
+    els.cutinBanner.classList.add('show');
+  }
+
+  function setLamps(colors) {
+    els.lamps.forEach((lamp, i) => {
+      lamp.className = 'reel-lamp';
+      if (colors[i]) lamp.classList.add(`lit-${colors[i]}`);
+    });
+  }
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    setTimeout(() => els.toast.classList.remove('show'), 2100);
+  }
+
+  // Smooth Subscriber Number Counter
+  let subAnimFrame = null;
+  function animateSubsTo(target, isDrop = false) {
+    if (subAnimFrame) cancelAnimationFrame(subAnimFrame);
+    const startVal = state.displayedSubs;
+    const startTime = performance.now();
+    const duration = 420;
+
+    els.subsDisplay.classList.remove('bump', 'drop');
+    if (target > startVal) els.subsDisplay.classList.add('bump');
+    else if (isDrop) els.subsDisplay.classList.add('drop');
+
+    const step = (now) => {
+      const t = clamp((now - startTime) / duration, 0, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      state.displayedSubs = Math.round(startVal + (target - startVal) * eased);
+      els.subsDisplay.textContent = `${fmtNum(state.displayedSubs)}人`;
+      if (t < 1) {
+        subAnimFrame = requestAnimationFrame(step);
+      } else {
+        state.displayedSubs = target;
+        els.subsDisplay.textContent = `${fmtNum(target)}人`;
+        setTimeout(() => els.subsDisplay.classList.remove('bump', 'drop'), 180);
+      }
+    };
+    subAnimFrame = requestAnimationFrame(step);
+  }
+
+  function updateHUD() {
+    els.monthDisplay.innerHTML = `${Math.min(state.month, 12)}<span> / 12ヶ月目</span>`;
+    els.seasonTag.textContent = `転生 #${state.seasonCount}`;
+
+    const pct = Math.min(100, (state.subs / 1000000) * 100);
+    els.goalPercent.textContent = state.subs >= 1000000
+      ? '🎉 100万人達成!!'
+      : `目標まで ${pct.toFixed(pct < 1 ? 2 : 1)}%`;
+    els.subsGoalFill.style.width = `${Math.max(pct, state.subs > 0 ? 1.5 : 0)}%`;
+
+    els.favorDisplay.textContent = `${state.favor}%`;
+    els.favorFill.style.width = `${state.favor}%`;
+
+    // State Badge & Bezel Theme
+    els.stateBadge.className = 'state-badge';
+    els.appShell.classList.remove('rush-mode', 'flame-mode');
+    slot.isRushVisual = false;
+
+    if (state.mode === 'rush') {
+      els.stateBadge.classList.add('rush');
+      els.stateBadge.textContent = `🔥 バズりRUSH (残${state.rushTurns}T)`;
+      els.appShell.classList.add('rush-mode');
+      slot.isRushVisual = true;
+    } else if (state.mode === 'flame') {
+      els.stateBadge.classList.add('flame');
+      els.stateBadge.textContent = '⚠ 炎上中';
+      els.appShell.classList.add('flame-mode');
+    } else {
+      els.stateBadge.textContent = '通常配信中';
+    }
+
+    // Spin button styling & label
+    els.btnSpin.className = 'btn-spin';
+    if (state.month > 12) {
+      els.btnSpin.classList.add('final-btn');
+      els.btnSpin.textContent = '🏆 12ヶ月の結果を見る！';
+      els.spinHint.textContent = '運命の称号＆裏設定がついに明かされる…！';
+    } else if (state.mode === 'rush') {
+      els.btnSpin.classList.add('rush-btn');
+      els.btnSpin.textContent = `⚡ RUSH配信を回す！（${state.month}ヶ月目）`;
+      els.spinHint.textContent = `確変中！登録者1.5倍〜2.5倍チャンス（残り${state.rushTurns}ターン）`;
+    } else if (state.month === 12) {
+      els.btnSpin.classList.add('final-btn');
+      els.btnSpin.textContent = '🌟 ラスト配信を回す！（12ヶ月目）';
+      els.spinHint.textContent = '最終月！奇跡のラストスパートを決めろ！';
+    } else {
+      els.btnSpin.textContent = `🎰 配信スタート！（${state.month}ヶ月目）`;
+      els.spinHint.textContent = 'Spaceキーまたはボタンタップで高速回転';
+    }
+  }
+
+  function renderChat(lines, isFlame = false) {
+    const names = ['匿名ニキ', 'ガチ恋勢', '切り抜き職人', '古参リスナー', '海外ニキ', '初見さん', 'スパチャ民', '通りすがり'];
+    const colors = isFlame
+      ? ['#ff5555', '#ff9966', '#ff3b7f']
+      : ['#00e5ff', '#ffd000', '#ff69b4', '#7dffb3', '#b388ff'];
+    els.chatBox.innerHTML = lines.slice(0, 3).map((text, idx) => {
+      const user = names[(state.month * 3 + idx * 5 + randInt(0, 7)) % names.length];
+      const color = colors[idx % colors.length];
+      return `<div class="chat-line"><span class="chat-user" style="color:${color};">${user}</span>${text}</div>`;
+    }).join('');
+  }
+
+  function renderKarmaBar() {
+    if (!state.karmaFlags.length) {
+      els.karmaBar.classList.remove('visible');
+      els.karmaBar.innerHTML = '';
+      return;
+    }
+    els.karmaBar.classList.add('visible');
+    const chips = state.karmaFlags.map((k) => {
+      const cls = `karma-chip ${k.polarity}${k.resolved ? ' resolved' : ''}`;
+      const icon = k.polarity === 'good' ? '✨' : '💣';
+      const suffix = k.resolved ? ' (回収済)' : '';
+      return `<span class="${cls}">${icon}${k.month}月:${k.chipLabel}${suffix}</span>`;
+    }).join('');
+    els.karmaBar.innerHTML = `<span class="karma-bar-label">🔮伏線:</span>${chips}`;
+  }
+
+  /* =========================================================
+     START / RESET NEW RUN (Secret Setting 1-6 Drawn Here!)
+     ========================================================= */
+  function startNewGame() {
+    sound.init();
+    sound.playStart();
+
+    state.seasonCount++;
+    saveBest();
+
+    // Secretly draw Setting 1..6 (hidden until Ending)
+    state.setting = randInt(1, 6);
+    state.month = 1;
+    state.subs = 0;
+    state.displayedSubs = 0;
+    state.peakSubs = 0;
+    state.millionMonth = null;
+    state.favor = 50;
+    state.mode = 'normal';
+    state.rushTurns = 0;
+    state.rushCount = 0;
+    state.flameCount = 0;
+    state.isSpinning = false;
+    state.choicePending = false;
+    state.choiceResolver = null;
+
+    // Schedule 1-2 Forbidden 2-Choice (Chicken Race) events
+    const firstChoiceMonth = randInt(3, 6);
+    const secondChoiceMonth = Math.random() < 0.8 ? randInt(8, 11) : null;
+    state.choiceSchedule = secondChoiceMonth ? [firstChoiceMonth, secondChoiceMonth] : [firstChoiceMonth];
+    state.usedChoiceIds = [];
+    state.choiceHistory = [];
+    state.karmaFlags = [];
+
+    state.isBanned = false;
+    state.banMonth = null;
+    state.banShortReason = '';
+    state.banReason = '';
+    state.subsBeforeBan = 0;
+    state.history = [0];
+    state.peakEvent = { month: 1, title: '底辺からの静かな船出', delta: 0 };
+    state.turningPoint = null;
+
+    els.choiceModal.classList.remove('active');
+    els.freezeCurtain.classList.remove('active', 'show-text', 'ban-mode');
+    els.freezeWarning.textContent = '⚠ 炎上フリーズ ⚠';
+    els.freezeSub.textContent = 'EMERGENCY CANCEL ALERT';
+
+    els.subsDisplay.textContent = '0人';
+    els.eventCard.className = 'event-card';
+    els.eventTag.textContent = '配信待機中';
+    els.eventDelta.textContent = '';
+    els.eventDelta.className = 'event-delta';
+    els.eventTitle.textContent = '底辺チャンネル開設！最初の配信を回そう';
+    els.eventDesc.textContent = '裏設定は極秘抽選済み…！2択＆伏線を乗り越え100万人を目指せ！';
+    renderChat([
+      'チャンネル開設おめでとう！まずは1ヶ月目！',
+      '前半の行動が後半に刺さるかも…気をつけて！',
+      '目標は登録者100万人！いっけえええ！'
+    ]);
+    renderKarmaBar();
+
+    setLamps([null, null, null]);
+    slot.setPayline(null);
+    slot.isGlitchVisual = false;
+    els.btnSpin.disabled = false;
+
+    showScreen('game');
+    updateHUD();
+  }
+
+  /* =========================================================
+     PROBABILITY, KARMA & OUTCOME ENGINE
+     ========================================================= */
+  function rollTurnOutcome() {
+    const cfg = SETTING_CONFIG[state.setting];
+    const currentMonth = state.month;
+
+    // ---------------------------------------------------------
+    // GIMMICK 2 (Late Game 8-12M): 伏線回収（カルマ）発動チェック
+    // ---------------------------------------------------------
+    const unresolvedKarma = state.karmaFlags.find((k) => !k.resolved);
+    if (unresolvedKarma && currentMonth >= 8) {
+      const readyToPayoff = state.subs >= 300 || currentMonth >= 10;
+      const payoffChance = currentMonth === 12 ? 1.0 : (currentMonth === 11 ? 0.85 : 0.45);
+      if (readyToPayoff && Math.random() < payoffChance) {
+        const def = KARMA_DEFS.find((d) => d.id === unresolvedKarma.id);
+        const eff = def.payoffEffect(state);
+        const isGood = def.polarity === 'good';
+        return {
+          type: 'karma_payoff',
+          karmaFlag: unresolvedKarma,
+          karmaDef: def,
+          polarity: def.polarity,
+          tier: isGood ? 'karma-good' : 'karma-bad',
+          tag: isGood ? '🔮 伏線回収（神展開!!）' : '💀 伏線回収（因果応報…）',
+          title: def.payoffTitle(unresolvedKarma.month),
+          desc: def.payoffDesc(unresolvedKarma.month),
+          chats: def.payoffChats,
+          delta: eff.delta,
+          lossPct: eff.lossPct || null,
+          mult: null,
+          favorDelta: eff.favorDelta,
+          enterRush: !!eff.enterRush,
+          setFlame: !!eff.setFlame,
+          reels: isGood ? ['SEVEN', 'CROWN', 'SEVEN'] : ['SKULL', 'SKULL', 'SKULL'],
+          chanceTenpai: isGood,
+          payline: isGood ? 'rainbow' : '#ff2525'
+        };
+      }
+    }
+
+    // ---------------------------------------------------------
+    // GIMMICK 2 (Early Game 1-5M): 伏線フラグ（カルマ）仕込みチェック
+    // ---------------------------------------------------------
+    if (currentMonth >= 1 && currentMonth <= 5 && state.mode !== 'rush' && state.karmaFlags.length < 2) {
+      const mustPlant = currentMonth === 5 && state.karmaFlags.length === 0;
+      const plantProb = state.karmaFlags.length === 0 ? 0.42 : 0.24;
+      if (mustPlant || Math.random() < plantProb) {
+        const usedIds = new Set(state.karmaFlags.map((k) => k.id));
+        const available = KARMA_DEFS.filter((d) => !usedIds.has(d.id));
+        if (available.length > 0) {
+          // Slight bias by setting while keeping both polarities always possible
+          const preferGood = Math.random() < (0.35 + state.setting * 0.06);
+          const pool = available.filter((d) => d.polarity === (preferGood ? 'good' : 'bad'));
+          const def = pick(pool.length ? pool : available);
+          const delta = randInt(def.plantDelta[0], def.plantDelta[1]);
+          const reelSym = def.plantTier === 'green' ? 'CLIP' : (def.plantTier === 'blue' ? 'MIC' : 'CHAT');
+          return {
+            type: 'karma_plant',
+            karmaDef: def,
+            tier: def.plantTier,
+            tag: `🔮 伏線フラグ（${def.polarity === 'good' ? '善' : '業'}）`,
+            title: def.plantTitle,
+            desc: `${def.plantDesc}（※後半に影響する予感…）`,
+            chats: def.plantChats,
+            delta,
+            mult: null,
+            favorDelta: def.plantFavor,
+            reels: [reelSym, reelSym, reelSym],
+            chanceTenpai: def.plantTier === 'green',
+            payline: def.plantTier === 'green' ? '#00e676' : (def.plantTier === 'blue' ? '#3bb4ff' : null)
+          };
+        }
+      }
+    }
+
+    // Case 1: Already inside バズりRUSH中 (3ターン確変)
+    if (state.mode === 'rush' && state.rushTurns > 0) {
+      const rushFlameChance = state.favor <= 25 ? 0.09 : (state.setting <= 2 ? 0.05 : 0.025);
+      if (state.subs >= 1000 && Math.random() < rushFlameChance) {
+        return buildFlameOutcome(currentMonth, true);
+      }
+
+      const [minM, maxM] = cfg.rushMult;
+      const favorBonus = (state.favor - 50) * 0.0025;
+      const mult = clamp(randFloat(minM, maxM) + favorBonus, 1.5, 2.5);
+      const baseSubs = Math.max(state.subs, 5000);
+      const newSubs = Math.round(baseSubs * mult);
+      const delta = Math.max(newSubs - state.subs, 5000);
+      const extended = Math.random() < cfg.rushExtend && currentMonth < 12;
+      const ev = pick(EVENTS.rushLoop);
+
+      return {
+        type: 'rush_loop',
+        tier: extended ? 'rainbow' : 'gold',
+        tag: extended ? '🌈 バズりRUSH上乗せ!!' : '⚡ バズりRUSH確変中',
+        title: extended ? `${ev.title}（+2T継続!!）` : ev.title,
+        desc: ev.desc,
+        chats: ev.chats,
+        delta,
+        mult,
+        favorDelta: randInt(4, 10),
+        extended,
+        reels: extended ? ['SEVEN', 'SEVEN', 'SEVEN'] : ['STAR', 'STAR', 'STAR'],
+        chanceTenpai: true,
+        payline: extended ? 'rainbow' : '#ffd000'
+      };
+    }
+
+    // Case 2: Normal or Flame-recovery state
+    const w = { ...cfg.weights };
+
+    // Favorability modifiers
+    if (state.favor >= 70) {
+      w.rush += 4.5;
+      w.red += 3.5;
+      w.flame *= 0.6;
+    } else if (state.favor <= 30) {
+      w.white += 7;
+      w.flame *= 1.65;
+    }
+
+    // Flame recovery turn modifier
+    if (state.mode === 'flame') {
+      w.flame *= 1.25;
+      w.blue += 5;
+    }
+
+    // Protect Turn 1 or near-zero subs from Flameout
+    if (currentMonth === 1 || state.subs < 100) {
+      w.flame = 0;
+    }
+
+    const total = w.white + w.blue + w.green + w.red + w.rush + w.flame;
+    let r = Math.random() * total;
+    let rolled = 'white';
+    for (const key of ['white', 'blue', 'green', 'red', 'rush', 'flame']) {
+      r -= w[key];
+      if (r <= 0) {
+        rolled = key;
+        break;
+      }
+    }
+
+    if (rolled === 'flame') {
+      return buildFlameOutcome(currentMonth, false);
+    }
+
+    if (rolled === 'rush') {
+      const ev = pick(EVENTS.rushEnter);
+      let delta;
+      let mult = null;
+      if (state.subs < 8000) {
+        delta = randInt(9000, 26000);
+      } else {
+        mult = randFloat(1.5, 2.0);
+        delta = Math.max(Math.round(state.subs * (mult - 1)) + randInt(5000, 15000), 15000);
+      }
+      if (currentMonth === 12) {
+        mult = randFloat(2.0, 2.5);
+        delta = Math.max(Math.round(Math.max(state.subs, 20000) * (mult - 1)) + 30000, 50000);
+      }
+      return {
+        type: 'rush_enter',
+        tier: 'rainbow',
+        tag: '🌈 バズりRUSH突入!!',
+        title: ev.title,
+        desc: currentMonth === 12 ? '最終月に奇跡の大バズり炸裂!! 登録者が爆発的に急増!!' : ev.desc,
+        chats: ev.chats,
+        delta,
+        mult,
+        favorDelta: randInt(10, 18),
+        reels: ['SEVEN', 'SEVEN', 'SEVEN'],
+        chanceTenpai: true,
+        payline: 'rainbow'
+      };
+    }
+
+    if (rolled === 'red') {
+      const ev = pick(EVENTS.red);
+      const delta = randInt(10000, 30000);
+      return {
+        type: 'buzz_red',
+        tier: 'red',
+        tag: '🔥 プチバズ（赤）',
+        title: ev.title,
+        desc: ev.desc,
+        chats: ev.chats,
+        delta,
+        mult: null,
+        favorDelta: randInt(6, 12),
+        reels: ['CROWN', 'CROWN', 'CROWN'],
+        chanceTenpai: true,
+        payline: '#ff3d5a'
+      };
+    }
+
+    if (rolled === 'green') {
+      const ev = pick(EVENTS.green);
+      const delta = randInt(2000, 9500);
+      return {
+        type: 'buzz_green',
+        tier: 'green',
+        tag: '✨ プチバズ（緑）',
+        title: ev.title,
+        desc: ev.desc,
+        chats: ev.chats,
+        delta,
+        mult: null,
+        favorDelta: randInt(3, 8),
+        reels: ['CLIP', 'CLIP', 'CLIP'],
+        chanceTenpai: Math.random() < 0.65,
+        payline: '#00e676'
+      };
+    }
+
+    if (rolled === 'blue') {
+      const ev = pick(EVENTS.blue);
+      const delta = randInt(150, 500);
+      const fakeTenpai = Math.random() < 0.25;
+      return {
+        type: 'normal_blue',
+        tier: 'blue',
+        tag: '通常（青）',
+        title: ev.title,
+        desc: ev.desc,
+        chats: ev.chats,
+        delta,
+        mult: null,
+        favorDelta: randInt(1, 5),
+        reels: fakeTenpai ? ['MIC', 'MIC', 'CHAT'] : ['MIC', 'MIC', 'MIC'],
+        chanceTenpai: fakeTenpai,
+        payline: '#3bb4ff'
+      };
+    }
+
+    // Normal White (+10 ~ +140)
+    const ev = pick(EVENTS.white);
+    const delta = randInt(10, 140);
+    return {
+      type: 'normal_white',
+      tier: 'white',
+      tag: '通常（白）',
+      title: ev.title,
+      desc: ev.desc,
+      chats: ev.chats,
+      delta,
+      mult: null,
+      favorDelta: randInt(-2, 2),
+      reels: ['CHAT', 'MIC', 'CHAT'],
+      chanceTenpai: false,
+      payline: null
+    };
+  }
+
+  function buildFlameOutcome(currentMonth, fromRush) {
+    const ev = pick(EVENTS.flame);
+    const lossRatio = randFloat(0.30, 0.60);
+    const lost = Math.max(1, Math.round(state.subs * lossRatio));
+    return {
+      type: 'flame',
+      tier: 'flame',
+      tag: '💀 炎上フリーズ',
+      title: fromRush ? `調子に乗って炎上！${ev.title}` : ev.title,
+      desc: `${ev.desc}（登録者が${Math.round(lossRatio * 100)}%減少…）`,
+      chats: ev.chats,
+      delta: -lost,
+      lossPct: Math.round(lossRatio * 100),
+      mult: null,
+      favorDelta: -randInt(16, 28),
+      reels: ['SKULL', 'SKULL', 'SKULL'],
+      chanceTenpai: false,
+      payline: '#ff2525'
+    };
+  }
+
+  /* =========================================================
+     GIMMICK 1: 禁断の2択（チキンレース）ポップアップ制御
+     ========================================================= */
+  async function triggerForbiddenChoice(eventMonth) {
+    const unused = FORBIDDEN_CHOICES.filter((c) => !state.usedChoiceIds.includes(c.id));
+    if (!unused.length) return false;
+
+    // Prefer cancel_crisis or shady_sponsor/mega_collab first for iconic variety
+    const scenario = pick(unused);
+    state.usedChoiceIds.push(scenario.id);
+
+    els.choiceAlertBar.textContent = scenario.alert;
+    els.choiceTitle.textContent = scenario.title;
+    els.choiceDesc.textContent = scenario.desc;
+    els.choiceATitle.textContent = scenario.aTitle;
+    els.choiceADesc.textContent = scenario.aDesc;
+    els.choiceBTitle.textContent = scenario.bTitle;
+    els.choiceBDesc.textContent = scenario.bDesc;
+
+    sound.playEmergencyChoice();
+    triggerShake(false);
+    state.choicePending = true;
+    els.choiceModal.classList.add('active');
+
+    const pickedKey = await new Promise((resolve) => {
+      state.choiceResolver = resolve;
+    });
+
+    state.choicePending = false;
+    state.choiceResolver = null;
+    els.choiceModal.classList.remove('active');
+
+    const res = pickedKey === 'A' ? scenario.resolveA(state) : scenario.resolveB(state);
+
+    // ===== INSTANT BAN BAD END =====
+    if (res.ban) {
+      state.isBanned = true;
+      state.banMonth = eventMonth;
+      state.subsBeforeBan = state.subs;
+      state.peakSubs = Math.max(state.peakSubs, state.subs);
+      state.banShortReason = res.banShortReason;
+      state.banReason = res.banTitle;
+      state.choiceHistory.push({
+        month: eventMonth,
+        scenarioId: scenario.id,
+        picked: 'B',
+        shortLabel: scenario.bShort,
+        story: res.story,
+        ban: true,
+        win: false
+      });
+
+      sound.playBanEnd();
+      triggerShake(true);
+      slot.startReverseGlitch();
+      setLamps(['red', 'red', 'red']);
+
+      els.freezeWarning.textContent = '🚫 ACCOUNT BANNED 🚫';
+      els.freezeSub.textContent = 'アカウント永久停止 — 配信者人生、即終了';
+      els.freezeCurtain.classList.add('active', 'show-text', 'ban-mode');
+      await sleep(1450);
+      els.freezeCurtain.classList.remove('active', 'show-text', 'ban-mode');
+
+      state.subs = 0;
+      state.mode = 'flame';
+      state.rushTurns = 0;
+      state.history.push(0); // Vertical cliff crash on chart!
+
+      els.eventCard.className = 'event-card tier-flame';
+      els.eventTag.textContent = '🚫 永久アカウントBAN';
+      els.eventDelta.textContent = `全消滅 (-${fmtNum(state.subsBeforeBan)}人)`;
+      els.eventDelta.className = 'event-delta delta-neg';
+      els.eventTitle.textContent = res.banTitle;
+      els.eventDesc.textContent = res.banDesc;
+      renderChat(res.chats, true);
+      animateSubsTo(0, true);
+
+      await sleep(750);
+      enterResultScreen();
+      return true;
+    }
+
+    // ===== SURVIVED / WON / LOST NON-BAN CHOICE =====
+    state.subs = Math.max(0, state.subs + res.delta);
+    if (state.subs > state.peakSubs) state.peakSubs = state.subs;
+    if (!state.millionMonth && state.subs >= 1000000) state.millionMonth = eventMonth;
+    state.favor = clamp(state.favor + (res.favorDelta || 0), 0, 100);
+    // Update current month's point on chart
+    state.history[state.history.length - 1] = state.subs;
+
+    if (res.delta > state.peakEvent.delta) {
+      state.peakEvent = { month: eventMonth, title: res.title, delta: res.delta };
+    }
+    if (!state.turningPoint && Math.abs(res.delta) >= 20000) {
+      state.turningPoint = { month: eventMonth, title: res.title, delta: res.delta };
+    }
+
+    if (res.enterRush) {
+      state.rushCount++;
+      state.mode = 'rush';
+      state.rushTurns = 3;
+      triggerFlash('rainbow');
+      triggerShake(true);
+      showCutin('🔥 大逆転!! バズりRUSH突入!!');
+      sound.playRushFanfare();
+    } else if (res.setFlame) {
+      state.flameCount++;
+      state.mode = 'flame';
+      state.rushTurns = 0;
+      triggerFlash('red');
+      triggerShake(true);
+      sound.playKarmaBad();
+    } else if (res.win) {
+      triggerFlash('gold');
+      triggerShake(true);
+      sound.playPetitBuzz(true);
+    } else {
+      if (res.clearFlame && state.mode === 'flame') state.mode = 'normal';
+      sound.playSafeChoice();
+    }
+
+    state.choiceHistory.push({
+      month: eventMonth,
+      scenarioId: scenario.id,
+      picked: pickedKey,
+      shortLabel: pickedKey === 'A' ? scenario.aShort : scenario.bShort,
+      story: res.story,
+      ban: false,
+      win: !!res.win
+    });
+
+    // Reflect outcome on Event Card
+    els.eventCard.className = `event-card tier-${res.tier}`;
+    els.eventTag.textContent = res.tag;
+    if (res.delta > 0) {
+      const mTxt = res.mult ? `×${res.mult}倍 ` : '';
+      els.eventDelta.textContent = `${mTxt}+${fmtNum(res.delta)}人`;
+      els.eventDelta.className = 'event-delta delta-big';
+    } else if (res.delta < 0) {
+      els.eventDelta.textContent = `${fmtNum(res.delta)}人`;
+      els.eventDelta.className = 'event-delta delta-neg';
+    } else {
+      els.eventDelta.textContent = '±0人（安全）';
+      els.eventDelta.className = 'event-delta delta-pos';
+    }
+    els.eventTitle.textContent = res.title;
+    els.eventDesc.textContent = res.desc;
+    renderChat(res.chats, !!res.setFlame);
+    animateSubsTo(state.subs, res.delta < 0);
+    updateHUD();
+
+    await sleep(320);
+    return false;
+  }
+
+  /* =========================================================
+     SPIN EXECUTION & CHOREOGRAPHY (Snappy & Addictive!)
+     ========================================================= */
+  async function handleSpinClick() {
+    if (state.isSpinning || state.choicePending) return;
+    sound.init();
+
+    // If all 12 months finished, proceed to Result Screen
+    if (state.month > 12) {
+      enterResultScreen();
+      return;
+    }
+
+    state.isSpinning = true;
+    els.btnSpin.disabled = true;
+
+    const currentMonth = state.month;
+    const outcome = rollTurnOutcome();
+    const isRushTurn = state.mode === 'rush' && state.rushTurns > 0;
+
+    // Start Spin
+    setLamps([null, null, null]);
+    slot.setPayline(null);
+    slot.startSpin(isRushTurn);
+    sound.playLeverOn(isRushTurn);
+    sound.startReelLoop(isRushTurn);
+
+    els.eventCard.className = 'event-card';
+    els.eventTag.textContent = isRushTurn ? '⚡ RUSH回転中…' : '🎰 配信中…';
+    els.eventDelta.textContent = '';
+    els.eventTitle.textContent = `${currentMonth}ヶ月目の配信を進行中…`;
+    els.eventDesc.textContent = isRushTurn ? '確変モード継続！どこまで登録者が跳ね上がるか！？' : '何が起きるか！？運命のリールが回る…';
+
+    if (outcome.type === 'flame' || (outcome.type === 'karma_payoff' && outcome.polarity === 'bad')) {
+      // ===== FLAMEOUT / BAD KARMA FREEZE DRAMA =====
+      await sleep(300);
+      sound.stopReelLoop();
+      els.freezeWarning.textContent = outcome.type === 'karma_payoff' ? '💀 伏線回収・因果応報 💀' : '⚠ 炎上フリーズ ⚠';
+      els.freezeSub.textContent = outcome.type === 'karma_payoff' ? 'PAST KARMA HAS RETURNED' : 'EMERGENCY CANCEL ALERT';
+      els.freezeCurtain.classList.add('active');
+      await sleep(580);
+
+      els.freezeCurtain.classList.add('show-text');
+      if (outcome.type === 'karma_payoff') sound.playKarmaBad();
+      else sound.playFlameFreezeImpact();
+      triggerShake(true);
+      slot.startReverseGlitch();
+      setLamps(['red', 'red', 'red']);
+      await sleep(640);
+
+      els.freezeCurtain.classList.remove('active', 'show-text');
+      triggerFlash('red');
+      triggerShake(true);
+
+      slot.stopReel(2, 'SKULL');
+      sound.playReelStop(0, false, false);
+      await sleep(150);
+      slot.stopReel(1, 'SKULL');
+      sound.playReelStop(1, false, false);
+      await sleep(170);
+      slot.stopReel(0, 'SKULL');
+      sound.playReelStop(2, false, false);
+      slot.setPayline('#ff2525');
+    } else {
+      // ===== NORMAL / BUZZ / RUSH / GOOD KARMA REEL STOPS =====
+      await sleep(280);
+      slot.stopReel(0, outcome.reels[0]);
+      sound.playReelStop(0, false, isRushTurn);
+      setLamps([outcome.tier === 'rainbow' || outcome.tier === 'karma-good' ? 'gold' : 'cyan', null, null]);
+
+      await sleep(240);
+      slot.stopReel(1, outcome.reels[1]);
+      sound.playReelStop(1, outcome.chanceTenpai, isRushTurn);
+      const lamp2Color = outcome.chanceTenpai ? 'pink' : 'cyan';
+      setLamps([outcome.tier === 'rainbow' || outcome.tier === 'karma-good' ? 'gold' : 'cyan', lamp2Color, null]);
+
+      const rightDelay = outcome.chanceTenpai ? 410 : 240;
+      await sleep(rightDelay);
+
+      slot.stopReel(2, outcome.reels[2]);
+      sound.stopReelLoop();
+      sound.playReelStop(2, false, isRushTurn);
+      slot.setPayline(outcome.payline);
+
+      if (outcome.type === 'karma_payoff' && outcome.polarity === 'good') {
+        setLamps(['cyan', 'gold', 'pink']);
+        triggerFlash('rainbow');
+        triggerShake(true);
+        showCutin('🔮 伏線回収!! 過去の善行が奇跡を呼ぶ!!');
+        sound.playKarmaGood();
+      } else if (outcome.type === 'rush_enter') {
+        setLamps(['gold', 'pink', 'cyan']);
+        triggerFlash('rainbow');
+        triggerShake(true);
+        showCutin('🌈 バズりRUSH突入!!');
+        sound.playRushFanfare();
+      } else if (outcome.type === 'rush_loop') {
+        setLamps(['gold', 'gold', 'gold']);
+        triggerFlash(outcome.extended ? 'rainbow' : 'gold');
+        triggerShake(outcome.extended);
+        if (outcome.extended) showCutin('⚡ RUSH継続 +2ターン!!');
+        sound.playRushTurnWin(outcome.mult);
+      } else if (outcome.type === 'buzz_red') {
+        setLamps(['pink', 'pink', 'pink']);
+        triggerFlash('gold');
+        triggerShake(true);
+        sound.playPetitBuzz(true);
+      } else if (outcome.type === 'buzz_green' || (outcome.type === 'karma_plant' && outcome.tier === 'green')) {
+        setLamps(['green', 'green', 'green']);
+        triggerFlash('white');
+        triggerShake(false);
+        sound.playPetitBuzz(false);
+      } else {
+        const isBlue = outcome.type === 'normal_blue' || outcome.tier === 'blue';
+        setLamps([isBlue ? 'cyan' : null, isBlue ? 'cyan' : null, isBlue ? 'cyan' : null]);
+        sound.playNormalWin(isBlue);
+      }
+    }
+
+    // Apply State Changes
+    state.subs = Math.max(0, state.subs + outcome.delta);
+    if (state.subs > state.peakSubs) state.peakSubs = state.subs;
+    if (!state.millionMonth && state.subs >= 1000000) state.millionMonth = currentMonth;
+    state.favor = clamp(state.favor + outcome.favorDelta, 0, 100);
+    state.history.push(state.subs);
+
+    // Record Karma Planting / Payoff
+    if (outcome.type === 'karma_plant') {
+      state.karmaFlags.push({
+        id: outcome.karmaDef.id,
+        month: currentMonth,
+        chipLabel: outcome.karmaDef.chipLabel,
+        polarity: outcome.karmaDef.polarity,
+        plantTitle: outcome.karmaDef.plantTitle,
+        plantStory: outcome.karmaDef.plantStory,
+        resolved: false,
+        resolvedMonth: null,
+        resolvedStory: ''
+      });
+      renderKarmaBar();
+    } else if (outcome.type === 'karma_payoff') {
+      outcome.karmaFlag.resolved = true;
+      outcome.karmaFlag.resolvedMonth = currentMonth;
+      outcome.karmaFlag.resolvedStory = outcome.karmaDef.payoffStory(outcome.karmaFlag.month);
+      renderKarmaBar();
+    }
+
+    // Track Peak & Turning Point Events
+    if (outcome.delta > state.peakEvent.delta) {
+      state.peakEvent = {
+        month: currentMonth,
+        title: outcome.title,
+        delta: outcome.delta
+      };
+    }
+    if (!state.turningPoint && (outcome.type === 'buzz_red' || outcome.type === 'rush_enter' || outcome.type === 'buzz_green')) {
+      state.turningPoint = {
+        month: currentMonth,
+        title: outcome.title,
+        delta: outcome.delta
+      };
+    }
+
+    // Update Mode & RUSH Counter
+    if (outcome.type === 'flame' || outcome.setFlame) {
+      state.flameCount++;
+      state.mode = 'flame';
+      state.rushTurns = 0;
+    } else if (outcome.type === 'rush_enter' || outcome.enterRush) {
+      state.rushCount++;
+      state.mode = 'rush';
+      state.rushTurns = 3;
+    } else if (outcome.type === 'rush_loop') {
+      state.rushTurns--;
+      if (outcome.extended) {
+        state.rushTurns += 2;
+      }
+      if (state.rushTurns <= 0) {
+        state.mode = 'normal';
+        state.rushTurns = 0;
+      }
+    } else {
+      if (state.mode === 'flame') state.mode = 'normal';
+    }
+
+    // Update Event Card UI
+    els.eventCard.className = `event-card tier-${outcome.tier}`;
+    els.eventTag.textContent = outcome.tag;
+
+    if (outcome.delta >= 0) {
+      const multText = outcome.mult ? `×${outcome.mult.toFixed(2)}倍 ` : '';
+      els.eventDelta.textContent = `${multText}+${fmtNum(outcome.delta)}人`;
+      els.eventDelta.className = `event-delta ${outcome.delta >= 10000 ? 'delta-big' : 'delta-pos'}`;
+    } else {
+      els.eventDelta.textContent = `-${outcome.lossPct}% (${fmtNum(outcome.delta)}人)`;
+      els.eventDelta.className = 'event-delta delta-neg';
+    }
+
+    els.eventTitle.textContent = outcome.title;
+    const favSign = outcome.favorDelta >= 0 ? `+${outcome.favorDelta}%` : `${outcome.favorDelta}%`;
+    els.eventDesc.textContent = `${outcome.desc}（好感度 ${favSign}）`;
+    renderChat(outcome.chats, outcome.type === 'flame' || outcome.setFlame);
+
+    animateSubsTo(state.subs, outcome.delta < 0);
+
+    // Advance month
+    state.month++;
+    updateHUD();
+
+    const cooldown = outcome.type === 'rush_enter' || outcome.type === 'karma_payoff' ? 580 : outcome.type === 'flame' ? 460 : 210;
+    await sleep(cooldown);
+
+    // ===== GIMMICK 1 TRIGGER: Check if Forbidden 2-Choice fires after this turn! =====
+    if (!state.isBanned && state.choiceSchedule.includes(currentMonth)) {
+      const wasBanned = await triggerForbiddenChoice(currentMonth);
+      if (wasBanned) {
+        state.isSpinning = false;
+        return;
+      }
+    }
+
+    state.isSpinning = false;
+    els.btnSpin.disabled = false;
+  }
+
+  /* =========================================================
+     GIMMICK 3: WIKIPEDIA人物概要 & 週刊誌見出し風カード (800x480)
+     ========================================================= */
+  function generateTabloidHeadline() {
+    const peakCompact = fmtCompact(state.peakSubs);
+    const finalCompact = fmtCompact(state.subs);
+    const resolvedGood = state.karmaFlags.find((k) => k.resolved && k.polarity === 'good');
+    const resolvedBad = state.karmaFlags.find((k) => k.resolved && k.polarity === 'bad');
+
+    if (state.isBanned) {
+      if (state.subsBeforeBan >= 10000) {
+        return `【悲報】登録者${fmtCompact(state.subsBeforeBan)}の人気配信者、${state.banShortReason}で一発BAN`;
+      }
+      return `【衝撃】活動${state.banMonth}ヶ月目の新人配信者、${state.banShortReason}で即死BAN`;
+    }
+
+    if (state.subs >= 5000000) {
+      return `【神話】底辺から12ヶ月で${finalCompact}突破！配信界の覇王が誕生`;
+    }
+    if (state.subs >= 1000000) {
+      const mText = state.millionMonth && state.millionMonth <= 6
+        ? 'わずか半年'
+        : `${state.millionMonth || 12}ヶ月`;
+      return `【伝説】底辺から${mText}で100万人達成の怪物、最終${finalCompact}に到達`;
+    }
+    if (state.flameCount >= 2 && state.subs >= 100000) {
+      return `【不死鳥】度重なる大炎上から奇跡の生還！登録者${finalCompact}の鋼メンタル`;
+    }
+    if (resolvedGood && state.subs >= 100000) {
+      return `【美談】${resolvedGood.month}ヶ月目の善行が奇跡を呼ぶ！登録者${finalCompact}突破`;
+    }
+    if (resolvedBad && state.subs < state.peakSubs * 0.65 && state.peakSubs >= 10000) {
+      return `【転落】過去の過ちが致命傷…全盛期${peakCompact}から${finalCompact}へ急落`;
+    }
+    if (state.setting <= 2 && state.subs >= 100000) {
+      return `【下克上】地獄の才能設定${state.setting}を覆し登録者${finalCompact}達成の漢`;
+    }
+    if (state.setting >= 5 && state.subs < 10000) {
+      return `【謎】神設定${state.setting}を引くも伸び悩み…登録者${finalCompact}で幕引き`;
+    }
+    if (state.subs >= 100000) {
+      return `【躍進】無名の新人が12ヶ月で登録者${finalCompact}の中堅スターへ成り上がり`;
+    }
+    if (state.subs >= 10000) {
+      return `【健闘】収益化ライン突破！登録者${finalCompact}の配信者が残した1年の軌跡`;
+    }
+    return `【哀愁】誰にも見つからず静かに幕引き…登録者${fmtNum(state.subs)}人の12ヶ月`;
+  }
+
+  function generateWikiBiography() {
+    const parts = [];
+
+    // 1. 活動開始＆転機となった月の出来事
+    const pivot = state.turningPoint || (state.peakEvent.delta > 0 ? state.peakEvent : null);
+    if (pivot && pivot.delta > 0) {
+      const cleanTitle = pivot.title.replace(/（\+2T継続!!）/g, '').replace(/【伏線回収】/g, '');
+      parts.push(`登録者0人の底辺チャンネルから活動を開始し、${pivot.month}ヶ月目の「${cleanTitle}」を転機に注目を集める。`);
+    } else {
+      parts.push('登録者0人の底辺チャンネルから活動を開始し、地道な配信を続けた。');
+    }
+
+    // 2. 禁断の2択の決断
+    if (state.choiceHistory.length > 0) {
+      const keyChoice = state.choiceHistory.find((c) => c.ban)
+        || state.choiceHistory.find((c) => c.picked === 'B')
+        || state.choiceHistory[0];
+      parts.push(`${keyChoice.month}ヶ月目の岐路では${keyChoice.story}。`);
+    }
+
+    // 3. 伏線回収（カルマ）の結果
+    const resolvedKarma = state.karmaFlags.find((k) => k.resolved);
+    if (resolvedKarma) {
+      parts.push(`後半の${resolvedKarma.resolvedMonth}ヶ月目には${resolvedKarma.resolvedStory}。`);
+    } else if (state.karmaFlags.length > 0 && state.isBanned) {
+      const k = state.karmaFlags[0];
+      parts.push(`${k.month}ヶ月目に${k.plantStory}伏線を回収する前に活動が途絶えた。`);
+    }
+
+    // 4. 結末
+    if (state.isBanned) {
+      parts.push(`最盛期には登録者${fmtNum(state.peakSubs)}人を記録したが、活動${state.banMonth}ヶ月目でチャンネル消滅という劇的な幕引きとなった。`);
+    } else if (state.subs >= 1000000) {
+      parts.push(`最終的に登録者${fmtNum(state.subs)}人に到達し、ネット配信史に名を刻む伝説的存在となった。`);
+    } else if (state.subs >= 100000) {
+      parts.push(`波乱の12ヶ月を完走し、最終登録者${fmtNum(state.subs)}人の人気クリエイターとして確固たる地位を築いた。`);
+    } else if (state.subs >= 10000) {
+      parts.push(`浮き沈みを乗り越え、最終登録者${fmtNum(state.subs)}人で収益化クリエイターとして1年目を終えた。`);
+    } else {
+      parts.push(`最後まで大きな波を掴み切れず、登録者${fmtNum(state.subs)}人でひっそりと12ヶ月の挑戦を終えた。`);
+    }
+
+    return parts.join('');
+  }
+
+  function wrapJapaneseText(ctx, text, maxWidth, maxLines) {
+    const noStart = new Set(['、', '。', '」', '』', '）', '！', '？', '!', '?', '・', '…']);
+    const lines = [];
+    let current = '';
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const test = current + ch;
+      if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+        if (noStart.has(ch)) {
+          lines.push(test);
+          current = '';
+        } else {
+          lines.push(current);
+          current = ch;
+        }
+        if (lines.length >= maxLines) {
+          const last = lines[maxLines - 1];
+          lines[maxLines - 1] = last.slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines.slice(0, maxLines);
+  }
+
+  function enterResultScreen() {
+    const recordSubs = state.isBanned ? state.subsBeforeBan : state.subs;
+    if (!state.isBanned && state.subs > state.bestSubs) {
+      state.bestSubs = state.subs;
+      saveBest();
+      updateBestLabel();
+    }
+
+    const finalRank = state.isBanned
+      ? { grade: 'BAN', title: '永久BANされた伝説の爆散配信者', color: '#ff2525', accent: '#7a0014' }
+      : getRank(state.subs);
+    const peakRank = getRank(Math.max(state.peakSubs, recordSubs));
+    const cfg = SETTING_CONFIG[state.setting];
+    const headline = generateTabloidHeadline();
+    const bio = generateWikiBiography();
+
+    els.resultKicker.textContent = state.isBanned
+      ? `🚫 活動${state.banMonth}ヶ月目で強制終了（アカウント永久BAN）`
+      : '📰 12ヶ月間の配信活動が終了！人物記事が公開されました';
+    els.resultRankTitle.textContent = `【${finalRank.grade}】${finalRank.title}`;
+    els.settingPill.className = `setting-pill setting-${state.setting}`;
+    els.settingPill.textContent = `才能設定：${cfg.name}`;
+    els.settingComment.textContent = cfg.nick;
+
+    drawResultCard(finalRank, peakRank, cfg, headline, bio);
+    showScreen('result');
+    if (!state.isBanned) {
+      sound.playResultReveal(state.subs >= 100000 || state.setting >= 5);
+    }
+  }
+
+  function drawResultCard(finalRank, peakRank, cfg, headline, bio) {
+    const canvas = els.resultCanvas;
+    const ctx = canvas.getContext('2d');
+    const W = 800;
+    const H = 480;
+
+    // 1. Base Wikipedia Paper Backdrop
+    ctx.fillStyle = '#f6f7f9';
+    ctx.fillRect(0, 0, W, H);
+
+    // ================= TOP: WEEKLY TABLOID HEADLINE BANNER =================
+    const topH = 84;
+    const headGrad = ctx.createLinearGradient(0, 0, W, topH);
+    if (state.isBanned) {
+      headGrad.addColorStop(0, '#59000d');
+      headGrad.addColorStop(0.55, '#1f0308');
+      headGrad.addColorStop(1, '#4a0012');
+    } else if (state.subs >= 1000000) {
+      headGrad.addColorStop(0, '#1c1038');
+      headGrad.addColorStop(0.5, '#4f123d');
+      headGrad.addColorStop(1, '#12264a');
+    } else {
+      headGrad.addColorStop(0, '#161b2e');
+      headGrad.addColorStop(0.6, '#26132b');
+      headGrad.addColorStop(1, '#14192b');
+    }
+    ctx.fillStyle = headGrad;
+    ctx.fillRect(0, 0, W, topH);
+
+    // Subtle diagonal tabloid stripes
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.lineWidth = 8;
+    for (let x = -40; x < W + 60; x += 28) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + 36, topH);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Bottom Yellow/Red Tabloid Accent Line
+    ctx.fillStyle = state.isBanned ? '#ff2525' : '#ffd000';
+    ctx.fillRect(0, topH - 4, W, 4);
+
+    // Left Tabloid Logo Badge ("週刊ネット / スクープ")
+    ctx.fillStyle = '#ffd000';
+    ctx.beginPath();
+    ctx.roundRect(14, 12, 98, 30, [6, 6, 0, 0]);
+    ctx.fill();
+    ctx.fillStyle = '#d90429';
+    ctx.beginPath();
+    ctx.roundRect(14, 42, 98, 28, [0, 0, 6, 6]);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(14, 12, 98, 58, 6);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#111111';
+    ctx.fillText('週刊ネット', 63, 27);
+    ctx.font = '900 12.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(state.isBanned ? '緊急号外' : '独占スクープ', 63, 56);
+
+    // Main Impact Tabloid Headline (1-2 lines auto-wrapped)
+    ctx.textAlign = 'left';
+    ctx.font = '900 22px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+    const headlineLines = wrapJapaneseText(ctx, headline, 650, 2);
+    const hlStartY = headlineLines.length === 1 ? 42 : 28;
+    headlineLines.forEach((line, idx) => {
+      const ly = hlStartY + idx * 29;
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+      ctx.strokeText(line, 126, ly);
+      ctx.fillStyle = idx === 0 ? '#ffe55c' : '#ffffff';
+      ctx.fillText(line, 126, ly);
+    });
+
+    // ================= LEFT COLUMN: WIKIPEDIA ARTICLE BODY =================
+    const leftX = 20;
+    const leftW = 478;
+
+    // Wikipedia Micro Header
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = '600 10.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#54595d';
+    ctx.fillText('フリー百科事典『ウィキペディア（仮）』— 配信者人物名鑑', leftX, 100);
+
+    // Article Subject Title
+    ctx.font = '900 20px "Hiragino Mincho ProN", "Yu Mincho", "Yu Gothic UI", serif';
+    ctx.fillStyle = '#101418';
+    const wikiTitle = `${finalRank.title}（配信者）`;
+    ctx.fillText(wikiTitle, leftX, 124, leftW);
+
+    // Divider line
+    ctx.strokeStyle = '#a2a9b1';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(leftX, 139);
+    ctx.lineTo(leftX + leftW, 139);
+    ctx.stroke();
+
+    // Section Heading: 概要・来歴
+    ctx.font = '800 13.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#202122';
+    ctx.fillText('概要・来歴', leftX, 155);
+    ctx.fillStyle = '#0645ad';
+    ctx.font = '600 10.5px sans-serif';
+    ctx.fillText('[編集]', leftX + 76, 155);
+
+    ctx.strokeStyle = '#d5d9de';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(leftX, 166);
+    ctx.lineTo(leftX + leftW, 166);
+    ctx.stroke();
+
+    // Auto-generated Biography Paragraph (4-5 wrapped lines)
+    ctx.font = '500 13px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+    ctx.fillStyle = '#202122';
+    const bioLines = wrapJapaneseText(ctx, bio, leftW - 4, 5);
+    bioLines.forEach((line, idx) => {
+      ctx.fillText(line, leftX + 2, 184 + idx * 21);
+    });
+
+    // Wikipedia Figure Box: Subscriber History Sparkline
+    const figX = leftX;
+    const figY = 298;
+    const figW = leftW;
+    const figH = 136;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#c8ccd1';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(figX, figY, figW, figH, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // Plot area inside figure
+    const pX = figX + 14;
+    const pY = figY + 24;
+    const pW = figW - 28;
+    const pH = figH - 54;
+    const maxVal = Math.max(...state.history, 100);
+    const totalSlots = Math.max(12, state.history.length - 1);
+
+    // Subtle horizontal guide lines
+    ctx.strokeStyle = '#eaecf0';
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 2; g++) {
+      const gy = pY + (g / 2) * pH;
+      ctx.beginPath(); ctx.moveTo(pX, gy); ctx.lineTo(pX + pW, gy); ctx.stroke();
+    }
+
+    ctx.font = '700 10px sans-serif';
+    ctx.fillStyle = '#54595d';
+    ctx.fillText(`PEAK: ${fmtNum(state.peakSubs)}人`, pX, figY + 13);
+
+    // Area fill
+    ctx.beginPath();
+    state.history.forEach((v, i) => {
+      const x = pX + (i / totalSlots) * pW;
+      const y = pY + pH - (v / maxVal) * pH;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    const lastIdx = state.history.length - 1;
+    const lastX = pX + (lastIdx / totalSlots) * pW;
+    ctx.lineTo(lastX, pY + pH);
+    ctx.lineTo(pX, pY + pH);
+    ctx.closePath();
+    const chartFill = ctx.createLinearGradient(0, pY, 0, pY + pH);
+    chartFill.addColorStop(0, state.isBanned ? 'rgba(217, 4, 41, 0.28)' : 'rgba(51, 102, 204, 0.28)');
+    chartFill.addColorStop(1, 'rgba(51, 102, 204, 0.02)');
+    ctx.fillStyle = chartFill;
+    ctx.fill();
+
+    // Line stroke
+    ctx.beginPath();
+    state.history.forEach((v, i) => {
+      const x = pX + (i / totalSlots) * pW;
+      const y = pY + pH - (v / maxVal) * pH;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = state.isBanned ? '#d90429' : '#3366cc';
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    // Data points
+    state.history.forEach((v, i) => {
+      if (i === 0) return;
+      const x = pX + (i / totalSlots) * pW;
+      const y = pY + pH - (v / maxVal) * pH;
+      const isBanDot = state.isBanned && i === lastIdx;
+      ctx.fillStyle = isBanDot ? '#d90429' : '#3366cc';
+      ctx.beginPath();
+      ctx.arc(x, y, isBanDot ? 4.5 : 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (state.isBanned) {
+      ctx.font = '900 11px sans-serif';
+      ctx.fillStyle = '#d90429';
+      ctx.textAlign = 'right';
+      ctx.fillText('✕ 永久BAN', Math.min(lastX + 46, figX + figW - 8), pY + pH - 8);
+      ctx.textAlign = 'left';
+    }
+
+    // Figure Caption
+    ctx.fillStyle = '#f8f9fa';
+    ctx.fillRect(figX + 1, figY + figH - 24, figW - 2, 23);
+    ctx.strokeStyle = '#eaecf0';
+    ctx.beginPath();
+    ctx.moveTo(figX + 1, figY + figH - 24);
+    ctx.lineTo(figX + figW - 1, figY + figH - 24);
+    ctx.stroke();
+
+    ctx.font = '600 10.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#54595d';
+    const activePeriod = state.isBanned ? `${state.banMonth}ヶ月（BAN終了）` : '12ヶ月間';
+    ctx.fillText(`図1: チャンネル登録者数の推移（活動期間: ${activePeriod}）`, figX + 10, figY + figH - 12);
+
+    // ================= RIGHT COLUMN: WIKIPEDIA INFOBOX =================
+    const ibX = 514;
+    const ibY = 94;
+    const ibW = 270;
+    const ibH = 340;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#a2a9b1';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(ibX, ibY, ibW, ibH, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // Infobox Header Band
+    ctx.fillStyle = state.isBanned ? '#b91c1c' : '#1e3a5f';
+    ctx.beginPath();
+    ctx.roundRect(ibX + 4, ibY + 4, ibW - 8, 38, 3);
+    ctx.fill();
+
+    ctx.textAlign = 'center';
+    ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(`【${finalRank.grade}】${finalRank.title}`, ibX + ibW / 2, ibY + 23, ibW - 18);
+
+    // Infobox Data Rows
+    const rows = [
+      {
+        k: '最終登録者数',
+        v: state.isBanned ? `0人 (BAN前:${fmtCompact(state.subsBeforeBan)})` : `${fmtNum(state.subs)}人`,
+        bold: true,
+        color: state.isBanned ? '#c1121f' : '#0b3d91'
+      },
+      {
+        k: '活動期間',
+        v: state.isBanned ? `${state.banMonth}ヶ月目（一発BAN）` : '12ヶ月間（完走）',
+        bold: false,
+        color: state.isBanned ? '#c1121f' : '#202122'
+      },
+      {
+        k: '全盛期ランク',
+        v: `${peakRank.grade} / ${peakRank.title}`,
+        bold: false,
+        color: '#202122'
+      },
+      {
+        k: 'RUSH / 炎上',
+        v: `RUSH ${state.rushCount}回 ／ 炎上 ${state.flameCount}回`,
+        bold: false,
+        color: '#202122'
+      },
+      {
+        k: '好感度 / 伏線',
+        v: `好感度 ${state.favor}% ／ 回収 ${state.karmaFlags.filter((k) => k.resolved).length}件`,
+        bold: false,
+        color: '#202122'
+      }
+    ];
+
+    const rowStartY = ibY + 48;
+    const rowH = 31;
+    rows.forEach((row, i) => {
+      const ry = rowStartY + i * rowH;
+      // Label cell
+      ctx.fillStyle = '#eaecf0';
+      ctx.fillRect(ibX + 5, ry, 86, rowH - 2);
+      // Value cell
+      ctx.fillStyle = '#fcfcfd';
+      ctx.fillRect(ibX + 92, ry, ibW - 97, rowH - 2);
+
+      // Divider
+      ctx.strokeStyle = '#dfe3e8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ibX + 5, ry + rowH - 2);
+      ctx.lineTo(ibX + ibW - 5, ry + rowH - 2);
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = '700 10.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+      ctx.fillStyle = '#363b40';
+      ctx.fillText(row.k, ibX + 10, ry + rowH / 2 - 1);
+
+      ctx.font = `${row.bold ? '900 13px' : '700 11.5px'} "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif`;
+      ctx.fillStyle = row.color;
+      ctx.fillText(row.v, ibX + 98, ry + rowH / 2 - 1, ibW - 108);
+    });
+
+    // ================= HIDDEN TALENT SETTING BOX (Inside Infobox Bottom) =================
+    const sx = ibX + 8;
+    const sy = ibY + 210;
+    const sw = ibW - 16;
+    const sh = 122;
+
+    const setPalettes = {
+      1: { bg1: '#152c47', bg2: '#0c192b', border: '#4fa8ff', text: '#9ad4ff' },
+      2: { bg1: '#232c45', bg2: '#131829', border: '#8fa1cc', text: '#d8e2ff' },
+      3: { bg1: '#0e3b29', bg2: '#071f16', border: '#00e676', text: '#7dffbe' },
+      4: { bg1: '#4d220e', bg2: '#260f05', border: '#ff8833', text: '#ffd19c' },
+      5: { bg1: '#540d2a', bg2: '#290514', border: '#ff2e88', text: '#ff9cc8' },
+      6: { bg1: '#59164b', bg2: '#1a2f59', border: '#ffd000', text: '#fff4a8' }
+    };
+    const sc = setPalettes[state.setting];
+
+    const setGrad = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
+    setGrad.addColorStop(0, sc.bg1);
+    setGrad.addColorStop(1, sc.bg2);
+    ctx.fillStyle = setGrad;
+    ctx.beginPath();
+    ctx.roundRect(sx, sy, sw, sh, 10);
+    ctx.fill();
+
+    if (state.setting === 6) {
+      const rb = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
+      rb.addColorStop(0, '#ff2e88');
+      rb.addColorStop(0.5, '#ffd000');
+      rb.addColorStop(1, '#00e5ff');
+      ctx.strokeStyle = rb;
+      ctx.lineWidth = 3.5;
+    } else {
+      ctx.strokeStyle = sc.border;
+      ctx.lineWidth = 2.5;
+    }
+    ctx.beginPath();
+    ctx.roundRect(sx, sy, sw, sh, 10);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.font = '800 11.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('▼ 裏で引いていた才能設定 ▼', sx + sw / 2, sy + 18);
+
+    ctx.save();
+    ctx.shadowColor = sc.border;
+    ctx.shadowBlur = 16;
+    ctx.font = '900 22px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = sc.text;
+    ctx.fillText('設定', sx + sw / 2 - 34, sy + 64);
+
+    ctx.font = '900 60px "Arial Black", sans-serif';
+    ctx.fillStyle = state.setting === 6 ? '#ffd000' : '#ffffff';
+    ctx.fillText(String(state.setting), sx + sw / 2 + 24, sy + 60);
+    ctx.restore();
+
+    ctx.font = '700 10.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = sc.text;
+    ctx.fillText(cfg.nick, sx + sw / 2, sy + 104, sw - 16);
+
+    // ================= BOTTOM FOOTER BAR =================
+    ctx.fillStyle = '#141926';
+    ctx.fillRect(0, 446, W, 34);
+
+    ctx.textAlign = 'left';
+    ctx.font = '600 11px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#9fb3d9';
+    const catTag = state.isBanned ? '永久BAN配信者' : (state.subs >= 1000000 ? '100万人達成者' : '成り上がり挑戦者');
+    ctx.fillText(`カテゴリ: 配信者人物名鑑 | ${catTag} | 才能設定${state.setting}`, 18, 463);
+
+    ctx.textAlign = 'right';
+    ctx.font = '900 13px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#ffd000';
+    ctx.fillText('#登録者100万人スロット', W - 18, 463);
+  }
+
+  /* =========================================================
+     EVENT LISTENERS
+     ========================================================= */
+  els.btnMute.addEventListener('click', () => {
+    sound.init();
+    const muted = sound.toggleMute();
+    els.btnMute.textContent = muted ? '🔇 音声 OFF' : '🔊 音声 ON';
+  });
+
+  els.btnStart.addEventListener('click', startNewGame);
+  els.btnSpin.addEventListener('click', handleSpinClick);
+  els.btnRetry.addEventListener('click', startNewGame);
+
+  els.btnChoiceA.addEventListener('click', () => {
+    if (state.choicePending && state.choiceResolver) state.choiceResolver('A');
+  });
+  els.btnChoiceB.addEventListener('click', () => {
+    if (state.choicePending && state.choiceResolver) state.choiceResolver('B');
+  });
+
+  els.btnSaveImg.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = `million-subs-wiki-setting${state.setting}.png`;
+    link.href = els.resultCanvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('Wikipedia＆週刊誌風カードを保存しました！');
+  });
+
+  els.btnPostX.addEventListener('click', () => {
+    const headline = generateTabloidHeadline();
+    const peakRank = getRank(Math.max(state.peakSubs, state.subsBeforeBan));
+    const statusLine = state.isBanned
+      ? `結果：活動${state.banMonth}ヶ月目で永久BAN（BAN前: ${fmtNum(state.subsBeforeBan)}人）`
+      : `最終登録者数：${fmtNum(state.subs)}人（全盛期ランク: ${peakRank.grade}）`;
+    const text = [
+      `📰 ${headline}`,
+      statusLine,
+      `裏で引いていた才能設定：設定${state.setting}（${SETTING_CONFIG[state.setting].nick}）`,
+      `#登録者100万人スロット`
+    ].join('\n');
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+
+  // Keyboard support (Space for Spin / A,1,B,2 for Emergency Choice)
+  window.addEventListener('keydown', (e) => {
+    if (state.choicePending && state.choiceResolver) {
+      if (e.code === 'KeyA' || e.code === 'Digit1') {
+        e.preventDefault();
+        state.choiceResolver('A');
+      } else if (e.code === 'KeyB' || e.code === 'Digit2') {
+        e.preventDefault();
+        state.choiceResolver('B');
+      } else if (e.code === 'Space') {
+        e.preventDefault(); // Prevent accidental Space mash during life-or-death choice
+      }
+      return;
+    }
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (state.screen === 'title') {
+        startNewGame();
+      } else if (state.screen === 'game') {
+        handleSpinClick();
+      } else if (state.screen === 'result') {
+        startNewGame();
+      }
+    }
+  });
+
+  // Boot
+  updateBestLabel();
+  startLedLoop();
+})();
+</script>
+</body>
+</html>
