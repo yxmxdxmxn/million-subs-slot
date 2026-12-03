@@ -814,40 +814,41 @@
 
   /* ================= RESULT SCREEN ================= */
   .result-screen {
-    gap: 10px;
-    padding-top: 2px;
+    gap: 8px;
+    padding-top: 0;
   }
 
   .result-header {
     text-align: center;
+    line-height: 1.2;
   }
   .result-kicker {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     color: var(--neon-cyan);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
   }
   .result-rank-title {
-    margin: 3px 0 0;
-    font-size: 24px;
+    margin: 2px 0 0;
+    font-size: 19px;
     font-weight: 900;
     color: #fff;
-    text-shadow: 0 0 14px rgba(255, 208, 0, 0.45);
+    text-shadow: 0 0 12px rgba(255, 208, 0, 0.45);
   }
 
   .result-canvas-wrap {
     width: 100%;
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
     border: 2px solid rgba(255, 208, 0, 0.55);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-    background: #080b14;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    background: #f6f7f9;
   }
   #resultCanvas {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 800 / 480;
+    aspect-ratio: 640 / 820;
   }
 
   /* Karma Indicator Strip */
@@ -1033,58 +1034,28 @@
     background: radial-gradient(circle, rgba(95, 0, 12, 0.96), rgba(8, 2, 5, 0.98));
   }
 
-  .setting-reveal-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(9, 11, 20, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
-    padding: 9px 12px;
-  }
-  .setting-pill {
-    font-size: 16px;
-    font-weight: 900;
-    padding: 4px 12px;
-    border-radius: 9px;
-    letter-spacing: 0.05em;
-  }
-  .setting-1 { background: #1e3b5c; color: #9ad4ff; border: 1px solid #4fa8ff; }
-  .setting-2 { background: #2c344d; color: #cfd8f0; border: 1px solid #7f8fb8; }
-  .setting-3 { background: #154a32; color: #7dffc0; border: 1px solid #00e676; }
-  .setting-4 { background: #5c2814; color: #ffbe85; border: 1px solid #ff7b2e; }
-  .setting-5 { background: #611230; color: #ff94c2; border: 1px solid #ff2e88; }
-  .setting-6 {
-    background: linear-gradient(90deg, #ff2e88, #ffd000, #00e5ff);
-    color: #120814;
-    border: 1px solid #fff;
-    box-shadow: 0 0 16px rgba(255, 208, 0, 0.6);
-  }
-
-  .setting-comment {
-    font-size: 12px;
-    color: #d0daff;
-    text-align: right;
-    line-height: 1.35;
-  }
-
   .result-actions {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: auto;
+    gap: 6px;
+    margin-top: 0;
   }
   .result-action-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
+  }
+  .result-actions .btn-primary {
+    padding: 12px 16px;
+    font-size: 16.5px;
+    border-radius: 13px;
   }
 
   .btn-secondary {
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 13px;
-    padding: 12px 10px;
-    font-size: 13.5px;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-size: 13px;
     font-weight: 800;
     color: #fff;
     background: rgba(255, 255, 255, 0.09);
@@ -1104,6 +1075,76 @@
   .btn-save {
     background: linear-gradient(135deg, #0077b6, #00b4d8);
     border-color: rgba(144, 224, 239, 0.5);
+  }
+
+  /* 5ch (旧2ch) 風 ネット民の反応スレ */
+  .bbs-card {
+    margin-top: 4px;
+    background: #efefef;
+    color: #1c1c1c;
+    border: 1px solid #c5c5c5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .bbs-head {
+    background: #d9dce2;
+    border-bottom: 1px solid #bdbdbd;
+    padding: 7px 10px;
+  }
+  .bbs-board {
+    font-size: 10px;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 2px;
+  }
+  .bbs-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 900;
+    color: #b80000;
+    line-height: 1.3;
+  }
+  .bbs-list {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bbs-post {
+    border-bottom: 1px dashed #d4d4d4;
+    padding-bottom: 7px;
+  }
+  .bbs-post:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .bbs-meta {
+    font-size: 10.5px;
+    color: #555;
+    line-height: 1.3;
+    margin-bottom: 3px;
+    word-break: break-all;
+  }
+  .bbs-num {
+    font-weight: 800;
+    color: #222;
+  }
+  .bbs-name {
+    font-weight: 800;
+    color: #008000;
+  }
+  .bbs-body {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #111;
+    font-weight: 500;
+    padding-left: 6px;
+  }
+  .bbs-anchor {
+    color: #0000cc;
+    text-decoration: underline;
+    margin-right: 4px;
   }
 
   .toast {
@@ -1213,8 +1254,8 @@
           前半の神対応や過激発言が後半に牙を剥く！
         </div>
         <div class="feature-item">
-          <strong class="c-cyan">📰 Wikipedia＆週刊誌風</strong>
-          あなたの配信史を800×480スクープ記事化！
+          <strong class="c-cyan">📰 Wikipedia＆5chスレ</strong>
+          縦長スクープ画像＆ネット民の反応スレを自動生成！
         </div>
       </div>
     </div>
@@ -1310,12 +1351,7 @@
     </div>
 
     <div class="result-canvas-wrap">
-      <canvas id="resultCanvas" width="800" height="480"></canvas>
-    </div>
-
-    <div class="setting-reveal-bar">
-      <div class="setting-pill setting-6" id="settingPill">裏設定：設定6</div>
-      <div class="setting-comment" id="settingComment">運営の寵愛を受けた神台！</div>
+      <canvas id="resultCanvas" width="640" height="820"></canvas>
     </div>
 
     <div class="result-actions">
@@ -1324,6 +1360,15 @@
         <button class="btn-secondary btn-x" id="btnPostX" type="button">𝕏 で結果をポスト</button>
       </div>
       <button class="btn-primary" id="btnRetry" type="button">🔄 もう一度転生する</button>
+    </div>
+
+    <!-- 5ch (旧2ch) 風 ネット民の反応スレ -->
+    <div class="bbs-card" id="bbsCard">
+      <div class="bbs-head">
+        <div class="bbs-board">5ちゃんねる風・配信実況板（自動生成スレ）</div>
+        <h3 class="bbs-title" id="bbsTitle">【速報】新人配信者の12ヶ月を語るスレ ★1</h3>
+      </div>
+      <div class="bbs-list" id="bbsList"></div>
     </div>
   </section>
 </div>
@@ -2495,8 +2540,8 @@
     resultKicker: document.getElementById('resultKicker'),
     resultRankTitle: document.getElementById('resultRankTitle'),
     resultCanvas: document.getElementById('resultCanvas'),
-    settingPill: document.getElementById('settingPill'),
-    settingComment: document.getElementById('settingComment'),
+    bbsTitle: document.getElementById('bbsTitle'),
+    bbsList: document.getElementById('bbsList'),
     btnSaveImg: document.getElementById('btnSaveImg'),
     btnPostX: document.getElementById('btnPostX'),
     btnRetry: document.getElementById('btnRetry')
@@ -2571,6 +2616,7 @@
     if (name !== 'game') {
       els.appShell.classList.remove('rush-mode', 'flame-mode');
     }
+    window.scrollTo(0, 0);
   }
 
   // LED Animation Loop
@@ -3600,45 +3646,46 @@
     const bio = generateWikiBiography();
 
     els.resultKicker.textContent = state.isBanned
-      ? `🚫 活動${state.banMonth}ヶ月目で強制終了（アカウント永久BAN）`
+      ? `🚫 活動${state.banMonth}ヶ月目で強制終了（永久BAN）`
       : '📰 12ヶ月間の配信活動が終了！人物記事が公開されました';
     els.resultRankTitle.textContent = `【${finalRank.grade}】${finalRank.title}`;
-    els.settingPill.className = `setting-pill setting-${state.setting}`;
-    els.settingPill.textContent = `才能設定：${cfg.name}`;
-    els.settingComment.textContent = cfg.nick;
 
     drawResultCard(finalRank, peakRank, cfg, headline, bio);
+    render5chThread(finalRank, peakRank, cfg);
     showScreen('result');
     if (!state.isBanned) {
       sound.playResultReveal(state.subs >= 100000 || state.setting >= 5);
     }
   }
 
+  /* =========================================================
+     スマホ縦長 640x820 WIKIPEDIA人物概要 & 週刊誌見出し風カード
+     ========================================================= */
   function drawResultCard(finalRank, peakRank, cfg, headline, bio) {
     const canvas = els.resultCanvas;
     const ctx = canvas.getContext('2d');
-    const W = 800;
-    const H = 480;
+    const W = 640;
+    const H = 820;
 
     // 1. Base Wikipedia Paper Backdrop
-    ctx.fillStyle = '#f6f7f9';
+    ctx.fillStyle = '#f2f4f7';
     ctx.fillRect(0, 0, W, H);
 
-    // ================= TOP: WEEKLY TABLOID HEADLINE BANNER =================
-    const topH = 84;
+    // ================= BAND 1: 上部・週刊誌スクープ見出し帯 (0..136) =================
+    const topH = 136;
     const headGrad = ctx.createLinearGradient(0, 0, W, topH);
     if (state.isBanned) {
-      headGrad.addColorStop(0, '#59000d');
-      headGrad.addColorStop(0.55, '#1f0308');
-      headGrad.addColorStop(1, '#4a0012');
+      headGrad.addColorStop(0, '#63000e');
+      headGrad.addColorStop(0.55, '#210308');
+      headGrad.addColorStop(1, '#4f0013');
     } else if (state.subs >= 1000000) {
-      headGrad.addColorStop(0, '#1c1038');
-      headGrad.addColorStop(0.5, '#4f123d');
-      headGrad.addColorStop(1, '#12264a');
+      headGrad.addColorStop(0, '#1e1040');
+      headGrad.addColorStop(0.5, '#591243');
+      headGrad.addColorStop(1, '#122952');
     } else {
-      headGrad.addColorStop(0, '#161b2e');
-      headGrad.addColorStop(0.6, '#26132b');
-      headGrad.addColorStop(1, '#14192b');
+      headGrad.addColorStop(0, '#141a30');
+      headGrad.addColorStop(0.6, '#2b1330');
+      headGrad.addColorStop(1, '#12182b');
     }
     ctx.fillStyle = headGrad;
     ctx.fillRect(0, 0, W, topH);
@@ -3646,297 +3693,142 @@
     // Subtle diagonal tabloid stripes
     ctx.save();
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-    ctx.lineWidth = 8;
-    for (let x = -40; x < W + 60; x += 28) {
+    ctx.lineWidth = 10;
+    for (let x = -40; x < W + 80; x += 32) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
-      ctx.lineTo(x + 36, topH);
+      ctx.lineTo(x + 48, topH);
       ctx.stroke();
     }
     ctx.restore();
 
-    // Bottom Yellow/Red Tabloid Accent Line
+    // Bottom Yellow/Red Tabloid Accent Bar
     ctx.fillStyle = state.isBanned ? '#ff2525' : '#ffd000';
-    ctx.fillRect(0, topH - 4, W, 4);
+    ctx.fillRect(0, topH - 5, W, 5);
 
-    // Left Tabloid Logo Badge ("週刊ネット / スクープ")
+    // Top Micro Badges
+    ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffd000';
     ctx.beginPath();
-    ctx.roundRect(14, 12, 98, 30, [6, 6, 0, 0]);
+    ctx.roundRect(16, 12, 118, 28, 5);
     ctx.fill();
+    ctx.textAlign = 'center';
+    ctx.font = '900 15px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#111111';
+    ctx.fillText('週刊ネット', 75, 26);
+
     ctx.fillStyle = '#d90429';
     ctx.beginPath();
-    ctx.roundRect(14, 42, 98, 28, [0, 0, 6, 6]);
+    ctx.roundRect(140, 12, 122, 28, 5);
     ctx.fill();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.roundRect(14, 12, 98, 58, 6);
-    ctx.stroke();
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = '900 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#111111';
-    ctx.fillText('週刊ネット', 63, 27);
-    ctx.font = '900 12.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(state.isBanned ? '緊急号外' : '独占スクープ', 63, 56);
+    ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillText(state.isBanned ? '緊急号外!!' : '独占スクープ', 201, 26);
 
-    // Main Impact Tabloid Headline (1-2 lines auto-wrapped)
+    ctx.textAlign = 'right';
+    ctx.font = '700 13.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#cbd5f5';
+    ctx.fillText('配信者人生リザルト特報', W - 16, 26);
+
+    // Giant Bold Tabloid Headline (up to 2 lines)
     ctx.textAlign = 'left';
-    ctx.font = '900 22px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
-    const headlineLines = wrapJapaneseText(ctx, headline, 650, 2);
-    const hlStartY = headlineLines.length === 1 ? 42 : 28;
-    headlineLines.forEach((line, idx) => {
-      const ly = hlStartY + idx * 29;
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
-      ctx.strokeText(line, 126, ly);
-      ctx.fillStyle = idx === 0 ? '#ffe55c' : '#ffffff';
-      ctx.fillText(line, 126, ly);
+    ctx.font = '900 28px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+    const hlLines = wrapJapaneseText(ctx, headline, W - 32, 2);
+    const hlY = hlLines.length === 1 ? 86 : 68;
+    hlLines.forEach((line, idx) => {
+      const ly = hlY + idx * 36;
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.9)';
+      ctx.strokeText(line, 16, ly);
+      ctx.fillStyle = idx === 0 ? '#ffe866' : '#ffffff';
+      ctx.fillText(line, 16, ly);
     });
 
-    // ================= LEFT COLUMN: WIKIPEDIA ARTICLE BODY =================
-    const leftX = 20;
-    const leftW = 478;
-
-    // Wikipedia Micro Header
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.font = '600 10.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#54595d';
-    ctx.fillText('フリー百科事典『ウィキペディア（仮）』— 配信者人物名鑑', leftX, 100);
-
-    // Article Subject Title
-    ctx.font = '900 20px "Hiragino Mincho ProN", "Yu Mincho", "Yu Gothic UI", serif';
-    ctx.fillStyle = '#101418';
-    const wikiTitle = `${finalRank.title}（配信者）`;
-    ctx.fillText(wikiTitle, leftX, 124, leftW);
-
-    // Divider line
-    ctx.strokeStyle = '#a2a9b1';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(leftX, 139);
-    ctx.lineTo(leftX + leftW, 139);
-    ctx.stroke();
-
-    // Section Heading: 概要・来歴
-    ctx.font = '800 13.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#202122';
-    ctx.fillText('概要・来歴', leftX, 155);
-    ctx.fillStyle = '#0645ad';
-    ctx.font = '600 10.5px sans-serif';
-    ctx.fillText('[編集]', leftX + 76, 155);
-
-    ctx.strokeStyle = '#d5d9de';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(leftX, 166);
-    ctx.lineTo(leftX + leftW, 166);
-    ctx.stroke();
-
-    // Auto-generated Biography Paragraph (4-5 wrapped lines)
-    ctx.font = '500 13px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
-    ctx.fillStyle = '#202122';
-    const bioLines = wrapJapaneseText(ctx, bio, leftW - 4, 5);
-    bioLines.forEach((line, idx) => {
-      ctx.fillText(line, leftX + 2, 184 + idx * 21);
-    });
-
-    // Wikipedia Figure Box: Subscriber History Sparkline
-    const figX = leftX;
-    const figY = 298;
-    const figW = leftW;
-    const figH = 136;
-
-    ctx.fillStyle = '#ffffff';
-    ctx.strokeStyle = '#c8ccd1';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.roundRect(figX, figY, figW, figH, 4);
-    ctx.fill();
-    ctx.stroke();
-
-    // Plot area inside figure
-    const pX = figX + 14;
-    const pY = figY + 24;
-    const pW = figW - 28;
-    const pH = figH - 54;
-    const maxVal = Math.max(...state.history, 100);
-    const totalSlots = Math.max(12, state.history.length - 1);
-
-    // Subtle horizontal guide lines
-    ctx.strokeStyle = '#eaecf0';
-    ctx.lineWidth = 1;
-    for (let g = 0; g <= 2; g++) {
-      const gy = pY + (g / 2) * pH;
-      ctx.beginPath(); ctx.moveTo(pX, gy); ctx.lineTo(pX + pW, gy); ctx.stroke();
-    }
-
-    ctx.font = '700 10px sans-serif';
-    ctx.fillStyle = '#54595d';
-    ctx.fillText(`PEAK: ${fmtNum(state.peakSubs)}人`, pX, figY + 13);
-
-    // Area fill
-    ctx.beginPath();
-    state.history.forEach((v, i) => {
-      const x = pX + (i / totalSlots) * pW;
-      const y = pY + pH - (v / maxVal) * pH;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    const lastIdx = state.history.length - 1;
-    const lastX = pX + (lastIdx / totalSlots) * pW;
-    ctx.lineTo(lastX, pY + pH);
-    ctx.lineTo(pX, pY + pH);
-    ctx.closePath();
-    const chartFill = ctx.createLinearGradient(0, pY, 0, pY + pH);
-    chartFill.addColorStop(0, state.isBanned ? 'rgba(217, 4, 41, 0.28)' : 'rgba(51, 102, 204, 0.28)');
-    chartFill.addColorStop(1, 'rgba(51, 102, 204, 0.02)');
-    ctx.fillStyle = chartFill;
-    ctx.fill();
-
-    // Line stroke
-    ctx.beginPath();
-    state.history.forEach((v, i) => {
-      const x = pX + (i / totalSlots) * pW;
-      const y = pY + pH - (v / maxVal) * pH;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.strokeStyle = state.isBanned ? '#d90429' : '#3366cc';
-    ctx.lineWidth = 2.6;
-    ctx.stroke();
-
-    // Data points
-    state.history.forEach((v, i) => {
-      if (i === 0) return;
-      const x = pX + (i / totalSlots) * pW;
-      const y = pY + pH - (v / maxVal) * pH;
-      const isBanDot = state.isBanned && i === lastIdx;
-      ctx.fillStyle = isBanDot ? '#d90429' : '#3366cc';
-      ctx.beginPath();
-      ctx.arc(x, y, isBanDot ? 4.5 : 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    if (state.isBanned) {
-      ctx.font = '900 11px sans-serif';
-      ctx.fillStyle = '#d90429';
-      ctx.textAlign = 'right';
-      ctx.fillText('✕ 永久BAN', Math.min(lastX + 46, figX + figW - 8), pY + pH - 8);
-      ctx.textAlign = 'left';
-    }
-
-    // Figure Caption
-    ctx.fillStyle = '#f8f9fa';
-    ctx.fillRect(figX + 1, figY + figH - 24, figW - 2, 23);
-    ctx.strokeStyle = '#eaecf0';
-    ctx.beginPath();
-    ctx.moveTo(figX + 1, figY + figH - 24);
-    ctx.lineTo(figX + figW - 1, figY + figH - 24);
-    ctx.stroke();
-
-    ctx.font = '600 10.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#54595d';
-    const activePeriod = state.isBanned ? `${state.banMonth}ヶ月（BAN終了）` : '12ヶ月間';
-    ctx.fillText(`図1: チャンネル登録者数の推移（活動期間: ${activePeriod}）`, figX + 10, figY + figH - 12);
-
-    // ================= RIGHT COLUMN: WIKIPEDIA INFOBOX =================
-    const ibX = 514;
-    const ibY = 94;
-    const ibW = 270;
-    const ibH = 340;
+    // ================= BAND 2: 中段上・Wikipedia風インフォボックス (148..396) =================
+    const bx = 16;
+    const bw = W - 32; // 608
+    const ibY = 148;
+    const ibH = 248;
 
     ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = '#a2a9b1';
-    ctx.lineWidth = 1.4;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.roundRect(ibX, ibY, ibW, ibH, 4);
+    ctx.roundRect(bx, ibY, bw, ibH, 8);
     ctx.fill();
     ctx.stroke();
 
     // Infobox Header Band
-    ctx.fillStyle = state.isBanned ? '#b91c1c' : '#1e3a5f';
+    ctx.fillStyle = state.isBanned ? '#b91c1c' : '#1b385e';
     ctx.beginPath();
-    ctx.roundRect(ibX + 4, ibY + 4, ibW - 8, 38, 3);
+    ctx.roundRect(bx + 6, ibY + 6, bw - 12, 44, 6);
     ctx.fill();
 
     ctx.textAlign = 'center';
-    ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.font = '900 22px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(`【${finalRank.grade}】${finalRank.title}`, ibX + ibW / 2, ibY + 23, ibW - 18);
+    ctx.fillText(`【${finalRank.grade}】${finalRank.title}`, W / 2, ibY + 28, bw - 28);
 
-    // Infobox Data Rows
-    const rows = [
+    // 2x2 Big Stat Grid inside Infobox
+    const gridCells = [
       {
-        k: '最終登録者数',
-        v: state.isBanned ? `0人 (BAN前:${fmtCompact(state.subsBeforeBan)})` : `${fmtNum(state.subs)}人`,
-        bold: true,
-        color: state.isBanned ? '#c1121f' : '#0b3d91'
+        label: '最終チャンネル登録者数',
+        val: state.isBanned ? `0人 (BAN前:${fmtCompact(state.subsBeforeBan)})` : `${fmtNum(state.subs)}人`,
+        color: state.isBanned ? '#c1121f' : '#0b3d91',
+        big: true
       },
       {
-        k: '活動期間',
-        v: state.isBanned ? `${state.banMonth}ヶ月目（一発BAN）` : '12ヶ月間（完走）',
-        bold: false,
-        color: state.isBanned ? '#c1121f' : '#202122'
+        label: '全盛期ランク',
+        val: `${peakRank.grade}・${peakRank.title}`,
+        color: '#1c2430',
+        big: false
       },
       {
-        k: '全盛期ランク',
-        v: `${peakRank.grade} / ${peakRank.title}`,
-        bold: false,
-        color: '#202122'
+        label: '活動期間 ／ 最終好感度',
+        val: state.isBanned ? `${state.banMonth}ヶ月目BAN ／ 好感度${state.favor}%` : `12ヶ月完走 ／ 好感度${state.favor}%`,
+        color: state.isBanned ? '#c1121f' : '#1c2430',
+        big: false
       },
       {
-        k: 'RUSH / 炎上',
-        v: `RUSH ${state.rushCount}回 ／ 炎上 ${state.flameCount}回`,
-        bold: false,
-        color: '#202122'
-      },
-      {
-        k: '好感度 / 伏線',
-        v: `好感度 ${state.favor}% ／ 回収 ${state.karmaFlags.filter((k) => k.resolved).length}件`,
-        bold: false,
-        color: '#202122'
+        label: 'バズりRUSH ／ 炎上回数',
+        val: `RUSH ${state.rushCount}回 ／ 炎上 ${state.flameCount}回`,
+        color: '#1c2430',
+        big: false
       }
     ];
 
-    const rowStartY = ibY + 48;
-    const rowH = 31;
-    rows.forEach((row, i) => {
-      const ry = rowStartY + i * rowH;
-      // Label cell
-      ctx.fillStyle = '#eaecf0';
-      ctx.fillRect(ibX + 5, ry, 86, rowH - 2);
-      // Value cell
-      ctx.fillStyle = '#fcfcfd';
-      ctx.fillRect(ibX + 92, ry, ibW - 97, rowH - 2);
+    const cellGap = 8;
+    const cellW = (bw - 24 - cellGap) / 2;
+    const cellH = 48;
+    gridCells.forEach((cell, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const cx = bx + 12 + col * (cellW + cellGap);
+      const cy = ibY + 58 + row * (cellH + 6);
 
-      // Divider
-      ctx.strokeStyle = '#dfe3e8';
-      ctx.lineWidth = 1;
+      ctx.fillStyle = '#f4f6f9';
+      ctx.strokeStyle = '#dce1e8';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(ibX + 5, ry + rowH - 2);
-      ctx.lineTo(ibX + ibW - 5, ry + rowH - 2);
+      ctx.roundRect(cx, cy, cellW, cellH, 6);
+      ctx.fill();
       ctx.stroke();
 
       ctx.textAlign = 'left';
-      ctx.font = '700 10.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-      ctx.fillStyle = '#363b40';
-      ctx.fillText(row.k, ibX + 10, ry + rowH / 2 - 1);
+      ctx.font = '700 12px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+      ctx.fillStyle = '#54595d';
+      ctx.fillText(cell.label, cx + 10, cy + 14);
 
-      ctx.font = `${row.bold ? '900 13px' : '700 11.5px'} "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif`;
-      ctx.fillStyle = row.color;
-      ctx.fillText(row.v, ibX + 98, ry + rowH / 2 - 1, ibW - 108);
+      ctx.font = `${cell.big ? '900 22px' : '800 17px'} "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif`;
+      ctx.fillStyle = cell.color;
+      ctx.fillText(cell.val, cx + 10, cy + 35, cellW - 18);
     });
 
-    // ================= HIDDEN TALENT SETTING BOX (Inside Infobox Bottom) =================
-    const sx = ibX + 8;
-    const sy = ibY + 210;
-    const sw = ibW - 16;
-    const sh = 122;
+    // Full-Width Hidden Talent Setting Banner inside Infobox
+    const sx = bx + 12;
+    const sy = ibY + 168;
+    const sw = bw - 24;
+    const sh = 70;
 
     const setPalettes = {
       1: { bg1: '#152c47', bg2: '#0c192b', border: '#4fa8ff', text: '#9ad4ff' },
@@ -3957,7 +3849,7 @@
     ctx.fill();
 
     if (state.setting === 6) {
-      const rb = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
+      const rb = ctx.createLinearGradient(sx, sy, sx + sw, sy);
       rb.addColorStop(0, '#ff2e88');
       rb.addColorStop(0.5, '#ffd000');
       rb.addColorStop(1, '#00e5ff');
@@ -3965,47 +3857,299 @@
       ctx.lineWidth = 3.5;
     } else {
       ctx.strokeStyle = sc.border;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.8;
     }
     ctx.beginPath();
     ctx.roundRect(sx, sy, sw, sh, 10);
     ctx.stroke();
 
-    ctx.textAlign = 'center';
-    ctx.font = '800 11.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    // Left text inside Setting Banner
+    ctx.textAlign = 'left';
+    ctx.font = '800 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('▼ 裏で引いていた才能設定 ▼', sx + sw / 2, sy + 18);
+    ctx.fillText('★ 裏で引いていた才能設定', sx + 16, sy + 23);
 
+    ctx.font = '700 15.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = sc.text;
+    ctx.fillText(cfg.nick, sx + 16, sy + 49, sw - 185);
+
+    // Right huge Setting Number
     ctx.save();
     ctx.shadowColor = sc.border;
     ctx.shadowBlur = 16;
-    ctx.font = '900 22px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.font = '900 24px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = sc.text;
-    ctx.fillText('設定', sx + sw / 2 - 34, sy + 64);
+    ctx.fillText('設定', sx + sw - 64, sy + 41);
 
-    ctx.font = '900 60px "Arial Black", sans-serif';
+    ctx.font = '900 56px "Arial Black", sans-serif';
     ctx.fillStyle = state.setting === 6 ? '#ffd000' : '#ffffff';
-    ctx.fillText(String(state.setting), sx + sw / 2 + 24, sy + 60);
+    ctx.fillText(String(state.setting), sx + sw - 18, sy + 38);
     ctx.restore();
 
-    ctx.font = '700 10.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = sc.text;
-    ctx.fillText(cfg.nick, sx + sw / 2, sy + 104, sw - 16);
+    // ================= BAND 3: 中段下・Wikipedia『概要・来歴』 (408..616) =================
+    const bioY = 408;
+    const bioH = 208;
 
-    // ================= BOTTOM FOOTER BAR =================
-    ctx.fillStyle = '#141926';
-    ctx.fillRect(0, 446, W, 34);
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#c8ccd1';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(bx, bioY, bw, bioH, 8);
+    ctx.fill();
+    ctx.stroke();
 
+    // Section Heading
     ctx.textAlign = 'left';
-    ctx.font = '600 11px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#9fb3d9';
-    const catTag = state.isBanned ? '永久BAN配信者' : (state.subs >= 1000000 ? '100万人達成者' : '成り上がり挑戦者');
-    ctx.fillText(`カテゴリ: 配信者人物名鑑 | ${catTag} | 才能設定${state.setting}`, 18, 463);
+    ctx.font = '900 19px "Hiragino Mincho ProN", "Yu Mincho", "Yu Gothic UI", serif';
+    ctx.fillStyle = '#101418';
+    ctx.fillText('概要・来歴', bx + 16, bioY + 26);
+
+    ctx.font = '600 13.5px sans-serif';
+    ctx.fillStyle = '#0645ad';
+    ctx.fillText('[編集]', bx + 124, bioY + 26);
 
     ctx.textAlign = 'right';
-    ctx.font = '900 13px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.font = '600 12px sans-serif';
+    ctx.fillStyle = '#54595d';
+    ctx.fillText('フリー百科事典『ウィキペディア（仮）』', bx + bw - 16, bioY + 26);
+
+    ctx.strokeStyle = '#a2a9b1';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(bx + 14, bioY + 42);
+    ctx.lineTo(bx + bw - 14, bioY + 42);
+    ctx.stroke();
+
+    // Huge Mobile-Readable Story Paragraph (20px font, 30px line-height, max 5 lines)
+    ctx.textAlign = 'left';
+    ctx.font = '600 20px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+    ctx.fillStyle = '#1a1c1e';
+    const bioLines = wrapJapaneseText(ctx, bio, bw - 32, 5);
+    bioLines.forEach((line, idx) => {
+      ctx.fillText(line, bx + 16, bioY + 66 + idx * 29);
+    });
+
+    // ================= BAND 4: 下部・チャンネル登録者数の推移グラフ (626..782) =================
+    const figY = 626;
+    const figH = 156;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#c8ccd1';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(bx, figY, bw, figH, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.font = '800 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#202122';
+    ctx.fillText('図1：チャンネル登録者数の推移', bx + 14, figY + 20);
+
+    ctx.textAlign = 'right';
+    ctx.font = '800 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = state.isBanned ? '#c1121f' : '#0b3d91';
+    ctx.fillText(`PEAK: ${fmtNum(state.peakSubs)}人`, bx + bw - 14, figY + 20);
+
+    const pX = bx + 20;
+    const pY = figY + 38;
+    const pW = bw - 40;
+    const pH = 90;
+    const maxVal = Math.max(...state.history, 100);
+    const totalSlots = Math.max(12, state.history.length - 1);
+
+    // Horizontal gridlines
+    ctx.strokeStyle = '#e6e9ef';
+    ctx.lineWidth = 1.2;
+    for (let g = 0; g <= 3; g++) {
+      const gy = pY + (g / 3) * pH;
+      ctx.beginPath(); ctx.moveTo(pX, gy); ctx.lineTo(pX + pW, gy); ctx.stroke();
+    }
+
+    // Area fill
+    ctx.beginPath();
+    state.history.forEach((v, i) => {
+      const x = pX + (i / totalSlots) * pW;
+      const y = pY + pH - (v / maxVal) * pH;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    const lastIdx = state.history.length - 1;
+    const lastX = pX + (lastIdx / totalSlots) * pW;
+    ctx.lineTo(lastX, pY + pH);
+    ctx.lineTo(pX, pY + pH);
+    ctx.closePath();
+    const chartFill = ctx.createLinearGradient(0, pY, 0, pY + pH);
+    chartFill.addColorStop(0, state.isBanned ? 'rgba(217, 4, 41, 0.30)' : 'rgba(51, 102, 204, 0.30)');
+    chartFill.addColorStop(1, 'rgba(51, 102, 204, 0.02)');
+    ctx.fillStyle = chartFill;
+    ctx.fill();
+
+    // Line stroke
+    ctx.beginPath();
+    state.history.forEach((v, i) => {
+      const x = pX + (i / totalSlots) * pW;
+      const y = pY + pH - (v / maxVal) * pH;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = state.isBanned ? '#d90429' : '#2b5cc4';
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    // Data dots
+    state.history.forEach((v, i) => {
+      if (i === 0) return;
+      const x = pX + (i / totalSlots) * pW;
+      const y = pY + pH - (v / maxVal) * pH;
+      const isBanDot = state.isBanned && i === lastIdx;
+      ctx.fillStyle = isBanDot ? '#d90429' : '#2b5cc4';
+      ctx.beginPath();
+      ctx.arc(x, y, isBanDot ? 5.5 : 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (state.isBanned) {
+      ctx.font = '900 14px sans-serif';
+      ctx.fillStyle = '#d90429';
+      ctx.textAlign = 'right';
+      ctx.fillText('✕ 永久BAN', Math.min(lastX + 68, bx + bw - 14), pY + pH - 10);
+    }
+
+    // Month axis ticks
+    ctx.textAlign = 'center';
+    ctx.font = '700 12px sans-serif';
+    ctx.fillStyle = '#54595d';
+    [1, 3, 6, 9, 12].forEach((m) => {
+      const mx = pX + (m / totalSlots) * pW;
+      ctx.fillText(`${m}ヶ月`, mx, figY + 144);
+    });
+
+    // ================= FOOTER BAR (788..820) =================
+    ctx.fillStyle = '#141926';
+    ctx.fillRect(0, 788, W, 32);
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 12.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#a3b5db';
+    const catTag = state.isBanned ? '永久BAN配信者' : (state.subs >= 1000000 ? '100万人達成者' : '成り上がり挑戦者');
+    ctx.fillText(`カテゴリ: ${catTag} | 才能設定${state.setting}`, 16, 804);
+
+    ctx.textAlign = 'right';
+    ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#ffd000';
-    ctx.fillText('#登録者100万人スロット', W - 18, 463);
+    ctx.fillText('#登録者100万人スロット', W - 16, 804);
+  }
+
+  /* =========================================================
+     5ch（旧2ch）風・ネット民の反応スレ自動生成（5レス）
+     ========================================================= */
+  function makeRandomBbsId() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789';
+    let out = '';
+    for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function render5chThread(finalRank, peakRank, cfg) {
+    // Thread title
+    let threadTitle;
+    if (state.isBanned) {
+      threadTitle = `【悲報】登録者${fmtCompact(state.subsBeforeBan)}の配信者、${state.banShortReason}で一発BANｗｗｗ ★1`;
+    } else if (state.subs >= 1000000) {
+      threadTitle = `【速報】底辺から登録者${fmtCompact(state.subs)}達成した化け物配信者の現在ｗｗｗ ★1`;
+    } else if (state.subs < 1000) {
+      threadTitle = `【哀報】12ヶ月配信して登録者${fmtNum(state.subs)}人の底辺配信者、発見される ★1`;
+    } else {
+      threadTitle = `【実況】12ヶ月で「${finalRank.title}」になった配信者を語るスレ ★1`;
+    }
+    els.bbsTitle.textContent = threadTitle;
+
+    const posts = [];
+    const plantedBad = state.karmaFlags.find((k) => k.polarity === 'bad');
+    const plantedGood = state.karmaFlags.find((k) => k.polarity === 'good');
+    const resolvedKarma = state.karmaFlags.find((k) => k.resolved);
+    const keyChoice = state.choiceHistory.find((c) => c.ban)
+      || state.choiceHistory.find((c) => c.picked === 'B')
+      || state.choiceHistory[0];
+
+    // レス1: 全体のネタ振り（伏線やBAN、最終成績をイジる）
+    if (plantedBad && !state.isBanned && state.subs >= 10000) {
+      posts.push(`${plantedBad.month}ヶ月目に${plantedBad.chipLabel}やってたくせに最終的に「${finalRank.title}」になってて草`);
+    } else if (state.isBanned) {
+      posts.push(`登録者${fmtCompact(state.subsBeforeBan)}まで伸ばしたのに${state.banMonth}ヶ月目に${state.banShortReason}で一発BANは伝説すぎるだろｗｗ`);
+    } else if (plantedGood && state.subs >= 100000) {
+      posts.push(`${plantedGood.month}ヶ月目の${plantedGood.chipLabel}から見守ってた古参だけど、ここまでデカくなって普通に泣いたわ`);
+    } else if (state.subs < 1000) {
+      posts.push(`1年間フルで配信して登録者${fmtNum(state.subs)}人って逆に才能だろｗｗ 誰か見つけてやれよ`);
+    } else {
+      posts.push(`0人スタートで12ヶ月で${fmtNum(state.subs)}人（${finalRank.title}）か、なかなか濃い1年だったな`);
+    }
+
+    // レス2: 転機・全盛期イベントへの反応
+    if (state.peakEvent.delta > 0) {
+      const cleanPeak = state.peakEvent.title.replace(/（\+2T継続!!）/g, '').replace(/【伏線回収】/g, '');
+      posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>${state.peakEvent.month}ヶ月目の「${cleanPeak}」リアタイしてたけど、あの時の勢いマジで異常だったよな`);
+    } else {
+      posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>マジで見せ場ゼロのまま終わってて草、ある意味平和な配信者人生だな`);
+    }
+
+    // レス3: 禁断の2択へのツッコミ
+    if (keyChoice) {
+      if (keyChoice.ban) {
+        posts.push(`${keyChoice.month}ヶ月目の「${keyChoice.shortLabel}」選んだ瞬間、コメ欄が一瞬で阿鼻叫喚になって画面止まったの忘れられんｗｗ`);
+      } else if (keyChoice.picked === 'B' && keyChoice.win) {
+        posts.push(`${keyChoice.month}ヶ月目の「${keyChoice.shortLabel}」よくあそこで強気に突っ込めたな…結果大勝ちしてるのメンタル化け物すぎる`);
+      } else if (keyChoice.picked === 'B' && !keyChoice.win) {
+        posts.push(`${keyChoice.month}ヶ月目の「${keyChoice.shortLabel}」完全に悪手でワロタ、素直に安全策とっとけよｗ`);
+      } else {
+        posts.push(`${keyChoice.month}ヶ月目に「${keyChoice.shortLabel}」選んだの堅実すぎて逆に好感度上がったわ`);
+      }
+    } else {
+      posts.push(`RUSH${state.rushCount}回・炎上${state.flameCount}回って情緒ジェットコースターすぎて草`);
+    }
+
+    // レス4: 伏線回収 or 炎上・RUSHイジり
+    if (resolvedKarma && resolvedKarma.polarity === 'bad') {
+      posts.push(`${resolvedKarma.resolvedMonth}ヶ月目の炎上回収キレイすぎてワロタ、${resolvedKarma.month}ヶ月目の悪行しっかり掘られてて特定班こわすぎ`);
+    } else if (resolvedKarma && resolvedKarma.polarity === 'good') {
+      posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>${resolvedKarma.resolvedMonth}ヶ月目の伏線回収ほんと神展開だったな、昔ちゃんとリスナー大事にしてた報いだわ`);
+    } else if (state.flameCount >= 2) {
+      posts.push(`炎上${state.flameCount}回やらかしてて草、それでも好感度${state.favor}%キープしてるの謎のカリスマ性あるな`);
+    } else if (state.rushCount >= 2) {
+      posts.push(`バズりRUSH${state.rushCount}回とかおすすめ欄こいつしか出てこなかった時期あったよなｗ`);
+    } else {
+      posts.push(`好感度${state.favor}%だし、なんだかんだリスナーから愛されてる配信者だったな`);
+    }
+
+    // レス5: 裏設定（才能設定1〜6）バレのオチ
+    if (state.setting === 6) {
+      posts.push(`てか裏の才能設定「設定6」だったってマジかよｗｗ そりゃ運営に推されるわけだわ`);
+    } else if (state.setting <= 2 && Math.max(state.subs, state.peakSubs) >= 100000) {
+      posts.push(`えっ！？裏設定${state.setting}のクソ台で全盛期${fmtCompact(state.peakSubs)}まで行ったの！？引き強すぎて化け物だろ`);
+    } else if (state.setting <= 2) {
+      posts.push(`裏設定${state.setting}（${cfg.nick}）はさすがに無理ゲーすぎて同情するわ…早く転生してリベンジしろｗ`);
+    } else if (state.setting === 5) {
+      posts.push(`才能設定5の波荒れ台でこれだけドラマ作れるのエンタメの才能あるよ、次シーズンも期待してるぞ`);
+    } else {
+      posts.push(`裏設定${state.setting}でこの結果はリアルすぎて草、もう1周転生して100万人目指そうぜ`);
+    }
+
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+
+    els.bbsList.innerHTML = posts.map((body, idx) => {
+      const sec = String((12 + idx * 11) % 60).padStart(2, '0');
+      const id = makeRandomBbsId();
+      return `
+        <div class="bbs-post">
+          <div class="bbs-meta"><span class="bbs-num">${idx + 1}</span> 名前：<span class="bbs-name">名無しさん＠配信実況</span> ${hh}:${mm}:${sec} ID:${id}</div>
+          <div class="bbs-body">${body}</div>
+        </div>
+      `;
+    }).join('');
   }
 
   /* =========================================================
