@@ -1081,6 +1081,36 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+  .play-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffe885;
+    background: linear-gradient(90deg, rgba(255, 46, 136, 0.18), rgba(0, 229, 255, 0.15));
+    border: 1px solid rgba(255, 208, 0, 0.42);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 8px;
+    box-shadow: 0 0 12px rgba(255, 208, 0, 0.16);
+  }
+  .play-counter strong {
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    font-size: 13.5px;
+  }
+
+  .stream-ok-footer {
+    margin-top: 12px;
+    padding: 8px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #9aa5c7;
+    text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -1151,6 +1181,7 @@
     </div>
 
     <div style="width: 100%;">
+      <div class="play-counter" id="playCounter" style="display:none;">🔥 これまでに <strong id="playCounterNum">0</strong> 回遊ばれています</div>
       <div class="best-record" id="bestRecord">最高記録: <strong>まだ記録なし</strong></div>
       <div class="sound-note">🔊 音声ONでプレイ推奨（パチスロ風シンセサウンド搭載）</div>
       <button class="btn-primary" id="btnStart" type="button">🎬 配信を始める（スタート）</button>
@@ -1263,6 +1294,10 @@
       <div class="bbs-list" id="bbsList"></div>
     </div>
   </section>
+
+  <footer class="stream-ok-footer">
+    📺 このゲームは配信・実況・切り抜き動画化・収益化・結果画面の画像投稿、すべてOKです。事前連絡も不要です。
+  </footer>
 </div>
 
 <script>
@@ -2470,6 +2505,7 @@
   function startNewGame() {
     sound.init();
     sound.playStart();
+    incrementGlobalPlayCount();
 
     state.seasonCount++;
     saveBest();
@@ -4020,9 +4056,46 @@
     }
   });
 
+  // Global Play Counter (Cloudflare Pages Functions + KV)
+  const playCounterEl = document.getElementById('playCounter');
+  const playCounterNumEl = document.getElementById('playCounterNum');
+
+  function renderGlobalPlayCount(count) {
+    if (!playCounterEl || !playCounterNumEl) return;
+    if (typeof count === 'number' && Number.isFinite(count) && count >= 0) {
+      playCounterNumEl.textContent = count.toLocaleString('ja-JP');
+      playCounterEl.style.display = 'inline-flex';
+    }
+  }
+
+  async function fetchGlobalPlayCount() {
+    if (window.location.protocol === 'file:') return;
+    try {
+      const res = await fetch('/api/count', { method: 'GET', cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && typeof data.count === 'number') {
+        renderGlobalPlayCount(data.count);
+      }
+    } catch (_) {}
+  }
+
+  async function incrementGlobalPlayCount() {
+    if (window.location.protocol === 'file:') return;
+    try {
+      const res = await fetch('/api/count', { method: 'POST', cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && typeof data.count === 'number') {
+        renderGlobalPlayCount(data.count);
+      }
+    } catch (_) {}
+  }
+
   // Boot
   updateBestLabel();
   startLedLoop();
+  fetchGlobalPlayCount();
 })();
 </script>
 </body>
